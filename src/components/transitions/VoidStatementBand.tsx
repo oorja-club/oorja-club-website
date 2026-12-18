@@ -43,7 +43,7 @@ export function VoidStatementBand() {
         style={{ willChange: prefersReduced ? "auto" : "transform, opacity" }}
       >
         <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-photon sm:text-5xl">
-          Great ideas stay quiet until a spark moves them.
+          Empowering ideas. Electrifying futures.
         </h2>
       </div>
 
@@ -66,10 +66,10 @@ export function VoidStatementBand() {
         style={{ willChange: prefersReduced ? "auto" : "transform, opacity" }}
       >
         <p className="font-display text-2xl font-bold leading-tight text-photon sm:text-4xl">
-          Stage moments<span className="text-phase-y">*</span>, live builds &amp; energy.
+          Energy, innovation<span className="text-phase-y">*</span>, technology &amp; creativity.
         </p>
         <p className="font-mono text-xs text-mist">
-          *hosted live at BIT Mesra — Patna Campus
+          *student-led at BIT Mesra Patna · @oorjaclub.bitp
         </p>
       </div>
     </section>

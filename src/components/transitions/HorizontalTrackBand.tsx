@@ -6,6 +6,7 @@ import { useReducedMotion } from "framer-motion";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
+import { CLUB_CONFIG } from "@/config/club";
 import { CLUB_EVENTS } from "@/content/events";
 import { SPARK_HIGHLIGHT } from "@/content/highlights";
 import {
@@ -52,10 +53,10 @@ export function HorizontalTrackBand() {
         <div className="relative z-30 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="max-w-lg space-y-2">
             <h2 className="font-display text-3xl font-extrabold text-navy sm:text-5xl">
-              Events &amp; Club Highlights.
+              Latest from @oorjaclub.bitp.
             </h2>
             <p className="text-base text-slate-ink">
-              What&apos;s launching next at BIT Patna — and how to join the stage.
+              Inauguration moments, SPARK Volume 1, core team reveals, and campus milestones.
             </p>
           </div>
           <Link
@@ -186,17 +187,19 @@ export function HorizontalTrackBand() {
                             </span>
                           ))}
                         </div>
-                        <Link
-                          href="/join"
+                        <a
+                          href={CLUB_CONFIG.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className={
                             isDark
                               ? "inline-flex items-center gap-2 text-xs font-bold text-phase-y hover:underline"
                               : "inline-flex items-center gap-2 text-xs font-bold text-phase-r hover:underline"
                           }
                         >
-                          <span>Get Event Pass</span>
+                          <span>See on Instagram</span>
                           <ArrowRight className="size-3.5" aria-hidden="true" />
-                        </Link>
+                        </a>
                       </div>
                     </div>
                   </ChamferVectorFrame>

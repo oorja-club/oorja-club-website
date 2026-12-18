@@ -204,7 +204,16 @@ export function Navbar() {
               ))}
             </nav>
 
-            <div className="flex items-center justify-between border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
+              <a
+                href={CLUB_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-phase-r hover:underline"
+              >
+                <span>{CLUB_CONFIG.instagramHandle}</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
               <a
                 href={CLUB_CONFIG.bitPatnaUrl}
                 target="_blank"
@@ -213,12 +222,6 @@ export function Navbar() {
               >
                 <span>BIT Mesra Patna</span>
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${CLUB_CONFIG.email}`}
-                className="inline-flex items-center gap-1 hover:text-phase-r"
-              >
-                <span>{CLUB_CONFIG.email}</span>
               </a>
             </div>
 

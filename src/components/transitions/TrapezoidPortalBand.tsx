@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
+import { CLUB_CONFIG } from "@/config/club";
 import {
   CircleArrowSvg,
   TrapezoidPortalSvg,
@@ -62,10 +63,10 @@ export function TrapezoidPortalBand() {
 
             <blockquote className="relative z-30 flex flex-col items-center justify-center px-8 py-8 text-center md:col-span-4 space-y-4">
               <p className="max-w-[18ch] font-display text-xl font-extrabold leading-tight text-photon sm:text-[1.6rem] lg:text-[1.72rem]">
-                &ldquo;Where creativity meets light, motion, and shared campus energy.&rdquo;
+                &ldquo;{CLUB_CONFIG.tagline}&rdquo;
               </p>
               <footer className="font-mono text-xs font-semibold text-phase-y">
-                OORJA · BIT MESRA PATNA
+                OORJA · {CLUB_CONFIG.instagramHandle}
               </footer>
               <Link
                 href="/join"

@@ -97,7 +97,7 @@ export function HorizonSingularityBand() {
 
           <div className="relative z-30 flex flex-wrap items-center justify-between gap-2 pt-2 font-mono text-[11px] text-mist">
             <span>POWER · INNOVATE · DRIVE</span>
-            <span>SEASON ’26 LIVE</span>
+            <span>@OORJACLUB.BITP</span>
           </div>
         </div>
       </div>

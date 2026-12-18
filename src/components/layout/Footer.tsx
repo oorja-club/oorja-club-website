@@ -75,6 +75,17 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
+                  href={CLUB_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-photon hover:text-phase-y transition-colors"
+                >
+                  <span>Instagram {CLUB_CONFIG.instagramHandle}</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${CLUB_CONFIG.email}`}
                   className="hover:text-photon transition-colors"
                 >

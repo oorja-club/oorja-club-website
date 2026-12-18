@@ -42,7 +42,7 @@ export function LaunchpadSequenceBand() {
   useScrollDrive(sectionRef, onFrame, { speed: 10, fallbackProgress: 0.5 });
 
   const countdown =
-    activeIdx === 0 ? "T-00:00:03" : activeIdx === 1 ? "T-00:00:02" : "LIVE STAGE";
+    activeIdx === 0 ? "T-00:00:03" : activeIdx === 1 ? "T-00:00:02" : "INAUGURATED";
 
   return (
     <section
@@ -55,7 +55,7 @@ export function LaunchpadSequenceBand() {
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="relative z-30 min-w-0 lg:col-span-5 space-y-6">
               <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-navy sm:text-5xl">
-                Built for unforgettable campus moments.
+                Six wings. One energized campus club.
               </h2>
 
               <div className="space-y-4">
@@ -96,7 +96,7 @@ export function LaunchpadSequenceBand() {
                 style={{ willChange: prefersReduced ? "auto" : "transform" }}
               >
                 <FolderTabSvg
-                  label="Stage 01 // Flagship Spotlight"
+                  label="Stage 01 // Inauguration & Core ’27"
                   tone="red"
                   icon={<span className="inline-block size-2 rounded-full bg-phase-y animate-pulse" />}
                 />
@@ -120,7 +120,7 @@ export function LaunchpadSequenceBand() {
                   </div>
                   <div className="relative z-30 mt-2 flex items-center justify-between border-t border-phase-r/30 px-2 pt-2 font-mono text-[11px] text-navy tabular-nums">
                     <span>{countdown}</span>
-                    <span className="font-bold text-phase-r">BIT PATNA · SEASON ’26</span>
+                    <span className="font-bold text-phase-r">30 OCT · CONFERENCE HALL</span>
                   </div>
                 </ChamferVectorFrame>
               </div>

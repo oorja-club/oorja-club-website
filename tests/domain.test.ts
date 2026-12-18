@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CLUB_CONFIG } from "../src/config/club.ts";
-import { SHOWCASE_PILLARS, SPARK_HIGHLIGHT } from "../src/content/highlights.ts";
+import {
+  CLUB_MENTORS,
+  CLUB_WINGS,
+  SHOWCASE_PILLARS,
+  SPARK_HIGHLIGHT,
+} from "../src/content/highlights.ts";
 import { CLUB_EVENTS } from "../src/content/events.ts";
 import {
   clamp01,
@@ -16,8 +21,11 @@ import { withBasePath } from "../src/lib/assets.ts";
 test("Showcase event and highlight registries satisfy non-empty uniqueness invariants", () => {
   assert.ok(CLUB_CONFIG.clubName.length > 0);
   assert.ok(CLUB_CONFIG.email.includes("@"));
+  assert.ok(CLUB_CONFIG.instagramUrl.includes("oorjaclub.bitp"));
   assert.equal(SHOWCASE_PILLARS.length, 3);
   assert.equal(SPARK_HIGHLIGHT.pillars.length, 4);
+  assert.equal(CLUB_MENTORS.length, 3);
+  assert.equal(CLUB_WINGS.length, 6);
 
   const eventIds = new Set(CLUB_EVENTS.map((ev) => ev.id));
   assert.equal(eventIds.size, CLUB_EVENTS.length);

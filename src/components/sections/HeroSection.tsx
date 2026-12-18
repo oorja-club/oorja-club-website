@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CLUB_CONFIG } from "@/config/club";
@@ -49,8 +48,8 @@ export function HeroSection() {
               />
             </div>
 
-            <p className="mx-auto max-w-[40ch] text-base leading-relaxed text-slate-ink sm:text-xl">
-              Where campus events, bold creations, and SPARK come together live.
+            <p className="mx-auto max-w-[44ch] text-base leading-relaxed text-slate-ink sm:text-xl">
+              {CLUB_CONFIG.bio}
             </p>
           </motion.div>
 
@@ -62,15 +61,17 @@ export function HeroSection() {
               href="#spark"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-photon shadow-[0_14px_30px_-10px_rgba(0,24,64,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-phase-r sm:w-auto touch-manipulation"
             >
-              <span>Explore Events</span>
+              <span>Explore Highlights</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
-            <Link
-              href="/join"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-b hover:text-phase-b sm:w-auto touch-manipulation"
+            <a
+              href={CLUB_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-r hover:text-phase-r sm:w-auto touch-manipulation"
             >
-              Get Event Pass
-            </Link>
+              {CLUB_CONFIG.instagramHandle}
+            </a>
           </motion.div>
         </div>
       </HeroScrollChoreography>
