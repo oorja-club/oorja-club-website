@@ -12,35 +12,35 @@ const CATEGORY_META: Record<
 > = {
   PC: {
     label: "Programme Core",
-    badgeClass: "border-cyan/35 bg-cyan/10 text-cyan",
+    badgeClass: "border-phase-b/35 bg-phase-b/12 text-arc-blue",
   },
   PE: {
     label: "Programme Elective",
-    badgeClass: "border-amber/35 bg-amber/10 text-amber",
+    badgeClass: "border-phase-y/40 bg-phase-y/15 text-phase-y",
   },
   GE: {
     label: "General Engg",
-    badgeClass: "border-sky-400/30 bg-sky-400/10 text-sky-300",
+    badgeClass: "border-phase-r/35 bg-phase-r/12 text-phase-r",
   },
   FS: {
     label: "Foundation Sci",
-    badgeClass: "border-white/20 bg-white/5 text-photon",
+    badgeClass: "border-white/25 bg-white/10 text-photon",
   },
   OE: {
     label: "Open Elective / MOOC",
-    badgeClass: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+    badgeClass: "border-emerald-400/35 bg-emerald-400/10 text-emerald-300",
   },
   GS: {
     label: "General Science",
-    badgeClass: "border-white/20 bg-white/5 text-muted",
+    badgeClass: "border-white/20 bg-white/5 text-mist",
   },
   HSS: {
     label: "Humanities",
-    badgeClass: "border-white/15 bg-white/5 text-muted",
+    badgeClass: "border-white/20 bg-white/5 text-mist",
   },
   MC: {
     label: "Mandatory Course",
-    badgeClass: "border-amber/25 bg-amber/10 text-amber",
+    badgeClass: "border-phase-y/30 bg-phase-y/10 text-phase-y",
   },
 };
 
@@ -114,12 +114,17 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
               className={cn(
                 "flex min-h-12 flex-col items-center justify-center rounded-xl border px-2 py-2 transition-colors touch-manipulation",
                 isSelected
-                  ? "border-cyan bg-cyan/15 text-photon shadow-[0_0_20px_rgba(0,240,255,0.16)]"
-                  : "border-white/10 bg-panel/70 text-muted hover:border-cyan/35 hover:text-photon"
+                  ? "border-phase-y bg-phase-y text-navy font-bold shadow-[0_0_20px_rgba(248,192,0,0.22)]"
+                  : "border-white/15 bg-panel-dark text-mist hover:border-phase-y/50 hover:text-photon"
               )}
             >
               <span className="font-mono text-xs font-bold">SEM {sem.roman}</span>
-              <span className="font-mono text-[11px] text-subtle tabular-nums">
+              <span
+                className={cn(
+                  "font-mono text-[11px] tabular-nums",
+                  isSelected ? "text-navy/85" : "text-mist/70"
+                )}
+              >
                 {sem.totalCredits} cr
               </span>
             </button>
@@ -127,39 +132,39 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
         })}
       </div>
 
-      {/* Semester Header + Oorja Hardware Bridge */}
-      <div className="panel-surface rounded-2xl p-5 sm:p-7">
+      {/* Semester Details + Oorja Hardware Bridge */}
+      <div className="void-card chamfer-card p-5 sm:p-7 text-photon">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-              <span className="rounded-md border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-cyan">
-                YEAR {activePlan.year} · {activePlan.totalCredits} CREDITS
-              </span>
-              <span className="text-muted">NEP-2020 · MO-2024 Pattern</span>
-            </div>
             <h3 className="font-display text-2xl font-bold text-photon">
               {activePlan.label}
             </h3>
-            <p className="text-sm text-muted">{activePlan.focusDomain}</p>
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              <span className="rounded-md border border-phase-y/40 bg-phase-y/15 px-2.5 py-1 text-phase-y">
+                YEAR {activePlan.year} · {activePlan.totalCredits} CREDITS
+              </span>
+              <span className="text-mist">NEP-2020 · MO-2024 Pattern</span>
+            </div>
+            <p className="text-sm text-mist">{activePlan.focusDomain}</p>
           </div>
 
-          <div className="rounded-xl border border-amber/30 bg-amber/8 p-4 lg:max-w-md">
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-amber">
+          <div className="rounded-xl border border-phase-r/40 bg-phase-r/10 p-4 lg:max-w-md">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-phase-y">
               <Cpu className="size-4" aria-hidden="true" />
               <span>OORJA LAB BRIDGE · SEM {activePlan.roman}</span>
             </div>
-            <p className="mt-1.5 text-sm leading-relaxed text-photon/90">
+            <p className="mt-1.5 text-sm leading-relaxed text-photon/95">
               {activePlan.oorjaBridge}
             </p>
           </div>
         </div>
 
         {!compact ? (
-          <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <label className="relative flex-1 max-w-sm">
               <span className="sr-only">Filter subjects by code or title</span>
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-mist"
                 aria-hidden="true"
               />
               <input
@@ -167,7 +172,7 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter by code or subject (e.g. EE24305)…"
-                className="h-11 w-full rounded-lg border border-white/12 bg-obsidian pl-10 pr-4 text-sm text-photon placeholder:text-subtle focus:border-cyan focus:outline-none"
+                className="h-11 w-full rounded-lg border border-white/20 bg-void pl-10 pr-4 text-sm text-photon placeholder:text-mist/60 focus:border-phase-y focus:outline-none"
               />
             </label>
 
@@ -180,8 +185,8 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                   className={cn(
                     "min-h-9 rounded-lg px-3 py-1.5 font-mono text-xs transition-colors",
                     categoryFilter === cat
-                      ? "bg-photon text-obsidian font-bold"
-                      : "border border-white/10 bg-obsidian text-muted hover:text-photon"
+                      ? "bg-phase-r text-photon font-bold"
+                      : "border border-white/15 bg-void text-mist hover:text-photon"
                   )}
                 >
                   {cat}
@@ -191,11 +196,11 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
           </div>
         ) : null}
 
-        {/* Course Cards (Mobile) + Table (Tablet/Desktop) */}
+        {/* Responsive Course Cards (Mobile) + Table (Tablet/Desktop) */}
         <div className="mt-5">
           {visibleCourses.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-obsidian/60 py-10 text-center">
-              <Layers className="size-6 text-muted" aria-hidden="true" />
+            <div className="flex flex-col items-center justify-center rounded-xl border border-white/12 bg-void/70 py-10 text-center">
+              <Layers className="size-6 text-mist" aria-hidden="true" />
               <p className="mt-2 text-sm font-medium text-photon">
                 No courses match this filter in Semester {activePlan.roman}.
               </p>
@@ -205,24 +210,23 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                   setSearchTerm("");
                   setCategoryFilter("ALL");
                 }}
-                className="mt-3 text-xs font-semibold text-cyan underline underline-offset-4"
+                className="mt-3 text-xs font-semibold text-phase-y underline underline-offset-4"
               >
                 Clear filters
               </button>
             </div>
           ) : (
             <>
-              {/* Mobile stacked list */}
               <div className="space-y-2.5 md:hidden">
                 {visibleCourses.map((course) => {
                   const meta = CATEGORY_META[course.category];
                   return (
                     <div
                       key={course.code}
-                      className="rounded-xl border border-white/10 bg-obsidian/70 p-3.5 space-y-2"
+                      className="rounded-xl border border-white/12 bg-void/80 p-3.5 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-cyan">
+                        <span className="font-mono text-xs font-semibold text-phase-y">
                           {course.code}
                         </span>
                         <span
@@ -237,7 +241,7 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                       <p className="text-sm font-semibold text-photon">
                         {course.title}
                       </p>
-                      <div className="flex items-center justify-between font-mono text-xs text-muted tabular-nums">
+                      <div className="flex items-center justify-between font-mono text-xs text-mist tabular-nums">
                         <span>
                           L-T-P: {course.lectures}-{course.tutorials}-{course.practicals}
                         </span>
@@ -250,11 +254,10 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                 })}
               </div>
 
-              {/* Desktop & Tablet Table */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-white/10 font-mono text-xs text-muted">
+                    <tr className="border-b border-white/12 font-mono text-xs text-mist">
                       <th className="py-3 pr-4 font-medium">Code</th>
                       <th className="py-3 pr-4 font-medium">Course Title</th>
                       <th className="py-3 pr-4 font-medium">Category</th>
@@ -262,15 +265,15 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                       <th className="py-3 font-medium text-right">Credits</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/8">
+                  <tbody className="divide-y divide-white/10">
                     {visibleCourses.map((course) => {
                       const meta = CATEGORY_META[course.category];
                       return (
                         <tr
                           key={course.code}
-                          className="transition-colors hover:bg-white/[0.025]"
+                          className="transition-colors hover:bg-white/[0.03]"
                         >
-                          <td className="py-3 pr-4 font-mono text-xs font-semibold text-cyan whitespace-nowrap">
+                          <td className="py-3 pr-4 font-mono text-xs font-semibold text-phase-y whitespace-nowrap">
                             {course.code}
                           </td>
                           <td className="py-3 pr-4 font-medium text-photon">
@@ -286,7 +289,7 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
                               {course.category}
                             </span>
                           </td>
-                          <td className="py-3 pr-4 text-right font-mono text-xs text-muted tabular-nums">
+                          <td className="py-3 pr-4 text-right font-mono text-xs text-mist tabular-nums">
                             {course.lectures}-{course.tutorials}-{course.practicals}
                           </td>
                           <td className="py-3 text-right font-mono font-semibold text-photon tabular-nums">
@@ -302,9 +305,9 @@ export function CurriculumExplorer({ compact = false }: CurriculumExplorerProps)
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-muted">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 text-xs text-mist">
           <span className="inline-flex items-center gap-1.5">
-            <BookOpen className="size-3.5 text-cyan" aria-hidden="true" />
+            <BookOpen className="size-3.5 text-phase-y" aria-hidden="true" />
             <span>
               Official BIT Mesra NEP-2020 EEE Curriculum · 168 Total B.Tech. Credits
             </span>

@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Manrope, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono, Manrope, Michroma } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CAMPUS_PROFILE } from "@/data/campus";
+
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
+  display: "swap",
+});
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -27,7 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#070A10",
+  themeColor: "#001840",
   width: "device-width",
   initialScale: 1,
 };
@@ -52,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Oorja — Electrical & Electronics Engineering Club | BIT Mesra Patna",
     description:
-      "Power · Innovate · Drive. Explore BIT Patna EEE labs, live 3-phase waveforms, NEP-2020 curriculum tracks, and student engineering initiatives.",
+      "Power · Innovate · Drive. Explore BIT Patna EEE labs, DOM-synced 3D electrical assemblies, 3-phase waveforms, and NEP-2020 curriculum tracks.",
     type: "website",
     locale: "en_IN",
     siteName: CAMPUS_PROFILE.formalSocietyName,
@@ -67,17 +74,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${michroma.variable} ${archivo.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-obsidian text-photon antialiased flex flex-col">
+      <body className="min-h-screen bg-studio text-navy antialiased flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-cyan focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-obsidian"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-phase-r focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-photon"
         >
           Skip to main content
         </a>
         <Navbar />
-        <main id="main-content" className="flex-1 min-w-0 overflow-x-clip">
+        <main id="main-content" className="relative flex-1 min-w-0 overflow-x-clip">
           {children}
         </main>
         <Footer />

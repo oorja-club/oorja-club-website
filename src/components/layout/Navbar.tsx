@@ -4,22 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Zap, ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/cn";
+import { ArrowUpRight, X } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
+import { CAMPUS_PROFILE } from "@/data/campus";
 
-const NAV_LINKS = [
-  { href: "/#workbench", label: "Signal Bench" },
-  { href: "/#spark", label: "Wings & SPARK" },
-  { href: "/labs", label: "Labs & Faculty" },
-  { href: "/curriculum", label: "EEE Syllabus" },
-  { href: "/#cycles", label: "Cycles" },
+const MENU_ROUTES = [
+  { href: "/#workbench", label: "Signal Bench", index: "[01]" },
+  { href: "/labs", label: "Labs & Faculty", index: "[02]" },
+  { href: "/curriculum", label: "EEE Syllabus", index: "[03]" },
+  { href: "/#spark", label: "SPARK Wing", index: "[04]" },
+  { href: "/join", label: "Join Cohort", index: "[05]" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
-  const mobileOpen = openAtPath === pathname;
+  const menuOpen = openAtPath === pathname;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -30,137 +30,157 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-obsidian/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="group flex items-center gap-3 rounded-lg py-1 pr-2 focus-visible:outline-2 focus-visible:outline-cyan"
-        >
-          <div className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-cyan/35 bg-white/95 p-0.5 shadow-[0_0_16px_rgba(0,240,255,0.18)] transition-transform duration-200 group-hover:scale-105">
-            <Image
-              src={withBasePath("/brand/oorja-emblem.webp")}
-              alt="Oorja Club circular emblem"
-              width={36}
-              height={36}
-              priority
-              className="size-9 rounded-full object-cover"
-            />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-lg font-extrabold tracking-tight text-photon">
+    <>
+      {/* Floating Dual-Tone Capsule Header (PortalGL-inspired) */}
+      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+        <div className="pointer-events-auto inline-flex items-center rounded-full border border-navy/20 bg-white/90 p-1 shadow-[0_14px_34px_-12px_rgba(0,24,64,0.35)] backdrop-blur-md">
+          <Link
+            href="/"
+            onClick={() => setOpenAtPath(null)}
+            className="flex h-10 items-center gap-2.5 rounded-full bg-navy pl-1.5 pr-4 text-photon transition-colors hover:bg-phase-b"
+          >
+            <span className="flex size-7 items-center justify-center rounded-full bg-white p-0.5">
+              <Image
+                src={withBasePath("/brand/oorja-emblem.webp")}
+                alt="Oorja Club circular emblem"
+                width={26}
+                height={26}
+                priority
+                className="size-6 rounded-full object-cover"
+              />
+            </span>
+            <span className="font-wide text-xs tracking-[0.16em] text-photon">
               OORJA
             </span>
-            <span className="font-mono text-[11px] font-medium tracking-wider text-cyan">
-              BIT PATNA · EEE
+            <span className="hidden sm:inline rounded-sm border border-phase-y/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-phase-y">
+              EEE
             </span>
-          </div>
-        </Link>
-
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((item) => {
-            const isActive =
-              item.href !== "/" &&
-              !item.href.startsWith("/#") &&
-              pathname?.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150",
-                  isActive
-                    ? "bg-cyan/12 text-cyan"
-                    : "text-muted hover:bg-white/5 hover:text-photon"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href="https://bitmesra.ac.in/bitpatna"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/10 bg-indigo/70 px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-cyan/35 hover:text-photon"
-            title="BIT Mesra — Patna Off-Campus Official Portal"
-          >
-            <Image
-              src={withBasePath("/brand/bit-mesra-seal.webp")}
-              alt="BIT Mesra Seal"
-              width={20}
-              height={20}
-              className="size-5 rounded-full object-cover"
-            />
-            <span>BIT Mesra Patna</span>
-            <ArrowUpRight className="size-3.5 text-muted" aria-hidden="true" />
-          </a>
-
-          <Link
-            href="/join"
-            className="hidden sm:inline-flex h-10 items-center gap-2 rounded-lg bg-cyan px-4 text-sm font-bold text-obsidian transition-transform duration-150 hover:-translate-y-0.5 hover:bg-cyan/90 active:translate-y-0 touch-manipulation"
-          >
-            <Zap className="size-4" aria-hidden="true" />
-            <span>Join Oorja</span>
           </Link>
 
           <button
             type="button"
             onClick={() => setOpenAtPath((prev) => (prev === pathname ? null : pathname))}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-white/12 bg-panel text-photon transition-colors hover:border-cyan/40 lg:hidden touch-manipulation"
+            aria-expanded={menuOpen}
+            aria-controls="oorja-portal-menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="flex h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold text-navy transition-colors hover:bg-studio touch-manipulation"
           >
-            {mobileOpen ? (
-              <X className="size-5" aria-hidden="true" />
-            ) : (
-              <Menu className="size-5" aria-hidden="true" />
-            )}
+            <span className="hidden sm:inline font-mono text-[11px] text-slate-ink">
+              MENU
+            </span>
+            <span className="flex flex-col gap-1.5" aria-hidden="true">
+              <span className="block h-0.5 w-5 bg-navy" />
+              <span className="block h-0.5 w-5 bg-phase-r" />
+            </span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {mobileOpen ? (
+      {/* PortalGL-Style Dashed Technical Menu Dialog */}
+      {menuOpen ? (
         <div
-          id="mobile-nav-drawer"
-          className="border-t border-white/10 bg-void/98 px-4 pb-6 pt-4 backdrop-blur-xl lg:hidden"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-void/65 px-4 pt-6 backdrop-blur-md"
+          onClick={() => setOpenAtPath(null)}
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
+          <div
+            id="oorja-portal-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Oorja Navigation"
+            onClick={(e) => e.stopPropagation()}
+            className="chamfer-card w-full max-w-md border border-navy/18 bg-studio p-6 text-navy shadow-2xl overscroll-contain"
+          >
+            <div className="flex items-center justify-between pb-4">
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src={withBasePath("/brand/oorja-emblem.webp")}
+                  alt="Oorja emblem"
+                  width={28}
+                  height={28}
+                  className="size-7 rounded-full bg-white object-cover"
+                />
+                <span className="font-wide text-sm tracking-[0.14em] text-navy">
+                  OORJA · EEE
+                </span>
+              </div>
+              <button
+                type="button"
                 onClick={() => setOpenAtPath(null)}
-                className="flex min-h-11 items-center justify-between rounded-lg px-3.5 py-2.5 text-base font-medium text-photon hover:bg-white/5"
+                aria-label="Close navigation dialog"
+                className="inline-flex h-9 w-11 items-center justify-center rounded-full bg-navy text-photon transition-colors hover:bg-phase-r touch-manipulation"
               >
-                <span>{item.label}</span>
-              </Link>
-            ))}
-            <div className="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-4">
-              <Link
-                href="/join"
-                onClick={() => setOpenAtPath(null)}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-cyan px-4 text-sm font-bold text-obsidian"
-              >
-                <Zap className="size-4" aria-hidden="true" />
-                <span>Join Oorja Society</span>
-              </Link>
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav
+              aria-label="Main routes"
+              className="border-y border-dashed border-navy/25 py-5 space-y-2.5"
+            >
+              {MENU_ROUTES.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpenAtPath(null)}
+                  className="group flex items-baseline justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-navy hover:text-photon"
+                >
+                  <span className="font-display text-2xl font-bold tracking-tight">
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y">
+                    {item.index}
+                  </span>
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex items-center justify-between border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
               <a
-                href="https://bitmesra.ac.in/edudepartment/8/92"
+                href={CAMPUS_PROFILE.contacts.portalHomeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/12 bg-panel px-4 text-sm font-medium text-muted"
+                className="inline-flex items-center gap-1 hover:text-phase-r"
               >
-                <span>BIT Patna EEE Dept</span>
-                <ArrowUpRight className="size-4" aria-hidden="true" />
+                <span>BIT Patna</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={CAMPUS_PROFILE.contacts.eeeDeptUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-phase-r"
+              >
+                <span>EEE Dept</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={CAMPUS_PROFILE.contacts.githubOrgUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-phase-r"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
-          </nav>
+
+            <div className="flex items-center justify-between pt-4">
+              <div className="font-mono text-[11px] leading-relaxed text-slate-ink">
+                <p>[01] BIT Mesra · Patna</p>
+                <p>[02] Dept. of EEE (Est. 2006)</p>
+                <p>[03] 168 Credits · NEP-2020</p>
+              </div>
+              <Image
+                src={withBasePath("/brand/bit-mesra-seal.webp")}
+                alt="BIT Mesra Seal"
+                width={44}
+                height={44}
+                className="size-11 rounded-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }
