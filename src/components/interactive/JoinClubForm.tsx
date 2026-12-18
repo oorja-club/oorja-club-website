@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Mail, Send, AlertCircle, Sparkles } from "lucide-react";
 import { CLUB_EVENTS } from "@/content/events";
-import { SPARK_HIGHLIGHT } from "@/content/highlights";
+import { CLUB_WINGS, SPARK_HIGHLIGHT } from "@/content/highlights";
 import {
   buildRsvpPass,
   validateRsvp,
@@ -21,7 +21,7 @@ import { cn } from "@/lib/cn";
 const EVENT_CHOICES = [
   ...CLUB_EVENTS.map((e) => e.title),
   SPARK_HIGHLIGHT.title,
-  "General Club Membership",
+  ...CLUB_WINGS.map((w) => `Wing: ${w}`),
 ];
 
 const INITIAL_FORM: RsvpInput = {

@@ -74,13 +74,36 @@ export function StageApertureBand() {
         </svg>
       </div>
 
-      <div className="relative z-30 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8 space-y-6">
+      <div className="relative z-30 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 space-y-6">
         <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-navy sm:text-5xl">
-          Guided by dedicated mentors.
+          Led by Students. Guided by Mentors.
         </h2>
-        <p className="mx-auto max-w-[46ch] text-base leading-relaxed text-slate-ink sm:text-lg">
-          {CLUB_MENTORS.join(" · ")}
-        </p>
+
+        <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2 text-left">
+          <div className="rounded-2xl border border-navy/12 bg-white/95 p-5 shadow-sm space-y-1.5">
+            <p className="font-mono text-[11px] font-bold text-phase-r">
+              CLUB MENTORS
+            </p>
+            <p className="font-display text-base font-bold text-navy">
+              {CLUB_MENTORS.join(" · ")}
+            </p>
+            <p className="text-xs text-slate-ink">
+              Guiding BIT Mesra Patna&apos;s student society since launch.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-navy/12 bg-white/95 p-5 shadow-sm space-y-1.5">
+            <p className="font-mono text-[11px] font-bold text-phase-b">
+              CORE LEADERSHIP
+            </p>
+            <p className="font-display text-base font-bold text-navy">
+              Nipun Sinha <span className="font-normal text-slate-ink">(OORJA ’27 President · 2K24)</span>
+            </p>
+            <p className="text-xs text-slate-ink">
+              Carrying the baton from Batch 2K23 President Pranjal Bhattacharya.
+            </p>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <a
             href={CLUB_CONFIG.instagramUrl}

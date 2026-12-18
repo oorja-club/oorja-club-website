@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
-import { SHOWCASE_PILLARS } from "@/content/highlights";
+import { CLUB_WINGS, SHOWCASE_PILLARS } from "@/content/highlights";
 import {
   BranchConnectorSvg,
   ChamferVectorFrame,
@@ -57,6 +57,17 @@ export function LaunchpadSequenceBand() {
               <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-navy sm:text-5xl">
                 Six wings. One energized campus club.
               </h2>
+
+              <div className="flex flex-wrap gap-1.5">
+                {CLUB_WINGS.map((wing) => (
+                  <span
+                    key={wing}
+                    className="rounded-full border border-navy/15 bg-white px-3 py-1 font-mono text-[11px] font-medium text-navy"
+                  >
+                    {wing}
+                  </span>
+                ))}
+              </div>
 
               <div className="space-y-4">
                 {SHOWCASE_PILLARS.map((item, idx) => {

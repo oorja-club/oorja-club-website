@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -9,11 +10,11 @@ import { remapRange } from "@/engine/scrollMath";
 import { CLUB_CONFIG } from "@/config/club";
 import { CLUB_EVENTS } from "@/content/events";
 import { SPARK_HIGHLIGHT } from "@/content/highlights";
+import { withBasePath } from "@/lib/assets";
 import {
   ChamferVectorFrame,
   CircleArrowSvg,
   FolderTabSvg,
-  SparkOrbitalSvg,
   StarClusterSvg,
 } from "@/components/svg/PortalSvgs";
 
@@ -95,8 +96,15 @@ export function HorizontalTrackBand() {
                       {SPARK_HIGHLIGHT.description}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/25 bg-navy/90 p-2">
-                    <SparkOrbitalSvg className="w-full h-24" />
+                  <div className="flex items-center justify-center rounded-lg border border-white/25 bg-white py-3 px-4">
+                    <Image
+                      src={withBasePath("/brand/spark-showcase.webp")}
+                      alt="Official SPARK Emblem"
+                      width={300}
+                      height={228}
+                      loading="eager"
+                      className="h-24 w-auto object-contain"
+                    />
                   </div>
                   <div className="flex flex-wrap gap-1.5 border-t border-white/20 pt-3">
                     {SPARK_HIGHLIGHT.tags.map((t) => (

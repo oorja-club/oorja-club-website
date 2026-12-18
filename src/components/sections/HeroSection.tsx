@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CLUB_CONFIG } from "@/config/club";
+import { withBasePath } from "@/lib/assets";
 import { HeroScrollChoreography } from "@/components/transitions/HeroScrollChoreography";
 import {
   CircleArrowSvg,
@@ -23,19 +25,39 @@ export function HeroSection() {
         };
 
   return (
-    <section className="relative bg-studio pt-28 pb-12 sm:pt-36 sm:pb-16">
+    <section className="relative bg-studio pt-28 pb-12 sm:pt-34 sm:pb-16">
       <HeroScrollChoreography>
         <div className="relative z-30 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.p
+          <motion.div
             {...enter(0)}
-            className="font-mono text-xs font-semibold tracking-[0.2em] text-slate-ink"
+            className="flex flex-col items-center justify-center gap-3"
           >
-            BIT MESRA · PATNA CAMPUS
-          </motion.p>
+            <div className="flex items-center gap-3">
+              <Image
+                src={withBasePath("/brand/oorja-crest.webp")}
+                alt="Official Oorja Club Crest"
+                width={52}
+                height={52}
+                priority
+                className="size-12 sm:size-13 rounded-full bg-white p-0.5 object-cover shadow-sm ring-1 ring-navy/15"
+              />
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-slate-ink">
+                BIT MESRA · PATNA CAMPUS
+              </span>
+              <Image
+                src={withBasePath("/brand/bit-mesra-seal.webp")}
+                alt="BIT Mesra Seal"
+                width={40}
+                height={40}
+                priority
+                className="size-10 rounded-full object-cover shadow-sm ring-1 ring-navy/15"
+              />
+            </div>
+          </motion.div>
 
           <motion.div {...enter(0.08)} className="mt-5 space-y-5">
             <h1 className="sr-only">
-              Oorja — Events, Spark &amp; Innovation Showcase at BIT Mesra Patna
+              Oorja Club — BIT Mesra Patna | Energy, Innovation, Technology &amp; Creativity
             </h1>
             <div className="mx-auto flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
               <OorjaApertureSvg
@@ -79,7 +101,7 @@ export function HeroSection() {
       {/* DOM-Tracked 3D Luminous Orbital Discs */}
       <div
         data-portal-scene="hero-discs"
-        className="relative mx-auto mt-8 h-52 max-w-6xl px-4 sm:h-64 lg:h-72"
+        className="relative mx-auto mt-7 h-48 max-w-6xl px-4 sm:h-64 lg:h-72"
       >
         <div className="portal-fallback grid h-full grid-cols-2 items-center gap-4 sm:grid-cols-4 transition-opacity duration-300">
           {[
