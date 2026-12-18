@@ -3,22 +3,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
 import { CLUB_CONFIG } from "@/config/club";
+import {
+  OorjaApertureSvg,
+  SoundWaveSvg,
+  StarClusterSvg,
+  StickyPillWordmarkSvg,
+} from "@/components/svg/PortalSvgs";
 
 const MENU_ROUTES = [
-  { href: "/#launchpad", label: "3D Stator Core", index: "[01]" },
-  { href: "/#workbench", label: "Signal Bench", index: "[02]" },
+  { href: "/tracks", label: "Tracks & Signal Bench", index: "[01]" },
+  { href: "/#launchpad", label: "3D Stator Launchpad", index: "[02]" },
   { href: "/#spark", label: "Wings & SPARK", index: "[03]" },
-  { href: "/#projects", label: "Projects & Team", index: "[04]" },
-  { href: "/join", label: "Join Cohort", index: "[05]" },
+  { href: "/join", label: "Join Oorja Cohort", index: "[04]" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
+  const [soundOn, setSoundOn] = useState(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
   const menuOpen = openAtPath === pathname;
 
   useEffect(() => {
@@ -26,8 +34,71 @@ export function Navbar() {
       if (e.key === "Escape") setOpenAtPath(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+        void audioCtxRef.current.close();
+      }
+    };
   }, []);
+
+  const toggleAmbientHum = () => {
+    if (typeof window === "undefined") return;
+    if (!soundOn) {
+      const AudioCtor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtor) return;
+
+      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
+        const ctx = new AudioCtor();
+        const masterGain = ctx.createGain();
+        masterGain.gain.value = 0.001;
+        masterGain.connect(ctx.destination);
+
+        // Soft 50 Hz mains fundamental + 150 Hz third harmonic studio hum
+        const osc1 = ctx.createOscillator();
+        osc1.type = "sine";
+        osc1.frequency.value = 50;
+        const osc2 = ctx.createOscillator();
+        osc2.type = "triangle";
+        osc2.frequency.value = 150;
+        const subGain = ctx.createGain();
+        subGain.gain.value = 0.18;
+
+        osc1.connect(masterGain);
+        osc2.connect(subGain);
+        subGain.connect(masterGain);
+        osc1.start();
+        osc2.start();
+
+        audioCtxRef.current = ctx;
+        gainNodeRef.current = masterGain;
+      }
+
+      if (audioCtxRef.current.state === "suspended") {
+        void audioCtxRef.current.resume();
+      }
+      if (gainNodeRef.current && audioCtxRef.current) {
+        gainNodeRef.current.gain.setTargetAtTime(
+          0.028,
+          audioCtxRef.current.currentTime,
+          0.12
+        );
+      }
+      setSoundOn(true);
+    } else {
+      if (gainNodeRef.current && audioCtxRef.current) {
+        gainNodeRef.current.gain.setTargetAtTime(
+          0.0001,
+          audioCtxRef.current.currentTime,
+          0.08
+        );
+      }
+      setSoundOn(false);
+    }
+  };
 
   return (
     <>
@@ -36,7 +107,8 @@ export function Navbar() {
           <Link
             href="/"
             onClick={() => setOpenAtPath(null)}
-            className="flex h-10 items-center gap-2.5 rounded-full bg-navy pl-1.5 pr-4 text-photon transition-colors hover:bg-phase-b"
+            aria-label="Oorja Club home"
+            className="flex h-10 items-center gap-2 rounded-full bg-navy pl-1.5 pr-3.5 text-photon transition-colors hover:bg-phase-b"
           >
             <span className="flex size-7 items-center justify-center rounded-full bg-white p-0.5">
               <Image
@@ -48,21 +120,39 @@ export function Navbar() {
                 className="size-6 rounded-full object-cover"
               />
             </span>
-            <span className="font-wide text-xs tracking-[0.16em] text-photon">
-              {CLUB_CONFIG.clubName}
-            </span>
+            <StickyPillWordmarkSvg className="h-3.5 w-auto" />
             <span className="hidden sm:inline rounded-sm border border-phase-y/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-phase-y">
               {CLUB_CONFIG.shortTag}
             </span>
           </Link>
 
+          <Link
+            href="/tracks"
+            className="hidden md:inline-flex h-10 items-center rounded-full px-3.5 font-mono text-[11px] font-semibold text-navy hover:bg-studio transition-colors"
+          >
+            TRACKS
+          </Link>
+
           <button
             type="button"
-            onClick={() => setOpenAtPath((prev) => (prev === pathname ? null : pathname))}
+            onClick={toggleAmbientHum}
+            aria-pressed={soundOn}
+            aria-label={soundOn ? "Mute 50 Hz studio hum" : "Play 50 Hz studio hum"}
+            title={soundOn ? "Mute 50 Hz mains synth" : "Play 50 Hz mains synth"}
+            className="flex h-10 items-center gap-1.5 rounded-full px-3 text-navy transition-colors hover:bg-studio touch-manipulation"
+          >
+            <SoundWaveSvg active={soundOn} className="h-3.5 w-8 text-navy" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setOpenAtPath((prev) => (prev === pathname ? null : pathname))
+            }
             aria-expanded={menuOpen}
             aria-controls="oorja-portal-menu"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold text-navy transition-colors hover:bg-studio touch-manipulation"
+            className="flex h-10 items-center gap-2 rounded-full pl-3 pr-4 text-xs font-semibold text-navy transition-colors hover:bg-studio touch-manipulation"
           >
             <span className="hidden sm:inline font-mono text-[11px] text-slate-ink">
               MENU
@@ -77,7 +167,7 @@ export function Navbar() {
 
       {menuOpen ? (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-void/65 px-4 pt-6 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-void/70 px-4 pt-6 backdrop-blur-md"
           onClick={() => setOpenAtPath(null)}
         >
           <div
@@ -90,13 +180,7 @@ export function Navbar() {
           >
             <div className="flex items-center justify-between pb-4">
               <div className="flex items-center gap-2.5">
-                <Image
-                  src={withBasePath("/brand/oorja-emblem.webp")}
-                  alt="Oorja emblem"
-                  width={28}
-                  height={28}
-                  className="size-7 rounded-full bg-white object-cover"
-                />
+                <OorjaApertureSvg className="size-7" variant="ryb" />
                 <span className="font-wide text-sm tracking-[0.14em] text-navy">
                   {CLUB_CONFIG.clubName} · {CLUB_CONFIG.shortTag}
                 </span>
@@ -162,19 +246,21 @@ export function Navbar() {
               </a>
             </div>
 
-            <div className="flex items-center justify-between pt-4">
-              <div className="font-mono text-[11px] leading-relaxed text-slate-ink">
-                <p>[01] {CLUB_CONFIG.institute}</p>
-                <p>[02] {CLUB_CONFIG.department}</p>
-                <p>[03] {CLUB_CONFIG.motto}</p>
+            <div className="pt-4 grid grid-cols-12 items-center gap-2 font-mono text-[11px] text-slate-ink">
+              <div className="col-span-3 space-y-0.5 tabular-nums">
+                <p>[01]</p>
+                <p>[02]</p>
+                <p>[03]</p>
               </div>
-              <Image
-                src={withBasePath("/brand/bit-mesra-seal.webp")}
-                alt="BIT Mesra Seal"
-                width={44}
-                height={44}
-                className="size-11 rounded-full object-cover"
-              />
+              <div className="col-span-5 space-y-0.5">
+                <p className="font-bold text-navy">{CLUB_CONFIG.clubName} EEE</p>
+                <p>BIT Patna</p>
+                <p>SPARK Wing</p>
+              </div>
+              <div className="col-span-4 flex items-center justify-end gap-2">
+                <StarClusterSvg className="h-6 w-7" />
+                <OorjaApertureSvg className="size-8" variant="ryb" />
+              </div>
             </div>
           </div>
         </div>

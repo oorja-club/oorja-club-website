@@ -45,16 +45,16 @@ export const metadata: Metadata = {
     template: "%s | Oorja · BIT Mesra Patna",
   },
   description:
-    "Official digital headquarters of Oorja Electrical Engineering Society and SPARK at BIT Mesra Off-Campus Patna. Power systems, EV wireless charging, dSPACE HIL control, solar MPPT, and the 168-credit NEP-2020 EEE hub.",
+    "Official digital headquarters of Oorja Electrical Engineering Society and SPARK at BIT Mesra Off-Campus Patna. Three-phase power systems, EV wireless charging, embedded HIL control, solar MPPT, and hands-on student hardware builds.",
   keywords: [
     "Oorja Club",
     "BIT Mesra Patna",
     "BIT Patna EEE",
     "Electrical and Electronics Engineering",
     "SPARK BIT Patna",
-    "dSPACE DS1104",
+    "Power Electronics",
     "EV Wireless Charging",
-    "NEP-2020 EEE Curriculum",
+    "Oorja Hardware Tracks",
   ],
   openGraph: {
     title: "Oorja — Electrical & Electronics Engineering Club | BIT Mesra Patna",

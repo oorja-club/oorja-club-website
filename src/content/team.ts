@@ -10,7 +10,7 @@ export const CLUB_EVENTS: ClubEvent[] = [
     title: "Oorja Induction & DSO Lab Orientation",
     wing: "Oorja Core",
     status: "Open Cycle",
-    timing: "Semester Intake",
+    timing: "New Cohort Intake",
     summary:
       "Hands-on multimeter, oscilloscope probing, and safety orientation inside BIT Patna's EEE laboratories.",
   },

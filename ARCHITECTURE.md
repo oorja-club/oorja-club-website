@@ -2,7 +2,7 @@
 
 ## 1. Modular Team-Distributable Architecture
 
-The codebase separates **data/content**, **3D scenes**, **scroll transitions**, and **UI sections** so multiple Oorja club members can work concurrently in isolated files without touching WebGL internals:
+The codebase separates **data/content**, **SVG geometry**, **3D scenes**, **scroll transitions**, and **routes** so multiple Oorja club members can work concurrently in isolated files without touching WebGL internals:
 
 ```text
 src/
@@ -18,15 +18,18 @@ src/
 │   └── PortalStageClient.tsx    # Lazy client wrapper + WebGL error boundary
 ├── scenes/portalScenes.ts       # Central 3D scene registry (6 electrical portals)
 ├── components/
-│   ├── transitions/             # Reusable PortalGL-grade scroll transitions
+│   ├── svg/PortalSvgs.tsx       # Aperture, Wordmark, Branch Trace, Chevrons, Folder Tabs, Trapezoid Portal
+│   ├── transitions/             # PortalGL-matched scroll transitions
 │   │   ├── HeroScrollChoreography.tsx  # Hero zoom, lift & fade on scroll
 │   │   ├── TearMaskTransition.tsx      # Scroll-driven jagged void->studio tear wipe
-│   │   ├── TiltedLaunchpadBox.tsx      # Scroll-tilting Signal-Red tracking frame
+│   │   ├── LaunchpadSequenceBand.tsx   # 3-2-1 Chevron Stepper + Branch Trace + Tilting Canvas 01
 │   │   ├── StageApertureBand.tsx       # Rotating radial stator aperture watermark
+│   │   ├── HorizontalTrackBand.tsx     # Sticky desktop horizontal scroll card deck
+│   │   ├── TrapezoidPortalBand.tsx     # 3-panel slanted trapezoid portal mask
 │   │   └── HorizonSingularityBand.tsx  # Curved horizon + HUD -> Plasma Singularity
-│   ├── interactive/             # Live 3-phase Oscilloscope + Join Dossier studio
-│   ├── layout/                  # Floating dual-tone capsule Navbar, Sticky pill & Wave Footer
-│   └── sections/HeroSection.tsx # Studio light hero & 3-phase copper-ferrite discs
+│   ├── interactive/             # TracksShowcase (/tracks), OscilloscopeWorkbench & JoinClubForm
+│   ├── layout/                  # Navbar (50 Hz Audio Wave SVG), Sticky pill & Wave Footer
+│   └── sections/HeroSection.tsx # Studio light hero, SVG wordmark & 3-Φ induction discs
 ├── lib/                         # Waveform math, validation, asset basePath, cn()
 └── types/domain.ts              # Strict TypeScript interfaces
 tests/
@@ -35,7 +38,7 @@ tests/
 
 ## 2. Verification & Deployment
 
-- `npm run typecheck` (`tsc --noEmit`)
+- `npm run typecheck` (`next typegen && tsc --noEmit`)
 - `npm run lint` (`eslint .`)
 - `npm test` (`node --experimental-strip-types --test tests/*.test.ts`)
 - `npm run build` (static export -> `./out`)

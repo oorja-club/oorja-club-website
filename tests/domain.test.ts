@@ -50,16 +50,16 @@ test("Join validation enforces BIT Mesra roll pattern and builds clean dossier",
     fullName: "A",
     rollNumber: "12345",
     email: "invalid",
-    semester: "",
+    batchYear: "",
     primaryWing: "",
     roleInterest: "",
     projectIdea: "short",
-    experienceLevel: "Beginner / Sem 1-2",
+    experienceLevel: "Starter Track",
   });
   assert.ok(badErrors.fullName);
   assert.ok(badErrors.rollNumber);
   assert.ok(badErrors.email);
-  assert.ok(badErrors.semester);
+  assert.ok(badErrors.batchYear);
   assert.ok(badErrors.primaryWing);
   assert.ok(badErrors.projectIdea);
 
@@ -67,11 +67,11 @@ test("Join validation enforces BIT Mesra roll pattern and builds clean dossier",
     fullName: "Mohan Sharma",
     rollNumber: "btech/15200/26",
     email: "mohan@bitmesra.ac.in",
-    semester: "Semester II (SP-2027)",
+    batchYear: "1st Year (B.Tech)",
     primaryWing: WINGS_CONTENT[0].title,
     roleInterest: "Hardware Builder",
     projectIdea: "Build a closed-loop buck converter on STM32 with DSO telemetry.",
-    experienceLevel: "Beginner / Sem 1-2" as const,
+    experienceLevel: "Starter Track" as const,
   };
   assert.deepEqual(validateJoinApplication(validInput), {});
   const dossier = buildApplicationDossier(validInput);

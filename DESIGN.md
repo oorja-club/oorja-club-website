@@ -22,10 +22,10 @@ Every surface and accent derives directly from the official Oorja circular logo 
 - **Wide Geometric Mark (`--font-wide`):** `Michroma` — Eurostile-lineage squared wide display font for the `OORJA` emblem wordmark and technical labels.
 - **Editorial Display (`--font-display`):** `Archivo` (`600`, `700`, `800`) with tight `-0.03em` tracking for PortalGL-style stacked high-impact statements.
 - **Body (`--font-sans`):** `Manrope` (`400`, `500`, `600`, `700`) for clean readable technical prose.
-- **Telemetry & Ledger (`--font-mono`):** `JetBrains Mono` (`400`, `500`, `600`) with `tabular-nums` for `[01]` indices, `Canvas 01`, `50.00 Hz`, and `EE24305` course codes.
+- **Telemetry & Ledger (`--font-mono`):** `JetBrains Mono` (`400`, `500`, `600`) with `tabular-nums` for `[01]` indices, `Canvas 01`, `50.00 Hz`, and IEEE project codes.
 
 ## 3. Architectural Geometry & Motion
 
 - **Chamfered Portal Frames:** 45-degree beveled corners (`clip-path: polygon(...)`) and folder-tab badges (`Canvas 01: 3-Φ Stator`, `Bench 01`, `Wing 02: SPARK`) referencing aerospace/electrical schematic enclosures.
 - **Single-Context DOM-Synced WebGL (`PortalWebGLStage`):** One shared Three.js `WebGLRenderer` uses `setScissor` + `getBoundingClientRect()` to project live 3D electrical hardware (floating 3-phase copper-ferrite discs, high-voltage induction core, rotating 3-Φ stator tower, and dual corona portal windows) strictly inside their DOM frames on scroll.
-- **Alternating Light & Dark Narrative Pacing:** Studio Light Hero -> Dark Void Statement -> Crosshair Light Launchpad & Tracking Cards -> Chamfered Quote Portals -> Dark Lab/Curriculum Hub -> Standing-Wave Dithered Busbar Footer.
+- **Alternating Light & Dark Narrative Pacing:** Studio Light Hero -> Dark Void Statement -> Crosshair Light Launchpad & Horizontal Track Cards -> 3-Panel Trapezoid Quote Portal -> Curved Horizon & Plasma Singularity HUD -> Standing-Wave Dithered Busbar Footer.

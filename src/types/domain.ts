@@ -76,9 +76,9 @@ export interface JoinApplicationInput {
   fullName: string;
   rollNumber: string;
   email: string;
-  semester: string;
+  batchYear: string;
   primaryWing: string;
   roleInterest: string;
   projectIdea: string;
-  experienceLevel: "Beginner / Sem 1-2" | "Intermediate / Sem 3-4" | "Builder / Sem 5-8";
+  experienceLevel: "Starter Track" | "Lab Contributor" | "Track Lead Candidate";
 }

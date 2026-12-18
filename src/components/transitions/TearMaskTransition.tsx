@@ -6,46 +6,44 @@ import { useScrollProgress } from "@/engine/useScrollProgress";
 import { remapRange } from "@/engine/scrollMath";
 
 /**
- * Scroll-driven Jagged Tear Mask Transition (PortalGL Dark Void -> Studio Crosshair Grid).
- * Scales and shifts a crisp torn-paper / electrical-arc seam cleanly on scroll.
+ * Scroll-driven High-Detail Jagged Tear Mask Transition (Dark Void -> Studio Crosshair Grid).
+ * Scales vertically and shears horizontally on scroll like a torn electrical schematic edge.
  */
 export function TearMaskTransition() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const progress = useScrollProgress(ref, 0.5);
 
-  const expandScaleY = prefersReduced ? 1 : remapRange(progress, 0.1, 0.65, 1.35, 0.72);
-  const shiftX = prefersReduced ? 0 : remapRange(progress, 0.1, 0.85, -18, 18);
+  const expandScaleY = prefersReduced ? 1 : remapRange(progress, 0.08, 0.72, 1.42, 0.68);
+  const shiftX = prefersReduced ? 0 : remapRange(progress, 0.08, 0.88, -26, 26);
 
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative -mt-1 h-24 w-full overflow-hidden bg-void sm:h-32"
+      className="relative -mt-1 h-28 w-full overflow-hidden bg-void sm:h-40"
     >
-      {/* Jagged SVG Tear Edge transitioning #030A1C Void -> #F5F6F8 Studio Crosshair */}
       <svg
-        viewBox="0 0 1440 140"
+        viewBox="0 0 1440 180"
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full origin-bottom"
         style={{
-          transform: `translate3d(${shiftX.toFixed(1)}px, 0, 0) scaleY(${expandScaleY.toFixed(3)}) scaleX(1.04)`,
+          transform: `translate3d(${shiftX.toFixed(1)}px, 0, 0) scaleY(${expandScaleY.toFixed(3)}) scaleX(1.06)`,
           willChange: prefersReduced ? "auto" : "transform",
         }}
       >
-        {/* High-voltage gold & red subtle arc trace behind tear ridge */}
         <path
-          d="M0,78 L95,52 L175,86 L280,44 L365,92 L470,40 L565,78 L660,34 L750,84 L855,38 L945,88 L1045,42 L1145,80 L1245,38 L1345,76 L1440,54 L1440,140 L0,140 Z"
+          d="M0,112 L52,82 L94,104 L148,58 L206,96 L256,66 L312,116 L378,48 L434,94 L492,56 L556,108 L618,44 L682,92 L746,52 L812,110 L876,46 L944,98 L1008,58 L1070,104 L1132,48 L1198,96 L1264,54 L1328,100 L1388,62 L1440,88 L1440,180 L0,180 Z"
           fill="#D80000"
-          fillOpacity="0.82"
+          fillOpacity="0.88"
         />
         <path
-          d="M0,84 L95,58 L175,92 L280,50 L365,97 L470,46 L565,83 L660,40 L750,89 L855,44 L945,93 L1045,48 L1145,85 L1245,44 L1345,81 L1440,60 L1440,140 L0,140 Z"
+          d="M0,120 L52,90 L94,112 L148,66 L206,104 L256,74 L312,124 L378,56 L434,102 L492,64 L556,116 L618,52 L682,100 L746,60 L812,118 L876,54 L944,106 L1008,66 L1070,112 L1132,56 L1198,104 L1264,62 L1328,108 L1388,70 L1440,96 L1440,180 L0,180 Z"
           fill="#F8C000"
-          fillOpacity="0.9"
+          fillOpacity="0.92"
         />
         <path
-          d="M0,90 L95,64 L175,98 L280,56 L365,102 L470,52 L565,89 L660,46 L750,94 L855,50 L945,98 L1045,54 L1145,91 L1245,50 L1345,87 L1440,66 L1440,140 L0,140 Z"
+          d="M0,128 L52,98 L94,120 L148,74 L206,112 L256,82 L312,132 L378,64 L434,110 L492,72 L556,124 L618,60 L682,108 L746,68 L812,126 L876,62 L944,114 L1008,74 L1070,120 L1132,64 L1198,112 L1264,70 L1328,116 L1388,78 L1440,104 L1440,180 L0,180 Z"
           fill="#F5F6F8"
         />
       </svg>

@@ -3,10 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, Zap } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import { CLUB_CONFIG } from "@/config/club";
 import { withBasePath } from "@/lib/assets";
 import { HeroScrollChoreography } from "@/components/transitions/HeroScrollChoreography";
+import {
+  CircleArrowSvg,
+  OorjaApertureSvg,
+  OorjaWordmarkSvg,
+} from "@/components/svg/PortalSvgs";
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
@@ -49,26 +54,26 @@ export function HeroSection() {
             />
           </motion.div>
 
-          <motion.div {...enter(0.08)} className="mt-7 space-y-4">
-            <div
-              className="flex flex-wrap items-center justify-center gap-3 sm:gap-5"
-              aria-label="Oorja Electrical & Electronics Engineering Club"
-            >
-              <h1 className="font-wide text-4xl tracking-[0.14em] text-navy sm:text-6xl lg:text-[4.75rem]">
-                {CLUB_CONFIG.clubName}
-              </h1>
-              <span className="chamfer-card inline-flex bg-navy p-[2.5px]">
-                <span className="chamfer-card inline-flex items-center bg-studio px-4 py-1 font-wide text-3xl tracking-[0.14em] text-phase-r sm:text-5xl lg:text-[4rem]">
-                  {CLUB_CONFIG.shortTag}
-                </span>
-              </span>
+          <motion.div {...enter(0.08)} className="mt-7 space-y-5">
+            <h1 className="sr-only">
+              Oorja — Electrical &amp; Electronics Engineering Club, BIT Mesra Patna
+            </h1>
+            <div className="mx-auto flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+              <OorjaApertureSvg
+                className="size-12 sm:size-14 shrink-0"
+                variant="ryb"
+              />
+              <OorjaWordmarkSvg
+                className="w-full max-w-[340px] sm:max-w-[540px] h-auto"
+                theme="light"
+              />
             </div>
 
-            <p className="mx-auto max-w-[52ch] text-base leading-relaxed text-slate-ink sm:text-lg">
-              The student Electrical &amp; Electronics Engineering society at BIT
-              Mesra Patna — turning high-voltage theory, power electronics, and
+            <p className="mx-auto max-w-[50ch] text-base leading-relaxed text-slate-ink sm:text-lg">
+              The Electrical &amp; Electronics Engineering society at BIT Mesra
+              Patna — turning high-voltage theory, power electronics, and
               embedded control into live hardware.{" "}
-              <em className="font-medium text-phase-r not-italic sm:italic">
+              <em className="font-semibold text-phase-r not-italic sm:italic">
                 Wired to build.
               </em>
             </p>
@@ -86,12 +91,12 @@ export function HeroSection() {
               <span>Join Oorja Cohort</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <a
-              href="#workbench"
+            <Link
+              href="/tracks"
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-b hover:text-phase-b sm:w-auto touch-manipulation"
             >
-              <span>Launch Signal Bench</span>
-            </a>
+              <span>Explore Tracks &amp; Signal Bench</span>
+            </Link>
           </motion.div>
         </div>
       </HeroScrollChoreography>
@@ -124,7 +129,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Club Telemetry Strip + PortalGL-style Animated Scroll Cue */}
+      {/* Bottom Club Telemetry Strip + PortalGL Animated Scroll Cue */}
       <div className="relative z-30 mx-auto mt-4 flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-xs text-slate-ink tabular-nums">
           <span>{CLUB_CONFIG.motto.toUpperCase()}</span>
@@ -138,11 +143,11 @@ export function HeroSection() {
 
         <a
           href="#void-statement"
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-phase-r hover:text-phase-r"
+          className="inline-flex min-h-10 items-center gap-2.5 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-phase-r hover:text-phase-r"
         >
           <span>Continue scrolling</span>
-          <span className="animate-breathe-cue inline-flex size-5 items-center justify-center rounded-full bg-navy text-photon">
-            <ArrowDown className="size-3" aria-hidden="true" />
+          <span className="animate-breathe-cue inline-flex items-center">
+            <CircleArrowSvg direction="down" className="size-5 text-navy" />
           </span>
         </a>
       </div>

@@ -4,7 +4,7 @@ export interface ValidationErrors {
   fullName?: string;
   rollNumber?: string;
   email?: string;
-  semester?: string;
+  batchYear?: string;
   primaryWing?: string;
   projectIdea?: string;
 }
@@ -33,8 +33,8 @@ export function validateJoinApplication(input: JoinApplicationInput): Validation
     errors.email = "Enter a valid email address (e.g., name@bitmesra.ac.in).";
   }
 
-  if (!input.semester.trim()) {
-    errors.semester = "Select your current semester.";
+  if (!input.batchYear.trim()) {
+    errors.batchYear = "Select your batch year.";
   }
 
   if (!input.primaryWing.trim()) {
@@ -61,7 +61,7 @@ export function buildApplicationDossier(input: JoinApplicationInput): {
     `Applicant Name   : ${input.fullName.trim()}`,
     `BIT Roll Number  : ${cleanRoll}`,
     `Email            : ${input.email.trim()}`,
-    `Semester         : ${input.semester}`,
+    `Batch / Year     : ${input.batchYear}`,
     `Experience Tier  : ${input.experienceLevel}`,
     `Preferred Wing   : ${input.primaryWing}`,
     `Interest / Role  : ${input.roleInterest || "General Member / Builder"}`,

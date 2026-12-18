@@ -17,11 +17,11 @@ const INITIAL_FORM: JoinApplicationInput = {
   fullName: "",
   rollNumber: "",
   email: "",
-  semester: "Semester II (SP-2027)",
+  batchYear: "1st Year (B.Tech)",
   primaryWing: WING_OPTIONS[0],
   roleInterest: "Hardware & Lab Builder",
   projectIdea: "",
-  experienceLevel: "Beginner / Sem 1-2",
+  experienceLevel: "Starter Track",
 };
 
 export function JoinClubForm() {
@@ -177,26 +177,22 @@ export function JoinClubForm() {
 
           <div>
             <label
-              htmlFor="field-semester"
+              htmlFor="field-batchYear"
               className="block text-sm font-semibold text-navy"
             >
-              Current Semester
+              Batch / Year
             </label>
             <select
-              id="field-semester"
-              name="semester"
-              value={form.semester}
-              onChange={(e) => setForm({ ...form, semester: e.target.value })}
+              id="field-batchYear"
+              name="batchYear"
+              value={form.batchYear}
+              onChange={(e) => setForm({ ...form, batchYear: e.target.value })}
               className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
             >
-              <option>Semester I (MO-2026)</option>
-              <option>Semester II (SP-2027)</option>
-              <option>Semester III</option>
-              <option>Semester IV</option>
-              <option>Semester V</option>
-              <option>Semester VI</option>
-              <option>Semester VII</option>
-              <option>Semester VIII</option>
+              <option>1st Year (B.Tech)</option>
+              <option>2nd Year (B.Tech)</option>
+              <option>3rd Year (B.Tech)</option>
+              <option>4th Year / PG</option>
             </select>
           </div>
         </div>
@@ -243,9 +239,9 @@ export function JoinClubForm() {
               }
               className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
             >
-              <option value="Beginner / Sem 1-2">Beginner / Sem 1-2</option>
-              <option value="Intermediate / Sem 3-4">Intermediate / Sem 3-4</option>
-              <option value="Builder / Sem 5-8">Builder / Sem 5-8</option>
+              <option value="Starter Track">Starter Track (First Build)</option>
+              <option value="Lab Contributor">Lab Contributor (PCB / CAD / Sim)</option>
+              <option value="Track Lead Candidate">Track Lead Candidate (Hardware + GitHub)</option>
             </select>
           </div>
         </div>

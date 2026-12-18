@@ -4,6 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import { CLUB_CONFIG } from "@/config/club";
 import { withBasePath } from "@/lib/assets";
 import { FooterWaveCanvas } from "@/components/layout/FooterWaveCanvas";
+import {
+  OorjaApertureSvg,
+  OorjaWordmarkSvg,
+  StarClusterSvg,
+} from "@/components/svg/PortalSvgs";
 
 export function Footer() {
   return (
@@ -13,21 +18,12 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div
-          className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 select-none"
-          aria-hidden="true"
-        >
-          <span className="font-wide text-4xl tracking-[0.14em] text-studio sm:text-6xl lg:text-[5.25rem]">
-            {CLUB_CONFIG.clubName}
-          </span>
-          <span className="chamfer-card inline-flex bg-studio/85 p-[2px]">
-            <span
-              className="chamfer-card inline-flex items-center bg-void px-4 py-1 font-wide text-3xl tracking-[0.14em] text-transparent sm:text-5xl lg:text-[4.5rem]"
-              style={{ WebkitTextStroke: "2px #EAECEF" }}
-            >
-              {CLUB_CONFIG.shortTag}
-            </span>
-          </span>
+        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+          <OorjaApertureSvg className="size-11 sm:size-12 shrink-0" variant="mono-light" />
+          <OorjaWordmarkSvg
+            className="w-full max-w-[440px] sm:max-w-[680px] h-auto"
+            theme="dark"
+          />
         </div>
 
         <div className="mt-10 grid gap-8 border-t border-white/12 pt-10 sm:grid-cols-3 lg:grid-cols-4">
@@ -35,13 +31,13 @@ export function Footer() {
             <p className="font-mono text-xs text-phase-y">EXPLORE</p>
             <ul className="space-y-2">
               <li>
-                <Link href="/#launchpad" className="hover:text-photon transition-colors">
-                  3D Stator Core
+                <Link href="/tracks" className="hover:text-photon transition-colors">
+                  Hardware Tracks &amp; Bench
                 </Link>
               </li>
               <li>
-                <Link href="/#workbench" className="hover:text-photon transition-colors">
-                  Signal Bench
+                <Link href="/#launchpad" className="hover:text-photon transition-colors">
+                  3D Stator Launchpad
                 </Link>
               </li>
               <li>
@@ -50,8 +46,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#projects" className="hover:text-photon transition-colors">
-                  Projects &amp; Team
+                <Link href="/join" className="hover:text-photon transition-colors">
+                  Join Oorja Cohort
                 </Link>
               </li>
             </ul>
@@ -115,10 +111,9 @@ export function Footer() {
                   {CLUB_CONFIG.deptEmail}
                 </a>
               </li>
-              <li>
-                <Link href="/join" className="text-phase-y font-semibold hover:underline">
-                  Join Oorja Cohort
-                </Link>
+              <li className="pt-1 flex items-center gap-2 font-mono text-[11px] text-mist/80">
+                <StarClusterSvg className="h-5 w-6" />
+                <span>BUILD INSIDE THE FIELD</span>
               </li>
             </ul>
           </div>
@@ -130,6 +125,7 @@ export function Footer() {
                 alt="Oorja Club circular emblem"
                 width={44}
                 height={44}
+                loading="eager"
                 className="size-11 rounded-full bg-white p-0.5 object-cover"
               />
               <Image
@@ -137,6 +133,7 @@ export function Footer() {
                 alt="BIT Mesra official seal"
                 width={44}
                 height={44}
+                loading="eager"
                 className="size-11 rounded-full object-cover"
               />
             </div>
@@ -158,13 +155,8 @@ export function Footer() {
 
       <div
         aria-hidden="true"
-        className="footer-busbar-glow pointer-events-none h-24 w-full"
+        className="footer-busbar-glow pointer-events-none h-16 w-full"
       />
-
-      <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 pt-2 font-mono text-[11px] text-phase-r sm:px-6 lg:px-8">
-        <span>BIT PATNA · CAMPUS 08</span>
-        <span>&ldquo;{CLUB_CONFIG.motto}&rdquo;</span>
-      </div>
     </footer>
   );
 }

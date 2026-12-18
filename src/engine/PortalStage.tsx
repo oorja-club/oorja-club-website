@@ -58,8 +58,8 @@ export function PortalStage() {
     };
     const scenes = createPortalScenes(tracker);
 
-    // Smooth per-portal damped scroll values prevent abrupt step snaps
-    const smoothedProgress = new Map<PortalSceneId, number>();
+    // Smooth per-portal element damped scroll values prevent abrupt step snaps
+    const smoothedProgress = new WeakMap<HTMLElement, number>();
 
     let pointerX = 0;
     let pointerY = 0;
@@ -127,9 +127,9 @@ export function PortalStage() {
         if (scissorW <= 2 || scissorH <= 2) return;
 
         const rawProgress = elementScrollProgress(rect.top, rect.height, canvasH);
-        const prevProgress = smoothedProgress.get(sceneId) ?? rawProgress;
+        const prevProgress = smoothedProgress.get(el) ?? rawProgress;
         const smoothProgress = lerp(prevProgress, rawProgress, damp);
-        smoothedProgress.set(sceneId, smoothProgress);
+        smoothedProgress.set(el, smoothProgress);
 
         entry.camera.aspect = rect.width / rect.height;
         entry.camera.updateProjectionMatrix();
