@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, Zap, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { withBasePath } from "@/lib/assets";
 
 const NAV_LINKS = [
   { href: "/#workbench", label: "Signal Bench" },
@@ -37,7 +38,7 @@ export function Navbar() {
         >
           <div className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-cyan/35 bg-white/95 p-0.5 shadow-[0_0_16px_rgba(0,240,255,0.18)] transition-transform duration-200 group-hover:scale-105">
             <Image
-              src="/brand/oorja-emblem.webp"
+              src={withBasePath("/brand/oorja-emblem.webp")}
               alt="Oorja Club circular emblem"
               width={36}
               height={36}
@@ -87,7 +88,7 @@ export function Navbar() {
             title="BIT Mesra — Patna Off-Campus Official Portal"
           >
             <Image
-              src="/brand/bit-mesra-seal.webp"
+              src={withBasePath("/brand/bit-mesra-seal.webp")}
               alt="BIT Mesra Seal"
               width={20}
               height={20}

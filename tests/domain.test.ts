@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { EEE_CURRICULUM } from "../src/data/curriculum.ts";
 import { computeElectricalWaveforms } from "../src/lib/electrical-sim.ts";
 import { buildApplicationDossier, validateJoinApplication } from "../src/lib/validation.ts";
+import { withBasePath } from "../src/lib/assets.ts";
 
 test("NEP-2020 EEE curriculum sums to exactly 168 credits across 8 semesters", () => {
   assert.equal(EEE_CURRICULUM.length, 8);
@@ -67,4 +68,9 @@ test("Join validation enforces BIT Mesra roll pattern and builds clean dossier",
   const dossier = buildApplicationDossier(validInput);
   assert.ok(dossier.subject.includes("BTECH/15200/26"));
   assert.ok(dossier.mailtoHref.startsWith("mailto:oorjaclubbitp@gmail.com"));
+});
+
+test("Asset path helper preserves leading slash cleanly", () => {
+  assert.equal(withBasePath("/brand/oorja-emblem.webp"), "/brand/oorja-emblem.webp");
+  assert.equal(withBasePath("brand/oorja-emblem.webp"), "/brand/oorja-emblem.webp");
 });

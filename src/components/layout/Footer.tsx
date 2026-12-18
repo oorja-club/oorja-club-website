@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { CAMPUS_PROFILE } from "@/data/campus";
+import { withBasePath } from "@/lib/assets";
 
 export function Footer() {
   return (
@@ -12,7 +13,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-full border border-cyan/35 bg-white/95 p-0.5">
                 <Image
-                  src="/brand/oorja-emblem.webp"
+                  src={withBasePath("/brand/oorja-emblem.webp")}
                   alt="Oorja Club emblem"
                   width={40}
                   height={40}

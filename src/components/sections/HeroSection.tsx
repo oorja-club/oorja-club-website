@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Activity, Zap } from "lucide-react";
 import { ElectromagneticHeroWrapper } from "@/components/three/ElectromagneticHeroWrapper";
 import { CAMPUS_PROFILE } from "@/data/campus";
+import { withBasePath } from "@/lib/assets";
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
@@ -36,7 +37,7 @@ export function HeroSection() {
               className="inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-panel/85 px-3.5 py-1.5 backdrop-blur-md"
             >
               <Image
-                src="/brand/bit-mesra-seal.webp"
+                src={withBasePath("/brand/bit-mesra-seal.webp")}
                 alt="BIT Mesra Seal"
                 width={24}
                 height={24}
