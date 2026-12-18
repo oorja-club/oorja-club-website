@@ -1,0 +1,19 @@
+# Dependencies & caches
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build & export output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Verification artifacts
+.audit-shots/
+shots/
+
+# Local environment & OS files
+.env*
+.DS_Store
+*.log

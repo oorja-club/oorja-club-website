@@ -1,0 +1,88 @@
+export const CAMPUS_PROFILE = {
+  clubName: "Oorja",
+  formalSocietyName: "Oorja Electrical Engineering Society",
+  motto: "Power · Innovate · Drive",
+  bannerTagline: "Powering Ideas | Building Tomorrow",
+  department: "Department of Electrical and Electronics Engineering (EEE)",
+  institute: "Birla Institute of Technology (BIT), Mesra — Patna Off-Campus",
+  shortInstitute: "BIT Mesra · Patna Campus",
+  establishedYear: 2006,
+  campusId: 8,
+  address: {
+    street: "PO BV College, Near JPNI Airport",
+    city: "Patna",
+    state: "Bihar",
+    postalCode: "800014",
+    country: "India",
+    full: "PO BV College, Near JPNI Airport, Patna – 800014, Bihar, India",
+  },
+  contacts: {
+    clubEmail: "oorjaclubbitp@gmail.com",
+    deptEmail: "eeebitp@bitmesra.ac.in",
+    campusEmail: "bitpatna@bitmesra.ac.in",
+    campusPhone: "+91 92644 50104",
+    githubOrgUrl: "https://github.com/oorja-club",
+    githubRepoUrl: "https://github.com/oorja-club/oorja-club-website",
+    portalHomeUrl: "https://bitmesra.ac.in/bitpatna",
+    eeeDeptUrl: "https://bitmesra.ac.in/edudepartment/8/92",
+    eeeFacultyUrl: "https://bitmesra.ac.in/edudepartment/facultyList/8/92",
+    erpPortalUrl: "https://erpportal.bitmesra.ac.in",
+    centralSiteUrl: "https://bitmesra.ac.in",
+  },
+  curriculumMeta: {
+    framework: "NEP-2020 CBCS & OBE",
+    effectivePattern: "MO-2024 Onwards",
+    totalCredits: 168,
+    yearCredits: [
+      { year: "Year 1", credits: 44.5 },
+      { year: "Year 2", credits: 47.5 },
+      { year: "Year 3", credits: 46.5 },
+      { year: "Year 4", credits: 29.5 },
+    ],
+    assessmentSplit: "50% Continuous Internal (25% Mid-Sem + 20% Quizzes + 5% TA) · 50% End-Sem",
+  },
+  researchGrantHighlight: {
+    amount: "₹1.50 Crore",
+    agency: "ANRF (EV Mission)",
+    title:
+      "Development of High-Power Grid-Friendly Conductive and Static Wireless Chargers for Electric Vehicles",
+    department: "Electrical & Electronics Engineering, BIT Mesra Patna",
+    investigators: "Dr. Aftab Alam & Dr. S. Shiva Kumar",
+  },
+  alumniBenchmarks: [
+    {
+      name: "Gaurav Kumar",
+      cohort: "B.Tech. EEE (2020 Passout)",
+      achievement: "All India Rank 1 — GATE 2022 (EE)",
+      year: "2022",
+    },
+    {
+      name: "Saurabh Raj",
+      cohort: "B.E. EEE (2018 Passout)",
+      achievement: "All India Rank 34 — UPSC Engineering Services Exam",
+      year: "2020",
+    },
+  ],
+  campusResources: [
+    {
+      name: "MATLAB Campus TAH License",
+      description: "Institute-wide Simulink, Simscape Electrical & Control System Toolbox portal.",
+      href: "https://www.mathworks.com/academia/tah-portal/birla-institute-of-technology-1095860.html",
+    },
+    {
+      name: "Central Library & IEEE Xplore",
+      description: "RemoteXs off-campus access to IEEE IEL, ScienceDirect, and SpringerLink.",
+      href: "https://bitmesra.remotexs.in/user/login",
+    },
+    {
+      name: "EEE Question Paper Archive",
+      description: "Official BIT Mesra central repository of Mid-Sem and End-Sem papers.",
+      href: "https://bitmesra.ac.in/Other-Department-Pages/content/1/258/448",
+    },
+    {
+      name: "Patna Campus Notices",
+      description: "Official campus circulars, academic calendars, and reporting schedules.",
+      href: "https://bitmesra.ac.in/updates/current/8",
+    },
+  ],
+} as const;

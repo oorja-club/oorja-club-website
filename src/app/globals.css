@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #070a10;
+  --color-void: #0a0d14;
+  --color-panel: #111726;
+  --color-indigo: #161b2e;
+  --color-elevated: #1c243b;
+  --color-cyan: #00f0ff;
+  --color-cyan-deep: #0891b2;
+  --color-amber: #ffb800;
+  --color-phase-r: #ff3b5c;
+  --color-photon: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-subtle: #64748b;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    background-color: #070a10;
+    color: #f8fafc;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #070a10;
+    color: #f8fafc;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(0, 240, 255, 0.14);
+  }
+
+  ::selection {
+    background-color: rgba(0, 240, 255, 0.24);
+    color: #f8fafc;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom switchgear scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070a10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c243b;
+  border-radius: 999px;
+  border: 2px solid #070a10;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+}
+
+/* Elevated switchgear surface */
+.panel-surface {
+  background: linear-gradient(160deg, rgba(22, 27, 46, 0.88) 0%, rgba(10, 13, 20, 0.94) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(248, 250, 252, 0.05);
+}
+
+.panel-surface-cyan {
+  background: linear-gradient(160deg, rgba(17, 25, 44, 0.92) 0%, rgba(8, 12, 22, 0.96) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  box-shadow: 0 24px 52px -24px rgba(0, 240, 255, 0.14), inset 0 1px 0 rgba(0, 240, 255, 0.12);
+}
+
+/* Range slider styling for oscilloscope lab bench */
+input[type="range"].electric-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #1c243b;
+  cursor: pointer;
+}
+
+input[type="range"].electric-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #00f0ff;
+  border: 2px solid #070a10;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+  transition: transform 160ms ease;
+}
+
+input[type="range"].electric-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].electric-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #00f0ff;
+  border: 2px solid #070a10;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
