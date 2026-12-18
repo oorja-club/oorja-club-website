@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Sparkles, ArrowRight, Cpu } from "lucide-react";
-import { useScrollProgress } from "@/engine/useScrollProgress";
+import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
 import { CLUB_CONFIG } from "@/config/club";
 import { SPARK_WING, WINGS_CONTENT } from "@/content/wings";
@@ -17,34 +17,48 @@ import {
 } from "@/components/svg/PortalSvgs";
 
 /**
- * PortalGL `#track` horizontal sticky scroll band:
- * On desktop (`lg+`), vertical scroll drives horizontal translation across
- * SVG-framed cards, the SPARK scanline telemetry deck, and BIT Patna PO ledger.
+ * Distilled PortalGL `#track` horizontal sticky scroll band:
+ * Measures exact pixel travel (`rail.scrollWidth - container.clientWidth`) dynamically
+ * so the 4 focused club cards glide edge-to-edge smoothly on desktop without clipping.
  */
 export function HorizontalTrackBand() {
   const outerRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
-  const progress = useScrollProgress(outerRef, 0.45);
 
-  const shiftX = prefersReduced
-    ? 0
-    : remapRange(progress, 0.08, 0.9, 0, -56);
+  const onFrame = useCallback((progress: number) => {
+    const rail = railRef.current;
+    const viewport = viewportRef.current;
+    if (!rail || !viewport) return;
+
+    if (window.innerWidth < 1024) {
+      rail.style.transform = "none";
+      return;
+    }
+
+    const maxTravel = Math.max(0, rail.scrollWidth - viewport.clientWidth);
+    const shiftPx = remapRange(progress, 0.12, 0.88, 0, -maxTravel, true);
+    rail.style.transform = `translate3d(${shiftPx.toFixed(1)}px, 0, 0)`;
+  }, []);
+
+  useScrollDrive(outerRef, onFrame, { speed: 10, fallbackProgress: 0.45 });
 
   return (
     <section
       ref={outerRef}
       id="spark"
-      className="relative bg-studio lg:min-h-[215vh] scroll-mt-24 text-navy"
+      className="relative bg-studio lg:min-h-[210vh] scroll-mt-24 text-navy"
     >
-      <div className="lg:sticky lg:top-20 lg:overflow-hidden py-16 sm:py-20">
+      <div className="lg:sticky lg:top-20 py-16 sm:py-20">
         <div className="relative z-30 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-xl space-y-2">
             <h2 className="font-display text-3xl font-extrabold text-navy sm:text-5xl">
               Track anything. Power every wing.
             </h2>
             <p className="text-base text-slate-ink">
-              Four focused hardware streams plus SPARK — clean enough for every
-              member team to fork, own, and ship.
+              Four focused hardware wings + SPARK — cleanly structured to hand
+              to any BIT Patna engineering squad.
             </p>
           </div>
           <Link
@@ -56,17 +70,14 @@ export function HorizontalTrackBand() {
           </Link>
         </div>
 
-        {/* Horizontal track container (scroll-translated on desktop, clean grid/rail on mobile) */}
-        <div className="px-4 sm:px-6 lg:px-8">
+        <div ref={viewportRef} className="overflow-hidden">
           <div
-            className="grid gap-6 md:grid-cols-2 lg:flex lg:w-[215%] lg:gap-7"
-            style={{
-              transform: `translate3d(${shiftX.toFixed(2)}%, 0, 0)`,
-              willChange: prefersReduced ? "auto" : "transform",
-            }}
+            ref={railRef}
+            className="grid gap-6 px-4 sm:px-6 md:grid-cols-2 lg:flex lg:w-max lg:gap-7 lg:px-10"
+            style={{ willChange: prefersReduced ? "auto" : "transform" }}
           >
-            {/* Card 1: SPARK Red Scanline Telemetry Card with Folder Tab */}
-            <div className="min-w-0 lg:w-[410px] shrink-0">
+            {/* Card 1: SPARK Red Scanline Telemetry Card */}
+            <div className="min-w-0 lg:w-[400px] shrink-0">
               <FolderTabSvg
                 label={SPARK_WING.badge}
                 tone="red"
@@ -75,51 +86,48 @@ export function HorizontalTrackBand() {
               <ChamferVectorFrame
                 variant="top-right"
                 strokeColor="#D80000"
-                className="scanline-red p-6 text-photon"
+                className="scanline-red p-6 text-photon h-[390px]"
               >
-                <div className="flex h-full flex-col justify-between gap-5">
-                  <div className="space-y-3">
-                    <p className="font-mono text-[11px] text-phase-y">
-                      {SPARK_WING.sublabel}
-                    </p>
+                <div className="flex h-full flex-col justify-between gap-4">
+                  <div className="space-y-2.5">
                     <h3 className="font-display text-2xl font-extrabold text-photon">
                       {SPARK_WING.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-photon/95">
                       {SPARK_WING.description}
                     </p>
-                    <div className="rounded-lg border border-white/25 bg-navy/90 p-3">
-                      <svg
-                        viewBox="0 0 360 88"
-                        className="w-full h-auto"
-                        role="img"
-                        aria-label="SPARK four-pillar busbar"
-                      >
-                        <line x1="24" y1="24" x2="336" y2="24" stroke="#F8C000" strokeWidth="2.5" />
-                        {SPARK_WING.pillars.map((pill, i) => {
-                          const x = 48 + i * 88;
-                          const color = ["#D80000", "#F8C000", "#1E6BFF", "#FFFFFF"][i];
-                          return (
-                            <g key={pill}>
-                              <line x1={x} y1="24" x2={x} y2="52" stroke={color} strokeWidth="2" />
-                              <circle cx={x} cy="24" r="4" fill={color} />
-                              <circle cx={x} cy="52" r="5.5" fill="#001840" stroke={color} strokeWidth="2" />
-                              <text
-                                x={x}
-                                y="76"
-                                fill="#FFFFFF"
-                                fontSize="9.5"
-                                fontWeight="700"
-                                textAnchor="middle"
-                                fontFamily="monospace"
-                              >
-                                {pill}
-                              </text>
-                            </g>
-                          );
-                        })}
-                      </svg>
-                    </div>
+                  </div>
+                  <div className="rounded-lg border border-white/25 bg-navy/90 p-3">
+                    <svg
+                      viewBox="0 0 360 80"
+                      className="w-full h-auto"
+                      role="img"
+                      aria-label="SPARK four-pillar busbar"
+                    >
+                      <line x1="24" y1="22" x2="336" y2="22" stroke="#F8C000" strokeWidth="2.5" />
+                      {SPARK_WING.pillars.map((pill, i) => {
+                        const x = 48 + i * 88;
+                        const color = ["#D80000", "#F8C000", "#1E6BFF", "#FFFFFF"][i];
+                        return (
+                          <g key={pill}>
+                            <line x1={x} y1="22" x2={x} y2="48" stroke={color} strokeWidth="2" />
+                            <circle cx={x} cy="22" r="4" fill={color} />
+                            <circle cx={x} cy="48" r="5" fill="#001840" stroke={color} strokeWidth="2" />
+                            <text
+                              x={x}
+                              y="70"
+                              fill="#FFFFFF"
+                              fontSize="9.5"
+                              fontWeight="700"
+                              textAnchor="middle"
+                              fontFamily="monospace"
+                            >
+                              {pill}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
                   </div>
                   <div className="flex flex-wrap gap-1.5 border-t border-white/20 pt-3">
                     {SPARK_WING.tags.map((t) => (
@@ -135,21 +143,21 @@ export function HorizontalTrackBand() {
               </ChamferVectorFrame>
             </div>
 
-            {/* Cards 2..4: Core Oorja Technical Wings rendered in Double-Notch & Top-Right Vector SVGs */}
-            {WINGS_CONTENT.map((wing, idx) => (
+            {/* Cards 2 & 3: Streamlined Wing Cards */}
+            {WINGS_CONTENT.slice(0, 2).map((wing, idx) => (
               <div key={wing.id} className="min-w-0 lg:w-[375px] shrink-0">
                 <FolderTabSvg
                   label={wing.code}
                   tone={idx === 1 ? "gold" : "navy"}
                 />
                 <ChamferVectorFrame
-                  variant={idx % 2 === 0 ? "double-notch" : "octa"}
+                  variant={idx === 0 ? "double-notch" : "octa"}
                   strokeColor={idx === 1 ? "#0040B0" : "#001840"}
                   bgColor="#FFFFFF"
-                  className="p-6 text-navy"
+                  className="p-6 text-navy h-[390px]"
                 >
-                  <div className="flex h-full flex-col justify-between gap-5">
-                    <div className="space-y-3">
+                  <div className="flex h-full flex-col justify-between gap-4">
+                    <div className="space-y-2.5">
                       <h3 className="font-display text-2xl font-extrabold text-navy">
                         {wing.title}
                       </h3>
@@ -184,24 +192,19 @@ export function HorizontalTrackBand() {
               </div>
             ))}
 
-            {/* Card 5: PortalGL PO Receipt Archetype -> Oorja BIT Patna Lab Requisition Card */}
+            {/* Card 4: Dark Void Hardware Manifest + GitHub PR Card */}
             <div className="min-w-0 lg:w-[410px] shrink-0">
-              <FolderTabSvg label="LEDGER // BITP-LAB" tone="void" />
+              <FolderTabSvg label="MANIFEST // GIT & LAB" tone="void" />
               <ChamferVectorFrame
                 variant="top-right"
                 strokeColor="#001840"
                 bgColor="#030A1C"
-                className="p-6 text-photon"
+                className="p-6 text-photon h-[390px]"
               >
                 <div className="flex h-full flex-col justify-between gap-4 font-mono text-xs">
-                  <div className="space-y-2 border-b border-dashed border-white/25 pb-3">
-                    <div className="flex items-center justify-between text-phase-y">
-                      <span>OORJA HARDWARE MANIFEST</span>
-                      <span>ACTIVE</span>
-                    </div>
-                    <p className="text-[11px] text-mist">
-                      {CLUB_CONFIG.institute}
-                    </p>
+                  <div className="flex items-center justify-between border-b border-dashed border-white/25 pb-3">
+                    <span className="text-phase-y">OORJA HARDWARE LEDGER</span>
+                    <StarClusterSvg className="h-5 w-6" />
                   </div>
 
                   <div className="space-y-2 tabular-nums">
@@ -219,55 +222,21 @@ export function HorizontalTrackBand() {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between pt-2">
-                    <span className="text-[11px] text-mist">
-                      Modular Repo Tracks
-                    </span>
-                    <Link
-                      href="/tracks"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-phase-r px-3 py-1 font-bold text-photon hover:bg-phase-y hover:text-navy transition-colors"
-                    >
-                      <span>Inspect All</span>
-                      <ArrowRight className="size-3" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </ChamferVectorFrame>
-            </div>
-
-            {/* Card 6: PortalGL "A star would be nice, though" GitHub Ownership Card */}
-            <div className="min-w-0 lg:w-[340px] shrink-0">
-              <FolderTabSvg label="OPEN SOURCE // GIT" tone="red" />
-              <ChamferVectorFrame
-                variant="octa"
-                strokeColor="#D80000"
-                bgColor="#FFFFFF"
-                className="p-6 text-navy"
-              >
-                <div className="flex h-full flex-col justify-between gap-5">
-                  <div className="space-y-3">
-                    <StarClusterSvg className="h-8 w-9" />
-                    <h3 className="font-display text-2xl font-extrabold text-navy">
-                      A GitHub PR would be nice, though.
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-ink">
-                      Every wing, 3D scene, and bench preset lives in its own module so members across BIT Patna contribute cleanly.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                     <a
                       href={CLUB_CONFIG.githubRepoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-2 rounded-full bg-navy px-4 text-xs font-bold text-photon hover:bg-phase-r transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 font-semibold text-photon hover:border-phase-y transition-colors"
                     >
                       <span>github.com/oorja-club</span>
                     </a>
                     <Link
-                      href="/join"
-                      className="inline-flex min-h-10 items-center rounded-full border border-navy/25 px-4 text-xs font-bold text-navy hover:border-phase-r"
+                      href="/tracks"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-phase-r px-3.5 py-1.5 font-bold text-photon hover:bg-phase-y hover:text-navy transition-colors"
                     >
-                      <span>Apply Now</span>
+                      <span>Inspect All</span>
+                      <ArrowRight className="size-3" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

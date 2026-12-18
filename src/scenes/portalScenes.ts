@@ -149,15 +149,16 @@ export function createPortalScenes(
       scene,
       camera,
       update: (time, p, px, py) => {
-        const spread = remapRange(p, 0.45, 0.95, 0, 1.35);
+        const spread = remapRange(p, 0.45, 0.96, 0, 1.85, true);
         discs.forEach(({ mesh, base }, i) => {
           const dir = i < 2 ? -1 : 1;
-          mesh.position.x = base.x + dir * spread * (0.4 + Math.abs(base.x) * 0.22);
+          mesh.position.x = base.x + dir * spread * (0.48 + Math.abs(base.x) * 0.28);
           mesh.position.y =
-            base.y + Math.sin(time * 1.15 + i * 1.4) * 0.08 + spread * 0.45;
-          mesh.rotation.x = base.rx + py * 0.24 + Math.sin(time * 0.9 + i) * 0.08;
+            base.y + Math.sin(time * 1.15 + i * 1.4) * 0.08 + spread * 0.55;
+          mesh.position.z = spread * (i % 2 === 0 ? 1.1 : -0.6);
+          mesh.rotation.x = base.rx + py * 0.24 + Math.sin(time * 0.9 + i) * 0.08 + spread * 0.35;
           mesh.rotation.y =
-            base.ry + px * 0.34 + Math.cos(time * 0.7 + i) * 0.18 + p * 1.4;
+            base.ry + px * 0.34 + Math.cos(time * 0.7 + i) * 0.18 + p * 1.85;
         });
       },
     });
@@ -337,19 +338,19 @@ export function createPortalScenes(
       scene,
       camera,
       update: (time, p, px, py) => {
-        const launchLift = remapRange(p, 0.42, 0.92, 0, 1.75);
-        const ignition = remapRange(p, 0.28, 0.65, 0, 1);
-        assembly.rotation.z = remapRange(p, 0.15, 0.75, 0.08, -0.18);
-        assembly.rotation.y = time * 0.5 + px * 0.35;
+        const launchLift = remapRange(p, 0.4, 0.92, 0, 2.25, true);
+        const ignition = remapRange(p, 0.25, 0.65, 0, 1, true);
+        assembly.rotation.z = remapRange(p, 0.14, 0.8, 0.07, -0.32, true);
+        assembly.rotation.y = time * 0.55 + px * 0.35;
         assembly.rotation.x = 0.16 + py * 0.18;
 
         rotorStage.position.y = launchLift;
-        plumeMat.opacity = ignition * (0.55 + Math.sin(time * 24) * 0.25);
-        plume.scale.setScalar(0.8 + ignition * 0.45);
+        plumeMat.opacity = ignition * (0.6 + Math.sin(time * 26) * 0.25);
+        plume.scale.setScalar(0.85 + ignition * 0.55);
 
         rings.forEach((r, idx) => {
           r.rotation.y =
-            time * (0.7 + idx * 0.22 + ignition * 0.8) * (idx % 2 === 0 ? 1 : -1);
+            time * (0.75 + idx * 0.24 + ignition * 0.9) * (idx % 2 === 0 ? 1 : -1);
         });
       },
     });

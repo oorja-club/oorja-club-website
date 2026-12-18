@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
-import { elementScrollProgress, lerp } from "@/engine/scrollMath";
+import { dampFactor, elementScrollProgress, lerp } from "@/engine/scrollMath";
 import {
   createPortalScenes,
   type DisposableTracker,
@@ -87,7 +87,7 @@ export function PortalStage() {
         simTime += dt;
       }
 
-      const damp = prefersReduced ? 1 : Math.min(1, 1 - Math.exp(-8 * dt));
+      const damp = prefersReduced ? 1 : dampFactor(10, dt);
       smoothPx = lerp(smoothPx, pointerX, damp);
       smoothPy = lerp(smoothPy, pointerY, damp);
 

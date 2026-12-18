@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LayoutGrid, Layers, Sparkles, ArrowRight, Calendar, Users } from "lucide-react";
-import { CLUB_PROJECTS } from "@/content/projects";
-import { CLUB_EVENTS, TEAM_SLOTS } from "@/content/team";
+import { LayoutGrid, Layers, Sparkles, ArrowRight } from "lucide-react";
+import { TEAM_SLOTS } from "@/content/team";
 import { WINGS_CONTENT } from "@/content/wings";
 import { CLUB_CONFIG } from "@/config/club";
 import { OscilloscopeWorkbench } from "@/components/interactive/OscilloscopeWorkbench";
@@ -86,7 +85,7 @@ export function TracksShowcase() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-      {/* PortalGL Top 3-Panel Bezel Header Bar */}
+      {/* Clean Top Bezel Bar */}
       <div className="relative z-30 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5 font-mono text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <Link
@@ -108,9 +107,8 @@ export function TracksShowcase() {
         </Link>
       </div>
 
-      {/* Main Split Shell mirroring PortalGL's Chamfered Sidebar + Interactive Canvas Grid */}
+      {/* PortalGL Chamfered Sidebar + Interactive Canvas Matrix */}
       <div className="grid gap-8 lg:grid-cols-12 items-start">
-        {/* Left PortalGL Chamfered Light + Dark Sidebar with Inverted Corner SVGs */}
         <aside className="relative z-30 lg:col-span-3 space-y-6 lg:sticky lg:top-24">
           <div className="relative rounded-tl-xl bg-studio p-5 text-navy shadow-xl chamfer-top-right">
             <div className="flex items-center justify-between pb-3 border-b border-navy/15">
@@ -155,19 +153,19 @@ export function TracksShowcase() {
                 href="#follow-layout"
                 className="block rounded px-2 py-1.5 hover:bg-navy hover:text-photon transition-colors"
               >
-                2.1 Scissored 3D Hardware Deck
+                2.1 3D Hardware Matrix
               </a>
               <a
                 href="#signal-bench"
                 className="block rounded px-2 py-1.5 hover:bg-navy hover:text-photon transition-colors"
               >
-                2.2 Live 3-Phase Signal Bench
+                2.2 Live 3-Phase Bench
               </a>
               <a
                 href="#ownership"
                 className="block rounded px-2 py-1.5 hover:bg-navy hover:text-photon transition-colors"
               >
-                2.3 Member Roles &amp; Cycles
+                2.3 Contributor Seats
               </a>
             </nav>
             <div className="mt-5 flex items-center justify-between border-t border-white/12 pt-3 font-mono text-[11px] text-mist">
@@ -177,24 +175,19 @@ export function TracksShowcase() {
           </div>
         </aside>
 
-        {/* Right Interactive Column */}
         <div className="min-w-0 lg:col-span-9 space-y-16">
-          {/* 2.1 Follow-Layout & View Sync Interactive Hardware Matrix */}
           <section id="follow-layout" className="space-y-6 scroll-mt-24">
-            <div className="relative z-30 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="space-y-2">
-                <h1 className="font-display text-3xl font-extrabold text-photon sm:text-5xl">
-                  Follow the Layout. Inspect Every Bench.
-                </h1>
-                <p className="max-w-2xl text-sm text-mist sm:text-base">
-                  Switch grid geometry or scene synchronization live — every 3D
-                  viewport below runs inside one shared WebGL canvas tracked to
-                  its chamfered Signal-Red SVG frame.
-                </p>
-              </div>
+            <div className="relative z-30 space-y-2">
+              <h1 className="font-display text-3xl font-extrabold text-photon sm:text-5xl">
+                Follow the Layout. Inspect Every Bench.
+              </h1>
+              <p className="max-w-2xl text-sm text-mist sm:text-base">
+                Switch grid geometry or scene synchronization live — every 3D
+                viewport runs inside one shared WebGL canvas tracked to its
+                Signal-Red SVG frame.
+              </p>
             </div>
 
-            {/* Interactive Controls Bar */}
             <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-panel-dark/90 p-3">
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Grid layout switcher">
                 <span className="inline-flex items-center gap-1.5 px-2 font-mono text-[11px] text-mist">
@@ -254,7 +247,6 @@ export function TracksShowcase() {
               </div>
             </div>
 
-            {/* Live DOM-Tracked 3D Grid */}
             <div className={cn("grid gap-5 transition-all duration-300", gridClass)}>
               {PORTAL_DECK.map((card, idx) => {
                 const isLit =
@@ -313,119 +305,59 @@ export function TracksShowcase() {
             </div>
           </section>
 
-          {/* 2.2 Live Interactive 3-Phase Signal & Power Bench */}
           <section id="signal-bench" className="relative z-30 space-y-6 scroll-mt-24">
             <div className="space-y-2">
               <h2 className="font-display text-3xl font-extrabold text-photon sm:text-4xl">
                 Live 3-Phase Signal &amp; Power Bench
               </h2>
               <p className="text-sm text-mist sm:text-base max-w-2xl">
-                Adjust fundamental frequency, load demand, and harmonic
-                injection across four BIT Patna EEE lab regimes.
+                Tune fundamental frequency, load demand, and harmonic injection
+                across BIT Patna EEE lab regimes.
               </p>
             </div>
             <OscilloscopeWorkbench />
           </section>
 
-          {/* 2.3 Active Hardware Projects, Cycles & Member Ownership */}
-          <section id="ownership" className="relative z-30 space-y-8 scroll-mt-24">
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="space-y-4">
-                <h2 className="font-display text-2xl font-extrabold text-photon">
-                  Active Hardware Projects
-                </h2>
-                <div className="space-y-3">
-                  {CLUB_PROJECTS.map((prj) => (
-                    <ChamferVectorFrame
-                      key={prj.id}
-                      variant="top-right"
-                      strokeColor="#1E6BFF"
-                      bgColor="#08142E"
-                      className="p-5 text-photon"
-                    >
-                      <div className="flex items-center justify-between font-mono text-[11px] text-phase-y pb-1">
-                        <span>{prj.code} · {prj.wing}</span>
-                        <span>{prj.status}</span>
-                      </div>
-                      <h3 className="font-display text-lg font-bold text-photon">
-                        {prj.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-mist">
-                        {prj.summary}
-                      </p>
-                      <p className="mt-2 font-mono text-[11px] text-phase-r font-semibold">
-                        {prj.leadSlot}
-                      </p>
-                    </ChamferVectorFrame>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <h2 className="font-display text-2xl font-extrabold text-photon">
-                  Member Roles &amp; Club Cycles
-                </h2>
-                <div className="void-card chamfer-card divide-y divide-white/12">
-                  {TEAM_SLOTS.map((slot) => (
-                    <div key={slot.id} className="p-4 space-y-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-sm font-bold text-photon">
-                          {slot.role}
-                        </h3>
-                        <span className="rounded-full border border-phase-r/50 bg-phase-r/20 px-2.5 py-0.5 font-mono text-[10px] text-photon">
-                          {slot.availability}
-                        </span>
-                      </div>
-                      <p className="text-xs text-mist">{slot.domain}</p>
-                      <p className="font-mono text-[11px] text-phase-y">
-                        {slot.assignee}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="space-y-3 pt-2">
-                  {CLUB_EVENTS.map((ev) => (
-                    <div
-                      key={ev.id}
-                      className="void-card chamfer-card p-4 space-y-1.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-sm font-bold text-photon">
-                          {ev.title}
-                        </h3>
-                        <span className="font-mono text-[10px] text-phase-y">
-                          {ev.status}
-                        </span>
-                      </div>
-                      <p className="text-xs text-mist">{ev.summary}</p>
-                      <div className="flex items-center gap-4 font-mono text-[11px] text-mist/85">
-                        <span className="inline-flex items-center gap-1">
-                          <Calendar className="size-3 text-phase-y" aria-hidden="true" />
-                          <span>{ev.timing}</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Users className="size-3 text-phase-r" aria-hidden="true" />
-                          <span>{ev.wing}</span>
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <a
-                    href={CLUB_CONFIG.githubRepoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-phase-y/45 bg-phase-y/15 px-5 text-xs font-bold text-phase-y hover:bg-phase-y hover:text-navy transition-colors"
-                  >
-                    <span>Fork on github.com/oorja-club</span>
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
+          <section id="ownership" className="relative z-30 space-y-5 scroll-mt-24">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display text-2xl font-extrabold text-photon">
+                Distributed Member Track Seats
+              </h2>
+              <a
+                href={CLUB_CONFIG.githubRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-phase-y/45 bg-phase-y/15 px-4 text-xs font-bold text-phase-y hover:bg-phase-y hover:text-navy transition-colors"
+              >
+                <span>Fork on github.com/oorja-club</span>
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </a>
             </div>
+            <ChamferVectorFrame
+              variant="double-notch"
+              strokeColor="#1E6BFF"
+              bgColor="#08142E"
+              className="p-5 sm:p-6 text-photon"
+            >
+              <div className="divide-y divide-white/12">
+                {TEAM_SLOTS.map((slot) => (
+                  <div
+                    key={slot.id}
+                    className="py-3.5 first:pt-1 last:pb-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="space-y-0.5">
+                      <h3 className="font-display text-sm font-bold text-photon">
+                        {slot.role}
+                      </h3>
+                      <p className="text-xs text-mist">{slot.domain}</p>
+                    </div>
+                    <span className="inline-flex shrink-0 self-start sm:self-center rounded-full border border-phase-r/55 bg-phase-r/20 px-3 py-1 font-mono text-[11px] text-photon">
+                      {slot.availability}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </ChamferVectorFrame>
           </section>
         </div>
       </div>

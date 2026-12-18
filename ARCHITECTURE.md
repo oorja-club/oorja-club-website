@@ -12,8 +12,8 @@ src/
 │   ├── projects.ts              # Hardware builds & open member slots
 │   └── team.ts                  # Upcoming cycles & executive ownership tracks
 ├── engine/                      # Core PortalGL-inspired synchronization layer
-│   ├── scrollMath.ts            # Pure scroll interpolation & clamping math
-│   ├── useScrollProgress.ts     # RAF-throttled scroll progress hook
+│   ├── scrollMath.ts            # Pure scroll interpolation, smoothstep & dampFactor math
+│   ├── scrollPhysics.ts         # Unified 60fps damped DOM scroll driver (zero re-renders)
 │   ├── PortalStage.tsx          # Single-context scissor-tracked Three.js WebGL stage
 │   └── PortalStageClient.tsx    # Lazy client wrapper + WebGL error boundary
 ├── scenes/portalScenes.ts       # Central 3D scene registry (6 electrical portals)
@@ -21,10 +21,11 @@ src/
 │   ├── svg/PortalSvgs.tsx       # Aperture, Wordmark, Branch Trace, Chevrons, Folder Tabs, Trapezoid Portal
 │   ├── transitions/             # PortalGL-matched scroll transitions
 │   │   ├── HeroScrollChoreography.tsx  # Hero zoom, lift & fade on scroll
-│   │   ├── TearMaskTransition.tsx      # Scroll-driven jagged void->studio tear wipe
-│   │   ├── LaunchpadSequenceBand.tsx   # 3-2-1 Chevron Stepper + Branch Trace + Tilting Canvas 01
-│   │   ├── StageApertureBand.tsx       # Rotating radial stator aperture watermark
-│   │   ├── HorizontalTrackBand.tsx     # Sticky desktop horizontal scroll card deck
+│   │   ├── VoidStatementBand.tsx       # Dark Void 3D core & statement choreography
+│   │   ├── TearMaskTransition.tsx      # Damped jagged void->studio tear wipe
+│   │   ├── LaunchpadSequenceBand.tsx   # Sticky 3-2-1 Chevron Stepper + Branch Trace + Canvas 01
+│   │   ├── StageApertureBand.tsx       # Dual counter-rotating stator aperture watermark
+│   │   ├── HorizontalTrackBand.tsx     # Exact-width sticky horizontal scroll deck
 │   │   ├── TrapezoidPortalBand.tsx     # 3-panel slanted trapezoid portal mask
 │   │   └── HorizonSingularityBand.tsx  # Curved horizon + HUD -> Plasma Singularity
 │   ├── interactive/             # TracksShowcase (/tracks), OscilloscopeWorkbench & JoinClubForm

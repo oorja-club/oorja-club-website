@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useScrollDrive } from "@/engine/scrollPhysics";
+import { remapRange } from "@/engine/scrollMath";
 import {
   CircleArrowSvg,
   TrapezoidPortalSvg,
@@ -9,20 +12,41 @@ import {
 import { cn } from "@/lib/cn";
 
 /**
- * PortalGL `#window` 3-Panel Slanted Trapezoid Aperture Mask wrapping dual dark WebGL windows
- * and Nikola Tesla's centered notch quote.
+ * PortalGL `#window` 3-Panel Slanted Trapezoid Aperture Mask wrapping dual dark WebGL
+ * portals with scroll-driven parallax and Nikola Tesla's central quote.
  */
 export function TrapezoidPortalBand() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const leftRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
   const [hoveredPanel, setHoveredPanel] = useState<number | null>(null);
 
+  const onFrame = useCallback((progress: number) => {
+    const leftY = remapRange(progress, 0.08, 0.9, 16, -16, true);
+    const rightY = remapRange(progress, 0.08, 0.9, -16, 16, true);
+    if (leftRef.current) {
+      leftRef.current.style.transform = `translate3d(0, ${leftY.toFixed(1)}px, 0)`;
+    }
+    if (rightRef.current) {
+      rightRef.current.style.transform = `translate3d(0, ${rightY.toFixed(1)}px, 0)`;
+    }
+  }, []);
+
+  useScrollDrive(sectionRef, onFrame, { speed: 10, fallbackProgress: 0.5 });
+
   return (
-    <section className="relative bg-studio-crosshair py-16 text-navy sm:py-24">
+    <section
+      ref={sectionRef}
+      className="relative bg-studio-crosshair py-16 text-navy sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative min-h-[380px] overflow-hidden rounded-2xl bg-void shadow-[0_28px_60px_-24px_rgba(0,24,64,0.6)] sm:h-[436px]">
-          {/* Dual PortalGL Scissored 3D Windows behind trapezoid mask */}
           <div className="grid h-full grid-cols-1 md:grid-cols-12">
             <div
+              ref={leftRef}
               data-portal-scene="window-left"
+              style={{ willChange: prefersReduced ? "auto" : "transform" }}
               className={cn(
                 "relative h-56 md:col-span-4 md:h-full transition-opacity duration-200",
                 hoveredPanel === 0 && "opacity-100"
@@ -36,7 +60,6 @@ export function TrapezoidPortalBand() {
               </div>
             </div>
 
-            {/* Center Notch Quote Area */}
             <blockquote className="relative z-30 flex flex-col items-center justify-center px-8 py-8 text-center md:col-span-4 space-y-4">
               <p className="max-w-[19ch] font-display text-xl font-extrabold leading-tight text-photon sm:text-[1.6rem] lg:text-[1.72rem]">
                 &ldquo;If you want to find the secrets of the universe, think in
@@ -55,7 +78,9 @@ export function TrapezoidPortalBand() {
             </blockquote>
 
             <div
+              ref={rightRef}
               data-portal-scene="window-right"
+              style={{ willChange: prefersReduced ? "auto" : "transform" }}
               className={cn(
                 "relative h-56 md:col-span-4 md:h-full transition-opacity duration-200",
                 hoveredPanel === 2 && "opacity-100"
@@ -70,7 +95,6 @@ export function TrapezoidPortalBand() {
             </div>
           </div>
 
-          {/* 3-Panel Slanted Trapezoid Vector Overlay */}
           <div className="hidden md:block">
             <TrapezoidPortalSvg
               activePanel={hoveredPanel}

@@ -207,11 +207,11 @@ export function SoundWaveSvg({
       aria-hidden="true"
     >
       {active ? (
-        <>
+        <g className="animate-wave-sway">
           <path d="M-18 0 Q-12 -7 -6 0 T6 0 T18 0" stroke="#D80000" strokeWidth="1.6" strokeLinecap="round" />
           <path d="M-18 0 Q-10 6 -2 0 T14 0 T18 0" stroke="#F8C000" strokeWidth="1.6" strokeLinecap="round" />
           <path d="M-18 0 Q-13 -4 -7 0 T5 0 T17 0" stroke="#1E6BFF" strokeWidth="1.3" strokeLinecap="round" />
-        </>
+        </g>
       ) : (
         <>
           <line x1="-16" y1="0" x2="-5" y2="0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.65" />

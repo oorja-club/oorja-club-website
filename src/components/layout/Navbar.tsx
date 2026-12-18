@@ -57,7 +57,6 @@ export function Navbar() {
         masterGain.gain.value = 0.001;
         masterGain.connect(ctx.destination);
 
-        // Soft 50 Hz mains fundamental + 150 Hz third harmonic studio hum
         const osc1 = ctx.createOscillator();
         osc1.type = "sine";
         osc1.frequency.value = 50;
@@ -103,34 +102,24 @@ export function Navbar() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-        <div className="pointer-events-auto inline-flex items-center rounded-full border border-navy/20 bg-white/92 p-1 shadow-[0_14px_34px_-12px_rgba(0,24,64,0.35)] backdrop-blur-md">
+        <div className="pointer-events-auto inline-flex items-center rounded-full border border-navy/18 bg-white/92 p-1 shadow-[0_14px_34px_-12px_rgba(0,24,64,0.3)] backdrop-blur-md">
           <Link
             href="/"
             onClick={() => setOpenAtPath(null)}
             aria-label="Oorja Club home"
-            className="flex h-10 items-center gap-2 rounded-full bg-navy pl-1.5 pr-3.5 text-photon transition-colors hover:bg-phase-b"
+            className="flex h-9 items-center gap-2 rounded-full bg-navy pl-1.5 pr-3.5 text-photon transition-colors hover:bg-phase-b"
           >
-            <span className="flex size-7 items-center justify-center rounded-full bg-white p-0.5">
+            <span className="flex size-6.5 items-center justify-center rounded-full bg-white p-0.5">
               <Image
                 src={withBasePath("/brand/oorja-emblem.webp")}
                 alt="Oorja Club circular emblem"
-                width={26}
-                height={26}
+                width={24}
+                height={24}
                 priority
-                className="size-6 rounded-full object-cover"
+                className="size-5.5 rounded-full object-cover"
               />
             </span>
-            <StickyPillWordmarkSvg className="h-3.5 w-auto" />
-            <span className="hidden sm:inline rounded-sm border border-phase-y/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-phase-y">
-              {CLUB_CONFIG.shortTag}
-            </span>
-          </Link>
-
-          <Link
-            href="/tracks"
-            className="hidden md:inline-flex h-10 items-center rounded-full px-3.5 font-mono text-[11px] font-semibold text-navy hover:bg-studio transition-colors"
-          >
-            TRACKS
+            <StickyPillWordmarkSvg className="h-3 w-auto" />
           </Link>
 
           <button
@@ -139,7 +128,7 @@ export function Navbar() {
             aria-pressed={soundOn}
             aria-label={soundOn ? "Mute 50 Hz studio hum" : "Play 50 Hz studio hum"}
             title={soundOn ? "Mute 50 Hz mains synth" : "Play 50 Hz mains synth"}
-            className="flex h-10 items-center gap-1.5 rounded-full px-3 text-navy transition-colors hover:bg-studio touch-manipulation"
+            className="flex h-9 items-center justify-center rounded-full px-3 text-navy transition-colors hover:bg-studio touch-manipulation"
           >
             <SoundWaveSvg active={soundOn} className="h-3.5 w-8 text-navy" />
           </button>
@@ -152,14 +141,14 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="oorja-portal-menu"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-10 items-center gap-2 rounded-full pl-3 pr-4 text-xs font-semibold text-navy transition-colors hover:bg-studio touch-manipulation"
+            className="flex h-9 items-center gap-2 rounded-full pl-2.5 pr-3.5 text-xs font-semibold text-navy transition-colors hover:bg-studio touch-manipulation"
           >
             <span className="hidden sm:inline font-mono text-[11px] text-slate-ink">
               MENU
             </span>
             <span className="flex flex-col gap-1.5" aria-hidden="true">
-              <span className="block h-0.5 w-5 bg-navy" />
-              <span className="block h-0.5 w-5 bg-phase-r" />
+              <span className="block h-0.5 w-4.5 bg-navy" />
+              <span className="block h-0.5 w-4.5 bg-phase-r" />
             </span>
           </button>
         </div>

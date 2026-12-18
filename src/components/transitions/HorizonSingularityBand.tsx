@@ -1,35 +1,44 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { useScrollProgress } from "@/engine/useScrollProgress";
+import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
 
 /**
- * PortalGL-Inspired Orbital Horizon Transition + Signal-Red HUD Perimeter
- * flowing smoothly into the Electromagnetic Singularity Finale.
+ * Damped 60fps Curved R-Y-B Electric Horizon + Signal-Red HUD perimeter flowing cleanly
+ * into the Electromagnetic Singularity Finale.
  */
 export function HorizonSingularityBand() {
-  const ref = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const arcRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
-  const progress = useScrollProgress(ref, 0.5);
 
-  const horizonLift = prefersReduced ? 0 : remapRange(progress, 0.05, 0.6, 36, -12);
+  const onFrame = useCallback((progress: number) => {
+    const horizonLift = remapRange(progress, 0.05, 0.65, 44, -10, true);
+    if (arcRef.current) {
+      arcRef.current.style.transform = `translate3d(0, ${horizonLift.toFixed(1)}px, 0)`;
+    }
+    const hudScale = remapRange(progress, 0.1, 0.62, 0.94, 1, true);
+    if (hudRef.current) {
+      hudRef.current.style.transform = `scale(${hudScale.toFixed(4)})`;
+    }
+  }, []);
+
+  useScrollDrive(sectionRef, onFrame, { speed: 10, fallbackProgress: 0.5 });
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="singularity"
-      className="relative overflow-hidden bg-void pt-12 pb-16 text-photon sm:pt-16 sm:pb-24"
+      className="relative overflow-hidden bg-void pt-14 pb-16 text-photon sm:pt-20 sm:pb-24"
     >
-      {/* Curved Luminous High-Voltage Horizon Arc Transition */}
       <div
+        ref={arcRef}
         aria-hidden="true"
         className="pointer-events-none relative mx-auto max-w-6xl px-4"
-        style={{
-          transform: `translate3d(0, ${horizonLift.toFixed(1)}px, 0)`,
-          willChange: prefersReduced ? "auto" : "transform",
-        }}
+        style={{ willChange: prefersReduced ? "auto" : "transform" }}
       >
         <svg viewBox="0 0 1200 130" className="w-full h-auto">
           <defs>
@@ -57,10 +66,12 @@ export function HorizonSingularityBand() {
         </svg>
       </div>
 
-      {/* Signal-Red HUD Notched Telemetry Perimeter framing the 3D Electromagnetic Singularity */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="relative border border-phase-r/65 p-3 sm:p-5">
-          {/* Corner HUD ticks */}
+        <div
+          ref={hudRef}
+          className="relative border border-phase-r/65 p-3 sm:p-5"
+          style={{ willChange: prefersReduced ? "auto" : "transform" }}
+        >
           <span className="absolute -top-1 -left-1 size-3 border-t-2 border-l-2 border-phase-r" aria-hidden="true" />
           <span className="absolute -top-1 -right-1 size-3 border-t-2 border-r-2 border-phase-r" aria-hidden="true" />
           <span className="absolute -bottom-1 -left-1 size-3 border-b-2 border-l-2 border-phase-r" aria-hidden="true" />
