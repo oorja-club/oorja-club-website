@@ -6,8 +6,7 @@ import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
 
 /**
- * PortalGL #the-problem Dark Void showcase band with smooth damped headline rise
- * and starfield core scaling.
+ * Dark Void centerpiece statement paired with the spinning glowing orbital core.
  */
 export function VoidStatementBand() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,13 +16,13 @@ export function VoidStatementBand() {
 
   const onFrame = useCallback((progress: number) => {
     const topY = remapRange(progress, 0.08, 0.45, 36, 0, true);
-    const topOp = remapRange(progress, 0.06, 0.34, 0.25, 1, true);
+    const topOp = remapRange(progress, 0.06, 0.34, 0.2, 1, true);
     if (topCopyRef.current) {
       topCopyRef.current.style.transform = `translate3d(0, ${topY.toFixed(1)}px, 0)`;
       topCopyRef.current.style.opacity = topOp.toFixed(3);
     }
     const botY = remapRange(progress, 0.26, 0.65, 32, 0, true);
-    const botOp = remapRange(progress, 0.24, 0.52, 0.25, 1, true);
+    const botOp = remapRange(progress, 0.24, 0.52, 0.2, 1, true);
     if (bottomCopyRef.current) {
       bottomCopyRef.current.style.transform = `translate3d(0, ${botY.toFixed(1)}px, 0)`;
       bottomCopyRef.current.style.opacity = botOp.toFixed(3);
@@ -40,11 +39,11 @@ export function VoidStatementBand() {
     >
       <div
         ref={topCopyRef}
-        className="relative z-30 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8"
+        className="relative z-30 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8"
         style={{ willChange: prefersReduced ? "auto" : "transform, opacity" }}
       >
-        <h2 className="font-display text-3xl font-extrabold leading-[1.05] text-photon sm:text-5xl">
-          Whiteboard equations alone never tripped a protection relay.
+        <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-photon sm:text-5xl">
+          Great ideas stay quiet until a spark moves them.
         </h2>
       </div>
 
@@ -63,15 +62,14 @@ export function VoidStatementBand() {
 
       <div
         ref={bottomCopyRef}
-        className="relative z-30 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 space-y-3"
+        className="relative z-30 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8 space-y-2.5"
         style={{ willChange: prefersReduced ? "auto" : "transform, opacity" }}
       >
         <p className="font-display text-2xl font-bold leading-tight text-photon sm:text-4xl">
-          Real power lives in transients<span className="text-phase-y">*</span>,
-          harmonics, and hardware.
+          Stage moments<span className="text-phase-y">*</span>, live builds &amp; energy.
         </p>
         <p className="font-mono text-xs text-mist">
-          *bench-tested by Oorja inside BIT Mesra Patna&apos;s EEE labs
+          *hosted live at BIT Mesra — Patna Campus
         </p>
       </div>
     </section>

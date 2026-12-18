@@ -15,10 +15,10 @@ import {
 } from "@/components/svg/PortalSvgs";
 
 const MENU_ROUTES = [
-  { href: "/tracks", label: "Tracks & Signal Bench", index: "[01]" },
-  { href: "/#launchpad", label: "3D Stator Launchpad", index: "[02]" },
-  { href: "/#spark", label: "Wings & SPARK", index: "[03]" },
-  { href: "/join", label: "Join Oorja Cohort", index: "[04]" },
+  { href: "/#launchpad", label: "Spotlight & Launch", index: "[01]" },
+  { href: "/#spark", label: "Events & SPARK", index: "[02]" },
+  { href: "/#singularity", label: "Finale Horizon", index: "[03]" },
+  { href: "/join", label: "RSVP & Event Pass", index: "[04]" },
 ];
 
 export function Navbar() {
@@ -59,12 +59,12 @@ export function Navbar() {
 
         const osc1 = ctx.createOscillator();
         osc1.type = "sine";
-        osc1.frequency.value = 50;
+        osc1.frequency.value = 110;
         const osc2 = ctx.createOscillator();
         osc2.type = "triangle";
-        osc2.frequency.value = 150;
+        osc2.frequency.value = 220;
         const subGain = ctx.createGain();
-        subGain.gain.value = 0.18;
+        subGain.gain.value = 0.16;
 
         osc1.connect(masterGain);
         osc2.connect(subGain);
@@ -81,7 +81,7 @@ export function Navbar() {
       }
       if (gainNodeRef.current && audioCtxRef.current) {
         gainNodeRef.current.gain.setTargetAtTime(
-          0.028,
+          0.025,
           audioCtxRef.current.currentTime,
           0.12
         );
@@ -126,8 +126,7 @@ export function Navbar() {
             type="button"
             onClick={toggleAmbientHum}
             aria-pressed={soundOn}
-            aria-label={soundOn ? "Mute 50 Hz studio hum" : "Play 50 Hz studio hum"}
-            title={soundOn ? "Mute 50 Hz mains synth" : "Play 50 Hz mains synth"}
+            aria-label={soundOn ? "Mute ambient synth" : "Play ambient synth"}
             className="flex h-9 items-center justify-center rounded-full px-3 text-navy transition-colors hover:bg-studio touch-manipulation"
           >
             <SoundWaveSvg active={soundOn} className="h-3.5 w-8 text-navy" />
@@ -169,9 +168,9 @@ export function Navbar() {
           >
             <div className="flex items-center justify-between pb-4">
               <div className="flex items-center gap-2.5">
-                <OorjaApertureSvg className="size-7" variant="ryb" />
+                <OorjaApertureSvg className="size-7 animate-spin-slow" variant="ryb" />
                 <span className="font-wide text-sm tracking-[0.14em] text-navy">
-                  {CLUB_CONFIG.clubName} · {CLUB_CONFIG.shortTag}
+                  {CLUB_CONFIG.clubName}
                 </span>
               </div>
               <button
@@ -212,26 +211,14 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-phase-r"
               >
-                <span>BIT Patna</span>
+                <span>BIT Mesra Patna</span>
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
               <a
-                href={CLUB_CONFIG.eeeDeptUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${CLUB_CONFIG.email}`}
                 className="inline-flex items-center gap-1 hover:text-phase-r"
               >
-                <span>EEE Dept</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={CLUB_CONFIG.githubOrgUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-phase-r"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <span>{CLUB_CONFIG.email}</span>
               </a>
             </div>
 
@@ -239,16 +226,14 @@ export function Navbar() {
               <div className="col-span-3 space-y-0.5 tabular-nums">
                 <p>[01]</p>
                 <p>[02]</p>
-                <p>[03]</p>
               </div>
               <div className="col-span-5 space-y-0.5">
-                <p className="font-bold text-navy">{CLUB_CONFIG.clubName} EEE</p>
-                <p>BIT Patna</p>
-                <p>SPARK Wing</p>
+                <p className="font-bold text-navy">{CLUB_CONFIG.clubName} Club</p>
+                <p>SPARK Campus Wing</p>
               </div>
               <div className="col-span-4 flex items-center justify-end gap-2">
                 <StarClusterSvg className="h-6 w-7" />
-                <OorjaApertureSvg className="size-8" variant="ryb" />
+                <OorjaApertureSvg className="size-7" variant="ryb" />
               </div>
             </div>
           </div>

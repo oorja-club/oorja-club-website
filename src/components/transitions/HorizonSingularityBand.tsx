@@ -6,8 +6,7 @@ import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
 
 /**
- * Damped 60fps Curved R-Y-B Electric Horizon + Signal-Red HUD perimeter flowing cleanly
- * into the Electromagnetic Singularity Finale.
+ * Curved R-Y-B Glowing Horizon + Signal-Red Showcase HUD framing the zooming Singularity finale.
  */
 export function HorizonSingularityBand() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -78,8 +77,8 @@ export function HorizonSingularityBand() {
           <span className="absolute -bottom-1 -right-1 size-3 border-b-2 border-r-2 border-phase-r" aria-hidden="true" />
 
           <div className="relative z-30 flex flex-wrap items-center justify-between gap-2 pb-2 font-mono text-[11px] text-phase-r">
-            <span>SINGULARITY · PLASMA TOROID CORE</span>
-            <span className="text-phase-y">BIT PATNA · OORJA EEE</span>
+            <span>OORJA SHOWCASE · HORIZON</span>
+            <span className="text-phase-y">BIT MESRA PATNA</span>
           </div>
 
           <div
@@ -97,8 +96,8 @@ export function HorizonSingularityBand() {
           </div>
 
           <div className="relative z-30 flex flex-wrap items-center justify-between gap-2 pt-2 font-mono text-[11px] text-mist">
-            <span>CORONA CONFINEMENT: ACTIVE</span>
-            <span>HIGH-VOLTAGE LAB HORIZON</span>
+            <span>POWER · INNOVATE · DRIVE</span>
+            <span>SEASON ’26 LIVE</span>
           </div>
         </div>
       </div>

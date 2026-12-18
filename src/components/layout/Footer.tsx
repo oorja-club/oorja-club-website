@@ -19,42 +19,37 @@ export function Footer() {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-          <OorjaApertureSvg className="size-11 sm:size-12 shrink-0" variant="mono-light" />
+          <OorjaApertureSvg className="size-11 sm:size-12 shrink-0 animate-spin-slow" variant="mono-light" />
           <OorjaWordmarkSvg
-            className="w-full max-w-[440px] sm:max-w-[680px] h-auto"
+            className="w-full max-w-[440px] sm:max-w-[640px] h-auto"
             theme="dark"
           />
         </div>
 
         <div className="mt-10 grid gap-8 border-t border-white/12 pt-10 sm:grid-cols-3 lg:grid-cols-4">
           <div className="space-y-3 text-sm text-mist">
-            <p className="font-mono text-xs text-phase-y">EXPLORE</p>
+            <p className="font-mono text-xs text-phase-y">SHOWCASE</p>
             <ul className="space-y-2">
               <li>
-                <Link href="/tracks" className="hover:text-photon transition-colors">
-                  Hardware Tracks &amp; Bench
-                </Link>
-              </li>
-              <li>
                 <Link href="/#launchpad" className="hover:text-photon transition-colors">
-                  3D Stator Launchpad
+                  Spotlight &amp; Launch
                 </Link>
               </li>
               <li>
                 <Link href="/#spark" className="hover:text-photon transition-colors">
-                  Wings &amp; SPARK
+                  Events &amp; SPARK
                 </Link>
               </li>
               <li>
                 <Link href="/join" className="hover:text-photon transition-colors">
-                  Join Oorja Cohort
+                  Event RSVP &amp; Pass
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="space-y-3 text-sm text-mist">
-            <p className="font-mono text-xs text-phase-y">INSTITUTE</p>
+            <p className="font-mono text-xs text-phase-y">CAMPUS</p>
             <ul className="space-y-2">
               <li>
                 <a
@@ -63,31 +58,14 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-photon transition-colors"
                 >
-                  <span>BIT Patna Portal</span>
+                  <span>BIT Mesra Patna</span>
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               </li>
               <li>
-                <a
-                  href={CLUB_CONFIG.eeeDeptUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-photon transition-colors"
-                >
-                  <span>Dept. of EEE</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CLUB_CONFIG.githubRepoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-photon transition-colors"
-                >
-                  <span>Contributor Repo</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
+                <p className="text-xs text-mist/85">
+                  {CLUB_CONFIG.address}
+                </p>
               </li>
             </ul>
           </div>
@@ -103,17 +81,9 @@ export function Footer() {
                   {CLUB_CONFIG.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`mailto:${CLUB_CONFIG.deptEmail}`}
-                  className="hover:text-photon transition-colors"
-                >
-                  {CLUB_CONFIG.deptEmail}
-                </a>
-              </li>
-              <li className="pt-1 flex items-center gap-2 font-mono text-[11px] text-mist/80">
+              <li className="pt-1 flex items-center gap-2 font-mono text-[11px] text-mist/85">
                 <StarClusterSvg className="h-5 w-6" />
-                <span>BUILD INSIDE THE FIELD</span>
+                <span>{CLUB_CONFIG.motto.toUpperCase()}</span>
               </li>
             </ul>
           </div>
@@ -137,19 +107,17 @@ export function Footer() {
                 className="size-11 rounded-full object-cover"
               />
             </div>
-            <p className="text-xs leading-relaxed text-mist/85 lg:text-right">
-              {CLUB_CONFIG.address}
+            <p className="text-xs text-mist/75 lg:text-right">
+              {CLUB_CONFIG.institute}
             </p>
           </div>
         </div>
 
         <div className="relative z-10 mt-10 flex flex-col gap-2 text-xs text-mist sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {CLUB_CONFIG.formalName}. All rights reserved.
+            © {new Date().getFullYear()} {CLUB_CONFIG.formalName}.
           </p>
-          <p>
-            {CLUB_CONFIG.institute} · {CLUB_CONFIG.department}
-          </p>
+          <p>BIT Mesra — Patna Off-Campus</p>
         </div>
       </div>
 

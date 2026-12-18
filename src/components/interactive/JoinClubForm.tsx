@@ -1,33 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Mail, Send, AlertCircle } from "lucide-react";
-import { WINGS_CONTENT, SPARK_WING } from "@/content/wings";
+import { Check, Copy, Mail, Send, AlertCircle, Sparkles } from "lucide-react";
+import { CLUB_EVENTS } from "@/content/events";
+import { SPARK_HIGHLIGHT } from "@/content/highlights";
 import {
-  buildApplicationDossier,
-  validateJoinApplication,
+  buildRsvpPass,
+  validateRsvp,
   type ValidationErrors,
 } from "@/lib/validation";
-import type { JoinApplicationInput } from "@/types/domain";
+import type { RsvpInput } from "@/types/domain";
+import {
+  ChamferVectorFrame,
+  FolderTabSvg,
+  OorjaApertureSvg,
+  StarClusterSvg,
+} from "@/components/svg/PortalSvgs";
 import { cn } from "@/lib/cn";
 
-const WING_OPTIONS = [...WINGS_CONTENT.map((w) => w.title), SPARK_WING.title];
+const EVENT_CHOICES = [
+  ...CLUB_EVENTS.map((e) => e.title),
+  SPARK_HIGHLIGHT.title,
+  "General Club Membership",
+];
 
-const INITIAL_FORM: JoinApplicationInput = {
+const INITIAL_FORM: RsvpInput = {
   fullName: "",
   rollNumber: "",
   email: "",
-  batchYear: "1st Year (B.Tech)",
-  primaryWing: WING_OPTIONS[0],
-  roleInterest: "Hardware & Lab Builder",
-  projectIdea: "",
-  experienceLevel: "Starter Track",
+  batchYear: "1st Year",
+  eventChoice: EVENT_CHOICES[0],
+  note: "",
 };
 
 export function JoinClubForm() {
-  const [form, setForm] = useState<JoinApplicationInput>(INITIAL_FORM);
+  const [form, setForm] = useState<RsvpInput>(INITIAL_FORM);
   const [errors, setErrors] = useState<ValidationErrors>({});
-  const [dossier, setDossier] = useState<{
+  const [pass, setPass] = useState<{
+    passCode: string;
     subject: string;
     bodyText: string;
     mailtoHref: string;
@@ -36,296 +46,229 @@ export function JoinClubForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const validationErrors = validateJoinApplication(form);
+    const validationErrors = validateRsvp(form);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
       const firstKey = Object.keys(validationErrors)[0];
-      const el = document.getElementById(`field-${firstKey}`);
-      el?.focus();
+      document.getElementById(`field-${firstKey}`)?.focus();
       return;
     }
 
-    const built = buildApplicationDossier(form);
-    setDossier(built);
+    setPass(buildRsvpPass(form));
     setCopied(false);
   };
 
   const handleCopy = async () => {
-    if (!dossier) return;
+    if (!pass) return;
     try {
-      await navigator.clipboard.writeText(dossier.bodyText);
+      await navigator.clipboard.writeText(pass.bodyText);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
     }
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="studio-card chamfer-card min-w-0 p-6 sm:p-8 lg:col-span-7 space-y-5 text-navy"
-      >
-        <div>
-          <h2 className="font-display text-2xl font-extrabold text-navy">
-            Oorja Cohort &amp; Project Intake
-          </h2>
-          <p className="mt-1 text-sm text-slate-ink">
-            Prepare your structured application dossier for Oorja BIT Patna leads
-            and faculty coordinators.
-          </p>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="field-fullName"
-              className="block text-sm font-semibold text-navy"
-            >
-              Full Name
-            </label>
-            <input
-              id="field-fullName"
-              name="fullName"
-              type="text"
-              autoComplete="name"
-              placeholder="Aarav Kumar…"
-              value={form.fullName}
-              onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-              aria-invalid={Boolean(errors.fullName)}
-              aria-describedby={errors.fullName ? "err-fullName" : undefined}
-              className={cn(
-                "mt-1.5 h-11 w-full rounded-lg border bg-studio-bright px-3.5 text-sm text-navy placeholder:text-slate-ink/55 focus:outline-none",
-                errors.fullName ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
-              )}
-            />
-            {errors.fullName ? (
-              <p id="err-fullName" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-phase-r">
-                <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>{errors.fullName}</span>
-              </p>
-            ) : null}
-          </div>
-
-          <div>
-            <label
-              htmlFor="field-rollNumber"
-              className="block text-sm font-semibold text-navy"
-            >
-              BIT Mesra Roll Number
-            </label>
-            <input
-              id="field-rollNumber"
-              name="rollNumber"
-              type="text"
-              spellCheck={false}
-              autoComplete="off"
-              placeholder="BTECH/15200/26…"
-              value={form.rollNumber}
-              onChange={(e) => setForm({ ...form, rollNumber: e.target.value })}
-              aria-invalid={Boolean(errors.rollNumber)}
-              aria-describedby={errors.rollNumber ? "err-rollNumber" : undefined}
-              className={cn(
-                "mt-1.5 h-11 w-full rounded-lg border bg-studio-bright px-3.5 font-mono text-sm text-navy uppercase placeholder:normal-case placeholder:text-slate-ink/55 focus:outline-none",
-                errors.rollNumber ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
-              )}
-            />
-            {errors.rollNumber ? (
-              <p id="err-rollNumber" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-phase-r">
-                <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>{errors.rollNumber}</span>
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="field-email"
-              className="block text-sm font-semibold text-navy"
-            >
-              Email Address
-            </label>
-            <input
-              id="field-email"
-              name="email"
-              type="email"
-              inputMode="email"
-              spellCheck={false}
-              autoComplete="email"
-              placeholder="btech15200.26@bitmesra.ac.in…"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "err-email" : undefined}
-              className={cn(
-                "mt-1.5 h-11 w-full rounded-lg border bg-studio-bright px-3.5 text-sm text-navy placeholder:text-slate-ink/55 focus:outline-none",
-                errors.email ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
-              )}
-            />
-            {errors.email ? (
-              <p id="err-email" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-phase-r">
-                <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>{errors.email}</span>
-              </p>
-            ) : null}
-          </div>
-
-          <div>
-            <label
-              htmlFor="field-batchYear"
-              className="block text-sm font-semibold text-navy"
-            >
-              Batch / Year
-            </label>
-            <select
-              id="field-batchYear"
-              name="batchYear"
-              value={form.batchYear}
-              onChange={(e) => setForm({ ...form, batchYear: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
-            >
-              <option>1st Year (B.Tech)</option>
-              <option>2nd Year (B.Tech)</option>
-              <option>3rd Year (B.Tech)</option>
-              <option>4th Year / PG</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="field-primaryWing"
-              className="block text-sm font-semibold text-navy"
-            >
-              Preferred Technical Wing
-            </label>
-            <select
-              id="field-primaryWing"
-              name="primaryWing"
-              value={form.primaryWing}
-              onChange={(e) => setForm({ ...form, primaryWing: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
-            >
-              {WING_OPTIONS.map((wingTitle) => (
-                <option key={wingTitle} value={wingTitle}>
-                  {wingTitle}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="field-experienceLevel"
-              className="block text-sm font-semibold text-navy"
-            >
-              Lab Readiness Tier
-            </label>
-            <select
-              id="field-experienceLevel"
-              name="experienceLevel"
-              value={form.experienceLevel}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  experienceLevel: e.target.value as JoinApplicationInput["experienceLevel"],
-                })
-              }
-              className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
-            >
-              <option value="Starter Track">Starter Track (First Build)</option>
-              <option value="Lab Contributor">Lab Contributor (PCB / CAD / Sim)</option>
-              <option value="Track Lead Candidate">Track Lead Candidate (Hardware + GitHub)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="field-roleInterest"
-            className="block text-sm font-semibold text-navy"
-          >
-            Role / Contribution Track
-          </label>
-          <input
-            id="field-roleInterest"
-            name="roleInterest"
-            type="text"
-            placeholder="Hardware Builder, Embedded Firmware, Simscape Modeling, SPARK Mentor…"
-            value={form.roleInterest}
-            onChange={(e) => setForm({ ...form, roleInterest: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy placeholder:text-slate-ink/55 focus:border-phase-b focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="field-projectIdea"
-            className="block text-sm font-semibold text-navy"
-          >
-            What do you want to build, test, or learn in the EEE labs?
-          </label>
-          <textarea
-            id="field-projectIdea"
-            name="projectIdea"
-            rows={4}
-            placeholder="Example: Design an STM32-controlled MPPT boost converter and benchmark ripple on the DSO bench…"
-            value={form.projectIdea}
-            onChange={(e) => setForm({ ...form, projectIdea: e.target.value })}
-            aria-invalid={Boolean(errors.projectIdea)}
-            aria-describedby={errors.projectIdea ? "err-projectIdea" : undefined}
-            className={cn(
-              "mt-1.5 w-full rounded-lg border bg-studio-bright p-3.5 text-sm text-navy placeholder:text-slate-ink/55 focus:outline-none",
-              errors.projectIdea ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
-            )}
-          />
-          {errors.projectIdea ? (
-            <p id="err-projectIdea" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-phase-r">
-              <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.projectIdea}</span>
-            </p>
-          ) : null}
-        </div>
-
-        <button
-          type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-phase-r px-7 text-sm font-bold text-photon shadow-md transition-transform hover:-translate-y-0.5 hover:bg-navy active:translate-y-0 sm:w-auto touch-manipulation"
+    <div className="grid gap-8 lg:grid-cols-12 items-start">
+      <div className="min-w-0 lg:col-span-7">
+        <FolderTabSvg label="RSVP // OORJA PASS" tone="navy" />
+        <ChamferVectorFrame
+          variant="top-right"
+          strokeColor="#001840"
+          bgColor="#FFFFFF"
+          className="p-6 sm:p-8 text-navy shadow-[0_20px_50px_-24px_rgba(0,24,64,0.22)]"
         >
-          <Send className="size-4" aria-hidden="true" />
-          <span>Generate Induction Dossier</span>
-        </button>
-      </form>
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="field-fullName" className="block text-sm font-semibold text-navy">
+                  Full Name
+                </label>
+                <input
+                  id="field-fullName"
+                  name="fullName"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Aarav Kumar"
+                  value={form.fullName}
+                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  aria-invalid={Boolean(errors.fullName)}
+                  className={cn(
+                    "mt-1.5 h-11 w-full rounded-lg border bg-studio-bright px-3.5 text-sm text-navy focus:outline-none",
+                    errors.fullName ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
+                  )}
+                />
+                {errors.fullName ? (
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-phase-r">
+                    <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.fullName}</span>
+                  </p>
+                ) : null}
+              </div>
 
-      {/* Void Terminal Dossier Preview */}
-      <aside className="min-w-0 lg:col-span-5 space-y-5" aria-live="polite">
-        <div className="void-card chamfer-card p-6 sm:p-7 text-photon">
-          <h3 className="font-display text-xl font-bold text-photon">
-            {dossier ? "Dossier Ready to Transmit" : "Live Submission Packet"}
-          </h3>
-          <p className="mt-1.5 text-sm text-mist">
-            {dossier
-              ? "Send your verified packet directly to Oorja's official inbox or copy it for lab onboarding."
-              : "Complete the intake form to compile a formatted Oorja BIT Patna dossier ready for email dispatch to oorjaclubbitp@gmail.com."}
-          </p>
+              <div>
+                <label htmlFor="field-rollNumber" className="block text-sm font-semibold text-navy">
+                  BIT Mesra Roll Number
+                </label>
+                <input
+                  id="field-rollNumber"
+                  name="rollNumber"
+                  type="text"
+                  spellCheck={false}
+                  autoComplete="off"
+                  placeholder="BTECH/15200/26"
+                  value={form.rollNumber}
+                  onChange={(e) => setForm({ ...form, rollNumber: e.target.value })}
+                  aria-invalid={Boolean(errors.rollNumber)}
+                  className={cn(
+                    "mt-1.5 h-11 w-full rounded-lg border bg-studio-bright px-3.5 font-mono text-sm text-navy uppercase focus:outline-none",
+                    errors.rollNumber ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
+                  )}
+                />
+                {errors.rollNumber ? (
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-phase-r">
+                    <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.rollNumber}</span>
+                  </p>
+                ) : null}
+              </div>
+            </div>
 
-          {dossier ? (
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="field-email" className="block text-sm font-semibold text-navy">
+                  Email Address
+                </label>
+                <input
+                  id="field-email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="you@bitmesra.ac.in"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  aria-invalid={Boolean(errors.email)}
+                  className={cn(
+                    "mt-1.5 h-11 w-full rounded-lg border bg-studio-bright px-3.5 text-sm text-navy focus:outline-none",
+                    errors.email ? "border-phase-r" : "border-navy/20 focus:border-phase-b"
+                  )}
+                />
+                {errors.email ? (
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-phase-r">
+                    <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.email}</span>
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label htmlFor="field-batchYear" className="block text-sm font-semibold text-navy">
+                  Batch
+                </label>
+                <select
+                  id="field-batchYear"
+                  name="batchYear"
+                  value={form.batchYear}
+                  onChange={(e) => setForm({ ...form, batchYear: e.target.value })}
+                  className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
+                >
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year / PG</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="field-eventChoice" className="block text-sm font-semibold text-navy">
+                Event / Spotlight Track
+              </label>
+              <select
+                id="field-eventChoice"
+                name="eventChoice"
+                value={form.eventChoice}
+                onChange={(e) => setForm({ ...form, eventChoice: e.target.value })}
+                className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
+              >
+                {EVENT_CHOICES.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="field-note" className="block text-sm font-semibold text-navy">
+                Idea or Note <span className="font-normal text-slate-ink">(optional)</span>
+              </label>
+              <input
+                id="field-note"
+                name="note"
+                type="text"
+                placeholder="One line on what excites you about Oorja or SPARK…"
+                value={form.note}
+                onChange={(e) => setForm({ ...form, note: e.target.value })}
+                className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-phase-r px-7 text-sm font-bold text-photon shadow-md transition-transform hover:-translate-y-0.5 hover:bg-navy sm:w-auto touch-manipulation"
+            >
+              <Send className="size-4" aria-hidden="true" />
+              <span>Generate Digital Pass</span>
+            </button>
+          </form>
+        </ChamferVectorFrame>
+      </div>
+
+      {/* Digital Event Pass Preview */}
+      <aside className="min-w-0 lg:col-span-5" aria-live="polite">
+        <FolderTabSvg
+          label={pass ? `PASS // ${pass.passCode}` : "PREVIEW // PASS"}
+          tone="red"
+          icon={<Sparkles className="size-3.5 text-phase-y" aria-hidden="true" />}
+        />
+        <ChamferVectorFrame
+          variant="double-notch"
+          strokeColor="#D80000"
+          bgColor="#030A1C"
+          className="p-6 sm:p-7 text-photon"
+        >
+          <div className="flex items-center justify-between border-b border-dashed border-white/20 pb-4">
+            <div className="flex items-center gap-2.5">
+              <OorjaApertureSvg className="size-8" variant="ryb" />
+              <div>
+                <p className="font-mono text-xs font-bold text-phase-y">
+                  OORJA · BIT PATNA
+                </p>
+                <p className="text-[11px] text-mist">Event &amp; Society Pass</p>
+              </div>
+            </div>
+            <StarClusterSvg className="h-6 w-7" />
+          </div>
+
+          {pass ? (
             <div className="mt-5 space-y-4">
-              <pre className="max-h-72 overflow-auto rounded-xl border border-white/15 bg-panel-dark p-4 font-mono text-xs leading-relaxed text-photon/95">
-                {dossier.bodyText}
+              <p className="font-display text-xl font-bold text-photon">
+                Pass Ready — {pass.passCode}
+              </p>
+              <pre className="max-h-60 overflow-auto rounded-lg border border-white/15 bg-panel-dark p-3.5 font-mono text-xs leading-relaxed text-photon/95">
+                {pass.bodyText}
               </pre>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={dossier.mailtoHref}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-phase-y px-4 text-sm font-bold text-navy transition-colors hover:bg-phase-y/90"
+                  href={pass.mailtoHref}
+                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-phase-y px-4 text-sm font-bold text-navy hover:bg-photon transition-colors"
                 >
                   <Mail className="size-4" aria-hidden="true" />
-                  <span>Open Email Client</span>
+                  <span>Send RSVP</span>
                 </a>
                 <button
                   type="button"
@@ -340,26 +283,24 @@ export function JoinClubForm() {
                   ) : (
                     <>
                       <Copy className="size-4 text-phase-y" aria-hidden="true" />
-                      <span>Copy Packet</span>
+                      <span>Copy Pass</span>
                     </>
                   )}
                 </button>
               </div>
             </div>
           ) : (
-            <div className="mt-5 rounded-xl border border-dashed border-white/25 bg-panel-dark/70 p-5 text-xs leading-relaxed text-mist space-y-2">
-              <p className="font-mono text-phase-y">INCLUDED IN DOSSIER:</p>
-              <ul className="space-y-1.5 list-disc pl-4">
-                <li>
-                  Verified BIT Mesra Roll Number (
-                  <code className="font-mono text-phase-y">BTECH/XXXXX/XX</code>)
-                </li>
-                <li>Assigned Oorja / SPARK Wing &amp; Lab Readiness Tier</li>
-                <li>Hardware or Simulation Pitch for Faculty &amp; Lead Review</li>
-              </ul>
+            <div className="mt-6 space-y-3 text-sm text-mist">
+              <p className="font-display text-xl font-bold text-photon">
+                Claim your spot in seconds.
+              </p>
+              <p className="leading-relaxed">
+                Fill your BIT Patna roll number and event track to mint an
+                instant RSVP pass ready to send to Oorja coordinators.
+              </p>
             </div>
           )}
-        </div>
+        </ChamferVectorFrame>
       </aside>
     </div>
   );

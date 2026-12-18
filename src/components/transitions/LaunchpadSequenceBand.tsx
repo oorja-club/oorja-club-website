@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
+import { SHOWCASE_PILLARS } from "@/content/highlights";
 import {
   BranchConnectorSvg,
   ChamferVectorFrame,
@@ -12,28 +13,9 @@ import {
 } from "@/components/svg/PortalSvgs";
 import { cn } from "@/lib/cn";
 
-const PILLARS = [
-  {
-    num: "3" as const,
-    title: "The Grid",
-    text: "Three-phase fault transients, relay coordination, and microgrid stability tested outside textbooks.",
-  },
-  {
-    num: "2" as const,
-    title: "The Drive",
-    text: "10 kVA switching inverters, FOC motor controllers, and 85 kHz EV wireless charging coils.",
-  },
-  {
-    num: "1" as const,
-    title: "The Bench",
-    text: "Every Signal-Red frame locks 1:1 onto live DOM layout — syncing web geometry with real hardware.",
-  },
-];
-
 /**
- * Sticky PortalGL #why-portalgl sequence:
- * Locks on desktop while stepping 3 -> 2 -> 1, energizing the circuit branch trace,
- * tilting Canvas 01, and driving pylon ignition & rotor separation in 3D.
+ * Sticky PortalGL #why-portalgl Spotlight Countdown (`3 -> 2 -> 1`):
+ * Steps cleanly on scroll while energizing schematic traces and tilting the launch spire.
  */
 export function LaunchpadSequenceBand() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -60,24 +42,24 @@ export function LaunchpadSequenceBand() {
   useScrollDrive(sectionRef, onFrame, { speed: 10, fallbackProgress: 0.5 });
 
   const countdown =
-    activeIdx === 0 ? "T-00:00:03" : activeIdx === 1 ? "T-00:00:02" : "IGNITION";
+    activeIdx === 0 ? "T-00:00:03" : activeIdx === 1 ? "T-00:00:02" : "LIVE STAGE";
 
   return (
     <section
       ref={sectionRef}
       id="launchpad"
-      className="relative bg-studio-crosshair lg:min-h-[168vh] text-navy"
+      className="relative bg-studio-crosshair lg:min-h-[160vh] text-navy"
     >
       <div className="lg:sticky lg:top-20 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="relative z-30 min-w-0 lg:col-span-5 space-y-6">
               <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-navy sm:text-5xl">
-                Every red frame tracks live power hardware.
+                Built for unforgettable campus moments.
               </h2>
 
               <div className="space-y-4">
-                {PILLARS.map((item, idx) => {
+                {SHOWCASE_PILLARS.map((item, idx) => {
                   const isActive = idx === activeIdx;
                   return (
                     <div
@@ -85,17 +67,17 @@ export function LaunchpadSequenceBand() {
                       className={cn(
                         "rounded-2xl border bg-white/95 p-4 transition-all duration-300 flex items-start gap-4",
                         isActive
-                          ? "border-phase-r/55 shadow-[0_18px_36px_-18px_rgba(216,0,0,0.28)] translate-x-1"
-                          : "border-navy/12 opacity-75"
+                          ? "border-phase-r/55 shadow-[0_18px_36px_-18px_rgba(216,0,0,0.28)] translate-x-1.5"
+                          : "border-navy/12 opacity-72"
                       )}
                     >
                       <ChevronBadgeSvg step={item.num} active={isActive} />
                       <div className="space-y-1 min-w-0">
                         <span className="font-mono text-xs font-bold text-navy block">
-                          {item.num} · {item.title}
+                          {item.num} · {item.label}
                         </span>
                         <p className="text-sm leading-relaxed text-slate-ink">
-                          {item.text}
+                          {item.line}
                         </p>
                       </div>
                     </div>
@@ -114,7 +96,7 @@ export function LaunchpadSequenceBand() {
                 style={{ willChange: prefersReduced ? "auto" : "transform" }}
               >
                 <FolderTabSvg
-                  label="Canvas 01: 3-Φ HV Core"
+                  label="Stage 01 // Flagship Spotlight"
                   tone="red"
                   icon={<span className="inline-block size-2 rounded-full bg-phase-y animate-pulse" />}
                 />
@@ -125,16 +107,11 @@ export function LaunchpadSequenceBand() {
                 >
                   <div
                     data-portal-scene="stator-launchpad"
-                    className="relative h-[330px] w-full sm:h-[400px]"
+                    className="relative h-[320px] w-full sm:h-[390px]"
                   >
                     <div className="portal-fallback flex h-full items-center justify-center transition-opacity duration-300">
                       <svg viewBox="0 0 260 280" className="h-64 w-auto" aria-hidden="true">
-                        <polygon
-                          points="130,24 152,248 108,248"
-                          fill="none"
-                          stroke="#001840"
-                          strokeWidth="3"
-                        />
+                        <polygon points="130,24 152,248 108,248" fill="none" stroke="#001840" strokeWidth="3" />
                         <ellipse cx="130" cy="84" rx="58" ry="18" fill="none" stroke="#D80000" strokeWidth="3.5" />
                         <ellipse cx="130" cy="142" rx="76" ry="22" fill="none" stroke="#F8C000" strokeWidth="3.5" />
                         <ellipse cx="130" cy="200" rx="92" ry="24" fill="none" stroke="#0040B0" strokeWidth="3.5" />
@@ -143,7 +120,7 @@ export function LaunchpadSequenceBand() {
                   </div>
                   <div className="relative z-30 mt-2 flex items-center justify-between border-t border-phase-r/30 px-2 pt-2 font-mono text-[11px] text-navy tabular-nums">
                     <span>{countdown}</span>
-                    <span className="font-bold text-phase-r">415 V · 50.00 Hz</span>
+                    <span className="font-bold text-phase-r">BIT PATNA · SEASON ’26</span>
                   </div>
                 </ChamferVectorFrame>
               </div>

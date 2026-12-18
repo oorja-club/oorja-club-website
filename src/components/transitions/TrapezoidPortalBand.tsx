@@ -12,8 +12,8 @@ import {
 import { cn } from "@/lib/cn";
 
 /**
- * PortalGL `#window` 3-Panel Slanted Trapezoid Aperture Mask wrapping dual dark WebGL
- * portals with scroll-driven parallax and Nikola Tesla's central quote.
+ * PortalGL 3-Panel Slanted Trapezoid Aperture wrapping dual dark starfield portals
+ * around an iconic quote and Event RSVP trigger.
  */
 export function TrapezoidPortalBand() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -61,18 +61,17 @@ export function TrapezoidPortalBand() {
             </div>
 
             <blockquote className="relative z-30 flex flex-col items-center justify-center px-8 py-8 text-center md:col-span-4 space-y-4">
-              <p className="max-w-[19ch] font-display text-xl font-extrabold leading-tight text-photon sm:text-[1.6rem] lg:text-[1.72rem]">
-                &ldquo;If you want to find the secrets of the universe, think in
-                terms of energy, frequency and vibration.&rdquo;
+              <p className="max-w-[18ch] font-display text-xl font-extrabold leading-tight text-photon sm:text-[1.6rem] lg:text-[1.72rem]">
+                &ldquo;Where creativity meets light, motion, and shared campus energy.&rdquo;
               </p>
               <footer className="font-mono text-xs font-semibold text-phase-y">
-                Nikola Tesla — Electrical Pioneer
+                OORJA · BIT MESRA PATNA
               </footer>
               <Link
-                href="/tracks"
+                href="/join"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-panel-dark/90 px-4 py-1.5 font-mono text-xs font-semibold text-photon hover:border-phase-y hover:text-phase-y transition-colors"
               >
-                <span>How 3D Tracks Work</span>
+                <span>Reserve Your Seat</span>
                 <CircleArrowSvg direction="right" className="size-4 text-phase-r" />
               </Link>
             </blockquote>

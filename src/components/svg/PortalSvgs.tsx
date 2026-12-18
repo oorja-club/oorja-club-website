@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * PortalGL-inspired 3-blade rotor / stator aperture emblem (viewBox 52x52).
- * Represents three balanced 120-degree electrical phases converging on a core shaft.
+ * PortalGL-inspired 3-blade rotor aperture emblem (viewBox 52x52).
  */
 export function OorjaApertureSvg({
   className = "size-9",
@@ -22,12 +21,7 @@ export function OorjaApertureSvg({
   const coreFill = variant === "mono-light" ? "#FFFFFF" : "#001840";
 
   return (
-    <svg
-      viewBox="0 0 52 52"
-      className={className}
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 52 52" className={className} fill="none" aria-hidden="true">
       <circle
         cx="26"
         cy="26"
@@ -51,8 +45,7 @@ export function OorjaApertureSvg({
 }
 
 /**
- * Full-width chamfered geometric vector wordmark lockup (`OORJA` + beveled `[EEE]` badge).
- * Mirrors PortalGL's 739x38.5 SVG emblem proportion for Hero, Sticky Pill, and Footer.
+ * Full-width chamfered geometric vector wordmark (`OORJA` + beveled spark crest badge).
  */
 export function OorjaWordmarkSvg({
   className = "w-full max-w-3xl h-auto",
@@ -64,82 +57,69 @@ export function OorjaWordmarkSvg({
   const ink = theme === "light" ? "#001840" : "#EAECEF";
   const boxFill = theme === "light" ? "#001840" : "#030A1C";
   const boxStroke = theme === "light" ? "#001840" : "#EAECEF";
-  const badgeText = theme === "light" ? "#F8C000" : "#FFFFFF";
 
   return (
     <svg
-      viewBox="0 0 740 56"
+      viewBox="0 0 680 56"
       className={className}
       fill="none"
       role="img"
-      aria-label="OORJA EEE"
+      aria-label="OORJA Showcase"
     >
-      {/* Letter O-1 (Squared Chamfered Loop) */}
+      {/* O */}
       <path
         d="M8 10 L18 4 H92 L102 10 V46 L92 52 H18 L8 46 Z M26 17 V39 H84 V17 Z"
         fill={ink}
         fillRule="evenodd"
       />
-      {/* Letter O-2 */}
+      {/* O */}
       <path
         d="M118 10 L128 4 H202 L212 10 V46 L202 52 H128 L118 46 Z M136 17 V39 H194 V17 Z"
         fill={ink}
         fillRule="evenodd"
       />
-      {/* Letter R (Angular Stator Leg in Signal Red accent notch) */}
+      {/* R */}
       <path
         d="M228 4 H310 L320 10 V27 L308 33 H295 L322 52 H296 L272 34 H246 V52 H228 Z M246 16 V23 H300 V16 Z"
         fill={ink}
         fillRule="evenodd"
       />
       <polygon points="295,33 322,52 308,52 285,35" fill="#D80000" />
-      {/* Letter J */}
+      {/* J */}
       <path
         d="M396 4 H415 V45 L405 52 H346 L336 45 V34 H355 V39 H396 Z"
         fill={ink}
       />
-      {/* Letter A (High-voltage Delta Apex) */}
+      {/* A */}
       <path
         d="M454 4 H486 L526 52 H504 L495 40 H445 L436 52 H415 Z M470 17 L454 31 H486 Z"
         fill={ink}
         fillRule="evenodd"
       />
 
-      {/* Right Chamfered [EEE] PortalGL Box */}
+      {/* Right Chamfered [⚡] Crest */}
       <path
-        d="M544 4 H714 L736 26 V52 H544 Z"
+        d="M544 4 H650 L674 28 V52 H544 Z"
         fill={boxFill}
         stroke={boxStroke}
         strokeWidth="2.5"
       />
-      {/* 3-Phase Bars + Chamfered E glyphs */}
-      <rect x="556" y="13" width="6" height="30" fill="#D80000" />
-      <rect x="565" y="13" width="6" height="30" fill="#F8C000" />
-      <rect x="574" y="13" width="6" height="30" fill="#1E6BFF" />
-      {/* E-1 */}
+      <rect x="558" y="13" width="6" height="30" fill="#D80000" />
+      <rect x="568" y="13" width="6" height="30" fill="#F8C000" />
+      <rect x="578" y="13" width="6" height="30" fill="#1E6BFF" />
       <path
-        d="M594 14 H628 V21 H606 V25 H624 V31 H606 V35 H628 V42 H594 Z"
-        fill={badgeText}
-      />
-      {/* E-2 */}
-      <path
-        d="M638 14 H672 V21 H650 V25 H668 V31 H650 V35 H672 V42 H638 Z"
-        fill={badgeText}
-      />
-      {/* E-3 */}
-      <path
-        d="M682 14 H710 L718 22 V21 H694 V25 H712 V31 H694 V35 H720 V42 H682 Z"
-        fill={badgeText}
+        d="M622 10 L602 30 H616 L608 46 L638 25 H622 L630 10 Z"
+        fill="#F8C000"
       />
     </svg>
   );
 }
 
 /**
- * Compact sticky pill SVG mark (`OORJA` / aperture) mirroring PortalGL's PGL top-left SVG pill.
+ * Compact sticky pill SVG mark (`OORJA`).
  */
 export function StickyPillWordmarkSvg({
-  className = "h-4 w-auto",
+  className = "h-3.5 w-auto",
 }: {
   className?: string;
 }) {
@@ -154,9 +134,6 @@ export function StickyPillWordmarkSvg({
   );
 }
 
-/**
- * PortalGL directional circular arrow SVG (viewBox 18x18).
- */
 export function CircleArrowSvg({
   direction = "right",
   className = "size-4.5",
@@ -189,9 +166,6 @@ export function CircleArrowSvg({
   );
 }
 
-/**
- * PortalGL interactive linear-gradient audio wave SVG (-20 -8 40 16).
- */
 export function SoundWaveSvg({
   active,
   className = "h-4 w-9",
@@ -223,9 +197,6 @@ export function SoundWaveSvg({
   );
 }
 
-/**
- * PortalGL #why-portalgl 3-2-1 chamfered Chevron SVG Badges (viewBox 52x46).
- */
 export function ChevronBadgeSvg({
   step,
   active,
@@ -279,41 +250,22 @@ export function ChevronBadgeSvg({
   );
 }
 
-/**
- * PortalGL 3-branch schematic circuit connector linking the 3-2-1 step cards to Canvas 01.
- * Dynamically energizes the active branch as the user scrolls.
- */
 export function BranchConnectorSvg({
   activeIndex,
-  className = "hidden lg:block h-[390px] w-full",
+  className = "hidden lg:block h-[340px] w-full",
 }: {
   activeIndex: 0 | 1 | 2;
   className?: string;
 }) {
   const traces = [
-    {
-      d: "M4 62 H86 L124 100 H226",
-      endX: 226,
-      endY: 100,
-      color: "#001840",
-    },
-    {
-      d: "M4 195 H226",
-      endX: 226,
-      endY: 195,
-      color: "#0040B0",
-    },
-    {
-      d: "M4 328 H86 L124 290 H226",
-      endX: 226,
-      endY: 290,
-      color: "#D80000",
-    },
+    { d: "M4 54 H86 L124 92 H226", endX: 226, endY: 92, color: "#001840" },
+    { d: "M4 170 H226", endX: 226, endY: 170, color: "#0040B0" },
+    { d: "M4 286 H86 L124 248 H226", endX: 226, endY: 248, color: "#D80000" },
   ];
 
   return (
     <svg
-      viewBox="0 0 240 390"
+      viewBox="0 0 240 340"
       className={className}
       fill="none"
       preserveAspectRatio="none"
@@ -333,7 +285,7 @@ export function BranchConnectorSvg({
             />
             <rect
               x="1"
-              y={idx === 0 ? 59 : idx === 1 ? 192 : 325}
+              y={idx === 0 ? 51 : idx === 1 ? 167 : 283}
               width="6"
               height="6"
               fill={isActive ? t.color : "#EAECEF"}
@@ -353,9 +305,6 @@ export function BranchConnectorSvg({
   );
 }
 
-/**
- * Sloped PortalGL folder-tab shoulder SVG sitting cleanly above chamfered cards.
- */
 export function FolderTabSvg({
   label,
   tone = "red",
@@ -399,9 +348,6 @@ export function FolderTabSvg({
   );
 }
 
-/**
- * Non-scaling-stroke SVG chamfered vector perimeter around cards so angled corners stay needle-sharp.
- */
 export function ChamferVectorFrame({
   variant = "top-right",
   strokeColor = "#D80000",
@@ -444,37 +390,6 @@ export function ChamferVectorFrame({
   );
 }
 
-/**
- * Inverted 24px corner radius SVG seen in PortalGL docs/example sidebar panels.
- */
-export function InvertedCornerSvg({
-  corner = "top-right",
-  fill = "#030A1C",
-  className = "size-6",
-}: {
-  corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
-  fill?: string;
-  className?: string;
-}) {
-  const d =
-    corner === "top-right"
-      ? "M0,0 A24,24 0 0,0 24,24 L24,0 Z"
-      : corner === "top-left"
-        ? "M24,0 A24,24 0 0,1 0,24 L0,0 Z"
-        : corner === "bottom-right"
-          ? "M0,24 A24,24 0 0,1 24,0 L24,24 Z"
-          : "M24,24 A24,24 0 0,0 0,0 L0,24 Z";
-
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <path d={d} fill={fill} />
-    </svg>
-  );
-}
-
-/**
- * PortalGL 5-star curved emblem cluster (viewBox 32x30).
- */
 export function StarClusterSvg({ className = "h-7 w-8" }: { className?: string }) {
   const pts = [
     { x: 16, y: 5, s: 0.9 },
@@ -498,9 +413,22 @@ export function StarClusterSvg({ className = "h-7 w-8" }: { className?: string }
 }
 
 /**
- * PortalGL-style 3-panel slanted trapezoid portal vector frame (1526x436)
- * slicing dark portal apertures across light studio crosshairs around the Tesla quote.
+ * Pure geometric Event & Orbital Spark Crest SVG for showcase cards.
  */
+export function SparkOrbitalSvg({ className = "w-full h-24" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 280 96" className={className} fill="none" aria-hidden="true">
+      <line x1="20" y1="48" x2="260" y2="48" stroke="#FFFFFF" strokeOpacity="0.2" strokeWidth="1" />
+      <ellipse cx="140" cy="48" rx="112" ry="30" stroke="#F8C000" strokeWidth="1.6" strokeDasharray="6 4" />
+      <ellipse cx="140" cy="48" rx="74" ry="20" stroke="#1E6BFF" strokeWidth="1.6" transform="rotate(-14 140 48)" />
+      <circle cx="140" cy="48" r="14" fill="#001840" stroke="#D80000" strokeWidth="2.5" />
+      <polygon points="143,39 135,49 141,49 137,57 146,46 140,46" fill="#F8C000" />
+      <circle cx="34" cy="48" r="4" fill="#D80000" />
+      <circle cx="246" cy="48" r="4" fill="#1E6BFF" />
+    </svg>
+  );
+}
+
 export function TrapezoidPortalSvg({
   activePanel,
   onHoverPanel,
@@ -511,24 +439,9 @@ export function TrapezoidPortalSvg({
   onLeavePanel?: () => void;
 }) {
   const panels = [
-    {
-      idx: 0,
-      label: "3-Φ Grid Relay",
-      d: "M12 18 H402 L462 418 H64 Z",
-      stroke: "#F8C000",
-    },
-    {
-      idx: 1,
-      label: "High-Voltage Arc Core",
-      d: "M424 18 H1102 L1042 418 H786 L763 386 L740 418 H484 Z",
-      stroke: "#D80000",
-    },
-    {
-      idx: 2,
-      label: "EV Wireless Coil",
-      d: "M1124 18 H1514 L1462 418 H1064 Z",
-      stroke: "#1E6BFF",
-    },
+    { idx: 0, d: "M12 18 H402 L462 418 H64 Z", stroke: "#F8C000" },
+    { idx: 1, d: "M424 18 H1102 L1042 418 H786 L763 386 L740 418 H484 Z", stroke: "#D80000" },
+    { idx: 2, d: "M1124 18 H1514 L1462 418 H1064 Z", stroke: "#1E6BFF" },
   ];
 
   return (

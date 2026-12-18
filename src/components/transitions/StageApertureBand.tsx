@@ -6,10 +6,9 @@ import { useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useScrollDrive } from "@/engine/scrollPhysics";
 import { remapRange } from "@/engine/scrollMath";
-import { CLUB_CONFIG } from "@/config/club";
 
 /**
- * Dual counter-rotating geometric stator aperture watermark driven smoothly at 60fps.
+ * Counter-rotating geometric aperture rings framing Oorja's single clean highlight callout.
  */
 export function StageApertureBand() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -18,12 +17,12 @@ export function StageApertureBand() {
   const prefersReduced = useReducedMotion();
 
   const onFrame = useCallback((progress: number) => {
-    const outerDeg = remapRange(progress, 0, 1, -38, 52, true);
-    const outerScale = remapRange(progress, 0.1, 0.9, 0.86, 1.12, true);
+    const outerDeg = remapRange(progress, 0, 1, -40, 56, true);
+    const outerScale = remapRange(progress, 0.1, 0.9, 0.85, 1.14, true);
     if (outerRingRef.current) {
       outerRingRef.current.style.transform = `rotate(${outerDeg.toFixed(1)}deg) scale(${outerScale.toFixed(3)})`;
     }
-    const innerDeg = remapRange(progress, 0, 1, 24, -68, true);
+    const innerDeg = remapRange(progress, 0, 1, 26, -72, true);
     if (innerRingRef.current) {
       innerRingRef.current.style.transform = `rotate(${innerDeg.toFixed(1)}deg)`;
     }
@@ -38,7 +37,7 @@ export function StageApertureBand() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.085]"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.09]"
       >
         <svg
           ref={outerRingRef}
@@ -73,31 +72,21 @@ export function StageApertureBand() {
         </svg>
       </div>
 
-      <div className="relative z-30 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 space-y-6">
+      <div className="relative z-30 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8 space-y-6">
         <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-navy sm:text-5xl">
-          Track any circuit, split every wing, ship real hardware.
+          One club. Unforgettable highlights.
         </h2>
-        <p className="mx-auto max-w-[46ch] text-base leading-relaxed text-slate-ink sm:text-lg">
-          Each Oorja module runs cleanly on its own track so BIT Patna
-          engineers build power hardware, 3D scenes, and simulation benches side
-          by side.
+        <p className="mx-auto max-w-[40ch] text-base leading-relaxed text-slate-ink sm:text-lg">
+          Open to curious makers, speakers, and first-timers across every campus branch.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <Link
-            href="/tracks"
-            className="animate-gl-flicker inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-6 py-2 text-sm font-bold text-photon transition-colors hover:bg-phase-r"
+            href="/join"
+            className="animate-gl-flicker inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-7 py-2 text-sm font-bold text-photon transition-colors hover:bg-phase-r"
           >
-            <span>Open Tracks &amp; Signal Bench</span>
+            <span>Reserve Your Event Pass</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-          <a
-            href={CLUB_CONFIG.githubOrgUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full border border-navy/20 bg-white px-6 py-2 text-sm font-semibold text-navy hover:border-phase-b"
-          >
-            <span>github.com/oorja-club</span>
-          </a>
         </div>
       </div>
     </section>

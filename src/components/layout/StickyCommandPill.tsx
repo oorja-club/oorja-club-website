@@ -45,7 +45,7 @@ export function StickyCommandPill() {
   return (
     <div
       className={cn(
-        "pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 transition-opacity duration-200",
+        "pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 transition-opacity duration-300",
         visible ? "opacity-100" : "opacity-0"
       )}
     >
@@ -57,9 +57,9 @@ export function StickyCommandPill() {
           aria-label={`Copy official Oorja contact email ${CLUB_CONFIG.email}`}
           className="flex h-10 items-center gap-2.5 px-4 font-mono text-xs text-photon hover:bg-navy transition-colors touch-manipulation"
         >
-          <span className="text-phase-y">$</span>
+          <span className="size-2 rounded-full bg-phase-y animate-pulse" aria-hidden="true" />
           <span className="hidden sm:inline">{CLUB_CONFIG.email}</span>
-          <span className="sm:hidden">oorja@bitp</span>
+          <span className="sm:hidden">Contact Oorja</span>
           {copied ? (
             <Check className="size-3.5 text-phase-y" aria-hidden="true" />
           ) : (
@@ -71,7 +71,7 @@ export function StickyCommandPill() {
           href="/join"
           className="flex h-10 items-center gap-2 border-l border-white/15 bg-phase-r px-4 font-mono text-xs font-bold tracking-wider text-photon transition-colors hover:bg-phase-r/90 touch-manipulation"
         >
-          <span>JOIN</span>
+          <span>RSVP</span>
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </Link>
       </div>
