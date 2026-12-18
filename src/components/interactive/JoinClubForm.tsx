@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Mail, Send, AlertCircle } from "lucide-react";
-import { CLUB_DIVISIONS } from "@/data/club";
+import { WINGS_CONTENT, SPARK_WING } from "@/content/wings";
 import {
   buildApplicationDossier,
   validateJoinApplication,
@@ -11,12 +11,14 @@ import {
 import type { JoinApplicationInput } from "@/types/domain";
 import { cn } from "@/lib/cn";
 
+const WING_OPTIONS = [...WINGS_CONTENT.map((w) => w.title), SPARK_WING.title];
+
 const INITIAL_FORM: JoinApplicationInput = {
   fullName: "",
   rollNumber: "",
   email: "",
   semester: "Semester II (SP-2027)",
-  primaryWing: CLUB_DIVISIONS[0].title,
+  primaryWing: WING_OPTIONS[0],
   roleInterest: "Hardware & Lab Builder",
   projectIdea: "",
   experienceLevel: "Beginner / Sem 1-2",
@@ -214,9 +216,9 @@ export function JoinClubForm() {
               onChange={(e) => setForm({ ...form, primaryWing: e.target.value })}
               className="mt-1.5 h-11 w-full rounded-lg border border-navy/20 bg-studio-bright px-3.5 text-sm text-navy focus:border-phase-b focus:outline-none"
             >
-              {CLUB_DIVISIONS.map((div) => (
-                <option key={div.id} value={div.title}>
-                  {div.title}
+              {WING_OPTIONS.map((wingTitle) => (
+                <option key={wingTitle} value={wingTitle}>
+                  {wingTitle}
                 </option>
               ))}
             </select>

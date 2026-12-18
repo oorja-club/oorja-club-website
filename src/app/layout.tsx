@@ -3,7 +3,7 @@ import { Archivo, JetBrains_Mono, Manrope, Michroma } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CAMPUS_PROFILE } from "@/data/campus";
+import { CLUB_CONFIG } from "@/config/club";
 
 const michroma = Michroma({
   subsets: ["latin"],
@@ -59,10 +59,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Oorja — Electrical & Electronics Engineering Club | BIT Mesra Patna",
     description:
-      "Power · Innovate · Drive. Explore BIT Patna EEE labs, DOM-synced 3D electrical assemblies, 3-phase waveforms, and NEP-2020 curriculum tracks.",
+      "Power · Innovate · Drive. PortalGL-inspired scroll-synchronized 3D electrical club hub for BIT Patna EEE.",
     type: "website",
     locale: "en_IN",
-    siteName: CAMPUS_PROFILE.formalSocietyName,
+    siteName: CLUB_CONFIG.formalName,
   },
 };
 

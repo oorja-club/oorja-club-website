@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Copy, ArrowRight } from "lucide-react";
-import { CAMPUS_PROFILE } from "@/data/campus";
+import { CLUB_CONFIG } from "@/config/club";
 import { cn } from "@/lib/cn";
 
 export function StickyCommandPill() {
@@ -32,7 +32,7 @@ export function StickyCommandPill() {
 
   const copyContact = async () => {
     try {
-      await navigator.clipboard.writeText(CAMPUS_PROFILE.contacts.clubEmail);
+      await navigator.clipboard.writeText(CLUB_CONFIG.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -53,12 +53,12 @@ export function StickyCommandPill() {
         <button
           type="button"
           onClick={copyContact}
-          title={`Copy ${CAMPUS_PROFILE.contacts.clubEmail}`}
-          aria-label={`Copy official Oorja contact email ${CAMPUS_PROFILE.contacts.clubEmail}`}
+          title={`Copy ${CLUB_CONFIG.email}`}
+          aria-label={`Copy official Oorja contact email ${CLUB_CONFIG.email}`}
           className="flex h-10 items-center gap-2.5 px-4 font-mono text-xs text-photon hover:bg-navy transition-colors touch-manipulation"
         >
           <span className="text-phase-y">$</span>
-          <span className="hidden sm:inline">{CAMPUS_PROFILE.contacts.clubEmail}</span>
+          <span className="hidden sm:inline">{CLUB_CONFIG.email}</span>
           <span className="sm:hidden">oorja@bitp</span>
           {copied ? (
             <Check className="size-3.5 text-phase-y" aria-hidden="true" />
@@ -67,7 +67,6 @@ export function StickyCommandPill() {
           )}
         </button>
 
-        {/* Signal-Red Phase Bar CTA */}
         <Link
           href="/join"
           className="flex h-10 items-center gap-2 border-l border-white/15 bg-phase-r px-4 font-mono text-xs font-bold tracking-wider text-photon transition-colors hover:bg-phase-r/90 touch-manipulation"

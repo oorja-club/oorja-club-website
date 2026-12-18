@@ -3,11 +3,8 @@
 import dynamic from "next/dynamic";
 import React, { Component } from "react";
 
-const PortalWebGLStage = dynamic(
-  () =>
-    import("@/components/three/PortalWebGLStage").then(
-      (mod) => mod.PortalWebGLStage
-    ),
+const PortalStage = dynamic(
+  () => import("@/engine/PortalStage").then((mod) => mod.PortalStage),
   { ssr: false }
 );
 
@@ -33,7 +30,7 @@ class StageErrorBoundary extends Component<
 export function PortalStageClient() {
   return (
     <StageErrorBoundary>
-      <PortalWebGLStage />
+      <PortalStage />
     </StageErrorBoundary>
   );
 }

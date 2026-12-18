@@ -1,0 +1,23 @@
+name: Member Module Task
+description: Assign a self-contained Oorja website module or content slice to a club member
+title: "[Track] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Module Track
+      options:
+        - "Track 1: Content, Events & Roster (src/content/*)"
+        - "Track 2: 3D Portal Scenes (src/scenes/*)"
+        - "Track 3: Signal Bench & Electrical Sim (src/lib/electrical-sim.ts)"
+        - "Track 4: Transitions & Intake UI (src/components/*)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Exact Deliverable
+      description: Files to edit and done criteria
+    validations:
+      required: true

@@ -13,7 +13,7 @@ export default function NotFound() {
         </h1>
         <p className="text-sm leading-relaxed text-mist">
           The busbar route you requested is de-energized or does not exist in Oorja&apos;s
-          directory. Return to the main hub or inspect the NEP-2020 syllabus.
+          hub. Return home or submit an induction dossier.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
@@ -24,10 +24,10 @@ export default function NotFound() {
             <span>Return to Main Hub</span>
           </Link>
           <Link
-            href="/curriculum"
+            href="/join"
             className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-panel-dark px-5 text-sm font-semibold text-photon hover:border-phase-y"
           >
-            <span>EEE Syllabus</span>
+            <span>Join Oorja</span>
           </Link>
         </div>
       </div>

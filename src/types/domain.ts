@@ -1,65 +1,56 @@
-export type CourseCategory =
-  | "FS"
-  | "GE"
-  | "PC"
-  | "PE"
-  | "OE"
-  | "GS"
-  | "HSS"
-  | "MC";
-
-export interface CourseItem {
-  code: string;
-  title: string;
-  category: CourseCategory;
-  credits: number;
-  lectures: number;
-  tutorials: number;
-  practicals: number;
-}
-
-export interface SemesterPlan {
-  semesterNumber: number;
-  roman: string;
-  label: string;
-  year: number;
-  totalCredits: number;
-  focusDomain: string;
-  oorjaBridge: string;
-  courses: CourseItem[];
-}
-
-export interface FacultyMember {
-  id: string;
-  name: string;
-  designation: string;
-  qualification: string;
+export interface ClubSiteConfig {
+  clubName: string;
+  shortTag: string;
+  formalName: string;
+  motto: string;
+  institute: string;
+  campus: string;
+  department: string;
+  address: string;
   email: string;
-  phone?: string;
-  joined?: string;
-  areasOfInterest: string[];
-  focusHighlight: string;
+  deptEmail: string;
+  githubOrgUrl: string;
+  githubRepoUrl: string;
+  bitPatnaUrl: string;
+  eeeDeptUrl: string;
 }
 
-export interface LabFacility {
-  id: string;
-  name: string;
-  tier: "Flagship Research" | "Teaching & Core";
-  hardwareTag: string;
-  summary: string;
-  capabilities: string[];
-  oorjaUseCase: string;
-}
-
-export interface ClubDivision {
+export interface WingTrack {
   id: string;
   code: string;
   title: string;
   tagline: string;
   description: string;
-  stackTags: string[];
-  labLink: string;
-  accentHex: string;
+  tags: string[];
+  accent: "red" | "gold" | "blue" | "navy";
+}
+
+export interface ClubProject {
+  id: string;
+  code: string;
+  title: string;
+  wing: string;
+  status: "Active Build" | "Bench Prototype" | "Open Slot";
+  summary: string;
+  hardwareStack: string[];
+  leadSlot: string;
+}
+
+export interface ClubEvent {
+  id: string;
+  title: string;
+  wing: "Oorja Core" | "SPARK";
+  status: "Open Cycle" | "Proposed Track";
+  timing: string;
+  summary: string;
+}
+
+export interface TeamSlot {
+  id: string;
+  role: string;
+  domain: string;
+  availability: "Open Application" | "Faculty Advisor" | "Lead Track";
+  assignee: string;
 }
 
 export interface ElectricalRegime {
@@ -79,17 +70,6 @@ export interface ElectricalRegime {
   defaultLoadPct: number;
   defaultHarmonicPct: number;
   equationNote: string;
-}
-
-export interface ClubCycleEvent {
-  id: string;
-  code: string;
-  title: string;
-  wing: "Oorja Core" | "SPARK" | "EEE Dept";
-  status: "Open Cycle" | "Department Event" | "Proposed Track";
-  scheduleLabel: string;
-  summary: string;
-  targetAudience: string;
 }
 
 export interface JoinApplicationInput {

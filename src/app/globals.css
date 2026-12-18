@@ -237,3 +237,26 @@ input[type="range"].electric-slider::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* PortalGL-inspired subtle electrical flicker & pulse cue */
+@keyframes gl-flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.98; }
+  50% { opacity: 0.72; }
+  52% { opacity: 1; }
+  77% { opacity: 0.85; }
+  79% { opacity: 1; }
+}
+
+@keyframes breathe-cue {
+  0%, 100% { opacity: 0.6; transform: translate3d(0, 0, 0); }
+  50% { opacity: 1; transform: translate3d(0, 4px, 0); }
+}
+
+.animate-gl-flicker {
+  animation: gl-flicker 5.5s linear infinite;
+}
+
+.animate-breathe-cue {
+  animation: breathe-cue 2.2s ease-in-out infinite;
+}
