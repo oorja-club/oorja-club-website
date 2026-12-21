@@ -59,10 +59,10 @@ export function CoreTeamSection() {
           {CLUB_MENTORS.map((mentor, idx) => (
             <motion.div key={mentor.id} {...reveal(idx)}>
               <ChamferVectorFrame
-                variant="double-notch"
-                strokeColor="#0040B0"
+                variant="top-right"
+                strokeColor="#C8D4E6"
                 bgColor="#FFFFFF"
-                className="h-full p-5 shadow-[0_14px_30px_-22px_rgba(0,24,64,0.28)]"
+                className="h-full p-6 shadow-[0_14px_30px_-22px_rgba(0,24,64,0.16)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">

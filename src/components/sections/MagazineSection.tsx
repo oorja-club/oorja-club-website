@@ -66,58 +66,60 @@ export function MagazineSection() {
                 willChange: prefersReduced ? "auto" : "transform",
               }}
             >
-              <FolderTabSvg label="PUB-01 // CLUB MAGAZINE" tone="red" />
+              <FolderTabSvg label="PUB-01 // CLUB MAGAZINE" tone="navy" surface="dark" />
               <ChamferVectorFrame
                 variant="octa"
-                strokeColor="#D80000"
-                bgColor="#030A1C"
-                className="scanline-red bg-gradient-to-br from-[#8F0000]/95 via-[#030A1C]/92 to-[#030A1C] overflow-hidden p-5 sm:p-6 text-photon shadow-[0_28px_60px_-24px_rgba(0,24,64,0.55)]"
+                strokeColor="#243B6B"
+                bgColor="#08132B"
+                className="p-6 text-photon shadow-[0_24px_52px_-24px_rgba(0,24,64,0.42)]"
               >
                 <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-3 font-mono text-[11px] font-bold tracking-wider tabular-nums">
-                    <span className="inline-flex items-center gap-2 rounded border border-white/20 bg-void/55 px-2 py-0.5 text-phase-y">
+                  <div className="h-0.5 w-full rounded-full bg-gradient-to-r from-phase-r via-phase-y to-phase-b opacity-85" />
+
+                  <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-3 font-mono text-[11px] font-bold tracking-wider tabular-nums">
+                    <span className="inline-flex items-center gap-2 rounded border border-white/15 bg-white/8 px-2.5 py-0.5 text-[#FDE68A]">
                       <span
-                        className="size-2 rounded-full bg-phase-r animate-pulse"
+                        className="size-1.5 rounded-full bg-phase-r"
                         aria-hidden="true"
                       />
                       <span>INAUGURAL ISSUE</span>
                     </span>
-                    <span className="text-mist">{MAGAZINE_EDITION.launchDate.toUpperCase()}</span>
+                    <span className="text-[#9FB4D6]">{MAGAZINE_EDITION.launchDate.toUpperCase()}</span>
                   </div>
 
                   {/* SPARK Artwork Plate */}
-                  <div className="relative overflow-hidden chamfer-top-right border border-white/15 bg-void px-4 py-5">
-                    <SparkOrbitalSvg className="pointer-events-none mx-auto mb-2 h-12 w-full opacity-80" />
+                  <div className="rounded-lg border border-white/12 bg-[#0E1C3D] p-4">
+                    <SparkOrbitalSvg className="pointer-events-none mx-auto mb-2 h-11 w-full opacity-75" />
                     <div className="relative z-10 flex justify-center">
-                      <div className="chamfer-top-right bg-white p-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.5)] ring-1 ring-white/80">
+                      <div className="w-full max-w-[260px] rounded-md bg-white p-3 shadow-sm">
                         <Image
                           src={withBasePath(MAGAZINE_EDITION.coverImage)}
                           alt="SPARK Volume 1 Official Club Magazine Emblem"
                           width={300}
                           height={228}
                           loading="eager"
-                          className="h-auto w-full max-w-[230px] object-contain"
+                          className="mx-auto h-auto w-full object-contain"
                         />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <p className="font-mono text-[11px] font-semibold tracking-wider text-phase-y">
+                    <p className="font-mono text-[11px] font-semibold tracking-wider text-[#9FC1F5]">
                       {MAGAZINE_EDITION.venue.toUpperCase()}
                     </p>
                     <h3 className="font-display text-2xl font-extrabold text-photon text-balance sm:text-[26px]">
                       {MAGAZINE_EDITION.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-mist text-pretty">
+                    <p className="text-sm leading-relaxed text-[#C7D6EE] text-pretty">
                       {MAGAZINE_EDITION.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-2.5 border-t border-dashed border-white/20 pt-4 sm:flex-row">
+                  <div className="flex flex-col gap-2.5 border-t border-dashed border-white/16 pt-4 sm:flex-row">
                     <a
                       href={mailtoHref}
-                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-phase-y px-5 text-xs font-extrabold tracking-wide text-void transition-transform hover:-translate-y-0.5 hover:bg-photon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-photon px-5 text-xs font-extrabold tracking-wide text-navy transition-colors hover:bg-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation"
                     >
                       <Mail className="size-3.5" aria-hidden="true" />
                       <span>Contribute / Request</span>
@@ -126,7 +128,7 @@ export function MagazineSection() {
                       href={CLUB_CONFIG.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-5 text-xs font-bold text-photon transition-colors hover:border-phase-y hover:text-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/22 bg-white/6 px-5 text-xs font-bold text-photon transition-colors hover:border-phase-y hover:text-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation"
                     >
                       <span>Launch Reel</span>
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />

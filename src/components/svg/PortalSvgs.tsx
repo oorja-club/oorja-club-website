@@ -308,21 +308,35 @@ export function BranchConnectorSvg({
 export function FolderTabSvg({
   label,
   tone = "red",
+  surface = "light",
   icon,
 }: {
   label: string;
   tone?: "red" | "navy" | "gold" | "void";
+  surface?: "light" | "dark";
   icon?: ReactNode;
 }) {
+  const isDark = surface === "dark";
   const fill =
     tone === "red"
-      ? "#D80000"
-      : tone === "navy"
-        ? "#001840"
-        : tone === "gold"
-          ? "#F8C000"
-          : "#08142E";
-  const textColor = tone === "gold" ? "text-navy" : "text-photon";
+      ? "#A31621"
+      : isDark
+        ? "#102042"
+        : tone === "navy"
+          ? "#001840"
+          : "#E4EAF3";
+  const textColor =
+    tone === "red" || tone === "navy" || isDark ? "text-photon" : "text-navy";
+  const dotColor =
+    tone === "red"
+      ? "bg-phase-y"
+      : tone === "gold"
+        ? isDark
+          ? "bg-phase-y"
+          : "bg-[#B45309]"
+        : tone === "navy"
+          ? "bg-arc-blue"
+          : "bg-mist";
 
   return (
     <div className="relative inline-flex items-center max-w-full">
@@ -341,7 +355,9 @@ export function FolderTabSvg({
           textColor
         )}
       >
-        {icon}
+        {icon ?? (
+          <span className={cn("size-1.5 shrink-0 rounded-full", dotColor)} aria-hidden="true" />
+        )}
         <span>{label}</span>
       </div>
     </div>
@@ -363,10 +379,10 @@ export function ChamferVectorFrame({
 }) {
   const path =
     variant === "top-right"
-      ? "M1 1 H414 L449 36 V449 H1 Z"
+      ? "M1 1 H424 L449 26 V449 H1 Z"
       : variant === "double-notch"
-        ? "M1 1 H412 L449 38 V180 L432 197 V253 L449 270 V414 L414 449 H1 V270 L16 253 V197 L1 180 Z"
-        : "M22 1 H428 L449 22 V428 L428 449 H22 L1 428 V22 Z";
+        ? "M1 1 H424 L449 26 V424 L424 449 H26 L1 424 Z"
+        : "M20 1 H430 L449 20 V430 L430 449 H20 L1 430 V20 Z";
 
   return (
     <div className={cn("relative", className)}>
@@ -381,7 +397,7 @@ export function ChamferVectorFrame({
           d={path}
           fill={bgColor}
           stroke={strokeColor}
-          strokeWidth="2"
+          strokeWidth="1.75"
           vectorEffect="non-scaling-stroke"
         />
       </svg>

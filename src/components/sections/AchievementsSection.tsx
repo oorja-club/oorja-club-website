@@ -87,12 +87,12 @@ export function AchievementsSection() {
                   href: "#magazine",
                 }}
                 extraSlot={
-                  <div className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-lg border border-white/20 bg-black/25 px-3 py-1.5 font-mono text-[11px] font-semibold text-phase-y">
+                  <div className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-white/8 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FDE68A]">
                     <span>INAUGURAL MILESTONE</span>
                     <span className="text-white/40" aria-hidden="true">
                       ·
                     </span>
-                    <span className="text-photon/90">IIC &amp; BIT PATNA</span>
+                    <span className="text-photon">IIC &amp; BIT PATNA</span>
                   </div>
                 }
               />

@@ -12,29 +12,26 @@ interface MemberProfileCardProps {
 
 const ACCENT_MAP = {
   red: {
-    stroke: "#D80000",
-    ring: "#D80000",
-    pillBg: "bg-phase-r/12 text-phase-r border-phase-r/30",
-    pillDarkBg: "bg-phase-r/20 text-photon border-phase-r/50",
+    ringHex: "#C81E2B",
+    pillLight: "bg-phase-r/10 text-[#9E1320] border-phase-r/25",
+    pillDark: "bg-[#2A1019] text-[#FCA5A5] border-[#B91C1C]/45",
   },
   gold: {
-    stroke: "#F8C000",
-    ring: "#F8C000",
-    pillBg: "bg-phase-y/20 text-navy border-phase-y/60",
-    pillDarkBg: "bg-phase-y/15 text-phase-y border-phase-y/40",
+    ringHex: "#B45309",
+    pillLight: "bg-amber-500/12 text-[#854D0E] border-amber-600/25",
+    pillDark: "bg-[#241B0A] text-[#FDE68A] border-[#B45309]/45",
   },
   blue: {
-    stroke: "#0040B0",
-    ring: "#1E6BFF",
-    pillBg: "bg-phase-b/12 text-phase-b border-phase-b/30",
-    pillDarkBg: "bg-arc-blue/20 text-photon border-arc-blue/50",
+    ringHex: "#0040B0",
+    pillLight: "bg-phase-b/10 text-[#003594] border-phase-b/25",
+    pillDark: "bg-[#0F2042] text-[#93C5FD] border-[#2563EB]/45",
   },
 } as const;
 
 /**
- * Newly designed Member Photo + Detail Card:
- * Renders a chamfered HUD portrait slot (supports real photoSrc or styled monogram placeholder),
- * batch stamp, role badge, member summary, and social/wing metadata footer.
+ * Unified Member Photo + Detail Card:
+ * Pairs calm, readable studio or midnight portrait frames with accessible role pills,
+ * clean unified card outlines, batch badges, and wing metadata.
  */
 export function MemberProfileCard({
   member,
@@ -48,13 +45,13 @@ export function MemberProfileCard({
     <article className="group min-w-0 h-full transition-transform duration-300 hover:-translate-y-1.5">
       <ChamferVectorFrame
         variant="top-right"
-        strokeColor={isDark ? accent.ring : accent.stroke}
-        bgColor={isDark ? "#08142E" : "#FFFFFF"}
+        strokeColor={isDark ? "#233A6B" : "#C8D4E6"}
+        bgColor={isDark ? "#09152E" : "#FFFFFF"}
         className={cn(
-          "h-full p-4 sm:p-5",
+          "h-full p-5 sm:p-6",
           isDark
-            ? "text-photon shadow-[0_20px_48px_-24px_rgba(0,0,0,0.85)]"
-            : "text-navy shadow-[0_20px_44px_-28px_rgba(0,24,64,0.28)]"
+            ? "text-photon shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
+            : "text-navy shadow-[0_16px_36px_-24px_rgba(0,24,64,0.16)]"
         )}
       >
         <div className="flex h-full flex-col justify-between gap-4">
@@ -65,8 +62,8 @@ export function MemberProfileCard({
                 "relative overflow-hidden chamfer-top-right border",
                 compact ? "aspect-[16/10]" : "aspect-[4/3]",
                 isDark
-                  ? "border-white/15 bg-void"
-                  : "border-navy/15 bg-studio-bright"
+                  ? "border-white/12 bg-[#0E1C3D]"
+                  : "border-navy/12 bg-[#EEF2F7]"
               )}
             >
               {member.photoSrc ? (
@@ -78,52 +75,62 @@ export function MemberProfileCard({
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <div className="relative flex h-full w-full items-center justify-center bg-void">
-                  {/* Subtle studio blueprint grid behind portrait silhouette */}
+                <div className="relative flex h-full w-full items-center justify-center">
+                  {/* Subtle dot grid behind monogram medallion */}
                   <div
-                    className="pointer-events-none absolute inset-0 opacity-25"
+                    className="pointer-events-none absolute inset-0"
                     style={{
-                      backgroundImage:
-                        "radial-gradient(circle, rgba(248,192,0,0.35) 1px, transparent 1px)",
+                      backgroundImage: isDark
+                        ? "radial-gradient(circle, rgba(148,163,184,0.18) 1px, transparent 1px)"
+                        : "radial-gradient(circle, rgba(0,24,64,0.14) 1px, transparent 1px)",
                       backgroundSize: "18px 18px",
                     }}
                     aria-hidden="true"
                   />
-                  {/* Corner reticles inside photo viewport */}
-                  <span className="absolute top-2.5 left-2.5 size-2.5 border-t border-l border-white/40" aria-hidden="true" />
-                  <span className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-white/40" aria-hidden="true" />
+
+                  <span
+                    className={cn(
+                      "absolute top-2.5 left-2.5 size-2.5 border-t border-l",
+                      isDark ? "border-white/30" : "border-navy/25"
+                    )}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={cn(
+                      "absolute bottom-2.5 right-2.5 size-2.5 border-b border-r",
+                      isDark ? "border-white/30" : "border-navy/25"
+                    )}
+                    aria-hidden="true"
+                  />
 
                   <svg
                     viewBox="0 0 120 120"
                     className={cn(
                       "relative z-10 transition-transform duration-300 group-hover:scale-105",
-                      compact ? "size-20" : "size-22 sm:size-24"
+                      compact ? "size-18 sm:size-20" : "size-20 sm:size-22"
                     )}
                     aria-hidden="true"
                   >
                     <circle
                       cx="60"
                       cy="60"
-                      r="48"
-                      fill="none"
-                      stroke={accent.ring}
-                      strokeWidth="2"
-                      strokeDasharray="10 6"
-                    />
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r="36"
-                      fill="#001840"
-                      stroke="#FFFFFF"
-                      strokeOpacity="0.22"
+                      r="44"
+                      fill={isDark ? "#13264F" : "#FFFFFF"}
+                      stroke={isDark ? "#2D4B86" : "#CBD5E6"}
                       strokeWidth="1.5"
+                    />
+                    <path
+                      d="M 28 28 A 44 44 0 0 1 92 28"
+                      fill="none"
+                      stroke={accent.ringHex}
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
                     />
                     <text
                       x="60"
                       y="66"
-                      fill="#FFFFFF"
-                      fontSize="22"
+                      fill={isDark ? "#FFFFFF" : "#001840"}
+                      fontSize="20"
                       fontWeight="700"
                       textAnchor="middle"
                       fontFamily="monospace"
@@ -133,14 +140,26 @@ export function MemberProfileCard({
                     </text>
                   </svg>
 
-                  <span className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-wider text-mist/75">
-                    PHOTO SLOT
+                  <span
+                    className={cn(
+                      "absolute bottom-2.5 left-3 font-mono text-[10px] font-medium tracking-wider",
+                      isDark ? "text-[#9FB4D6]" : "text-[#475569]"
+                    )}
+                  >
+                    PORTRAIT SLOT
                   </span>
                 </div>
               )}
 
               {/* Batch Stamp */}
-              <span className="absolute top-2.5 right-7 rounded bg-void/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-phase-y border border-white/15 tabular-nums">
+              <span
+                className={cn(
+                  "absolute top-2.5 right-7 rounded px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums",
+                  isDark
+                    ? "border border-white/15 bg-void/90 text-[#FDE68A]"
+                    : "bg-navy text-photon shadow-xs"
+                )}
+              >
                 {member.batch}
               </span>
             </div>
@@ -150,7 +169,7 @@ export function MemberProfileCard({
               <span
                 className={cn(
                   "inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold",
-                  isDark ? accent.pillDarkBg : accent.pillBg
+                  isDark ? accent.pillDark : accent.pillLight
                 )}
               >
                 {member.role}
@@ -168,7 +187,7 @@ export function MemberProfileCard({
               <p
                 className={cn(
                   "text-xs sm:text-sm leading-relaxed",
-                  isDark ? "text-mist" : "text-slate-ink"
+                  isDark ? "text-[#C7D6EE]" : "text-slate-ink"
                 )}
               >
                 {member.detail}
@@ -179,14 +198,14 @@ export function MemberProfileCard({
           <div
             className={cn(
               "flex items-center justify-between gap-2 border-t border-dashed pt-3 font-mono text-[11px]",
-              isDark ? "border-white/18 text-mist" : "border-navy/18 text-slate-ink"
+              isDark ? "border-white/16 text-[#9FB4D6]" : "border-navy/16 text-[#475569]"
             )}
           >
             <span className="truncate">{member.wing}</span>
             <span
               className={cn(
                 "shrink-0 font-semibold",
-                isDark ? "text-phase-y" : "text-navy"
+                isDark ? "text-[#E2E8F0]" : "text-navy"
               )}
             >
               {member.handle}

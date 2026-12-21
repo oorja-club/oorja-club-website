@@ -144,16 +144,18 @@ html[data-portal-webgl="ready"] .portal-fallback {
   );
 }
 
-/* Scanline texture reserved for Signal Red telemetry card */
+/* Deep crimson-void scanline texture reserved for featured editorial panel */
 .scanline-red {
-  background-color: #d80000;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 24, 64, 0.12) 0px,
-    rgba(0, 24, 64, 0.12) 1px,
-    transparent 1px,
-    transparent 4px
-  );
+  background-color: #14070e;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(216, 0, 0, 0.24), transparent 58%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
 }
 
 /* Technical light studio panel */

@@ -22,8 +22,8 @@ export interface ClubInfoCardProps {
 }
 
 /**
- * Newly designed PortalGL-inspired info card combining sloped folder tabs,
- * non-scaling vector bevel frames, and surface-aware contrast across light & dark bands.
+ * Disciplined PortalGL-inspired info card pairing consistent surface contrast,
+ * bevel-aligned vector frames without background bleed, and understated phase indicators.
  */
 export function ClubInfoCard({
   tabLabel,
@@ -38,20 +38,41 @@ export function ClubInfoCard({
   extraSlot,
   className,
 }: ClubInfoCardProps) {
-  const isScanline = surface === "red-scanline";
-  const isDark = surface === "dark";
+  const isFeaturedDark = surface === "red-scanline";
+  const isDark = surface === "dark" || isFeaturedDark;
 
-  const strokeColor = isScanline
-    ? "#D80000"
-    : tone === "red"
-      ? "#D80000"
+  const strokeColor = isFeaturedDark
+    ? "#B91C1C"
+    : isDark
+      ? "#233A6B"
+      : "#C8D4E6";
+
+  const bgColor = isFeaturedDark ? "#150912" : isDark ? "#09152E" : "#FFFFFF";
+
+  const dotClass =
+    tone === "red"
+      ? "bg-phase-r"
       : tone === "gold"
-        ? "#0040B0"
+        ? isDark
+          ? "bg-phase-y"
+          : "bg-[#B45309]"
         : isDark
-          ? "#1E6BFF"
-          : "#001840";
+          ? "bg-arc-blue"
+          : "bg-phase-b";
 
-  const bgColor = isScanline ? "transparent" : isDark ? "#08142E" : "#FFFFFF";
+  const badgeTextClass = isFeaturedDark
+    ? "text-[#FDE68A]"
+    : isDark
+      ? "text-[#9FC1F5]"
+      : tone === "red"
+        ? "text-[#9E1320]"
+        : tone === "gold"
+          ? "text-[#854D0E]"
+          : "text-[#003594]";
+
+  const linkClass = isDark
+    ? "text-[#FDE68A] hover:text-photon"
+    : "text-navy hover:text-phase-r";
 
   return (
     <div
@@ -60,16 +81,20 @@ export function ClubInfoCard({
         className
       )}
     >
-      <FolderTabSvg label={tabLabel} tone={tone} />
+      <FolderTabSvg
+        label={tabLabel}
+        tone={isFeaturedDark ? "red" : tone}
+        surface={isDark ? "dark" : "light"}
+      />
       <ChamferVectorFrame
         variant={frame}
         strokeColor={strokeColor}
         bgColor={bgColor}
         className={cn(
-          "flex-1 p-6",
-          isScanline && "scanline-red bg-gradient-to-br from-[#8F0000]/95 via-[#B50000]/90 to-[#030A1C]/90 text-photon",
-          isDark && "text-photon",
-          !isScanline && !isDark && "text-navy shadow-[0_20px_44px_-28px_rgba(0,24,64,0.28)]"
+          "flex-1 p-6 sm:p-7",
+          isDark
+            ? "text-photon shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
+            : "text-navy shadow-[0_16px_36px_-24px_rgba(0,24,64,0.16)]"
         )}
       >
         <div className="flex h-full flex-col justify-between gap-5">
@@ -77,19 +102,14 @@ export function ClubInfoCard({
             <div className="flex items-center justify-between gap-2">
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wide",
-                  isScanline
-                    ? "rounded border border-white/20 bg-void/55 px-2 py-0.5 text-phase-y"
-                    : isDark
-                      ? "text-phase-y"
-                      : "text-phase-r"
+                  "inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-wide",
+                  isFeaturedDark &&
+                    "rounded-md border border-white/15 bg-white/8 px-2.5 py-0.5",
+                  badgeTextClass
                 )}
               >
                 <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    isScanline ? "bg-phase-y animate-pulse" : "bg-current"
-                  )}
+                  className={cn("size-1.5 shrink-0 rounded-full", dotClass)}
                   aria-hidden="true"
                 />
                 <span>{badge}</span>
@@ -99,7 +119,7 @@ export function ClubInfoCard({
             <h3
               className={cn(
                 "font-display text-xl font-extrabold leading-snug sm:text-2xl",
-                isScanline || isDark ? "text-photon" : "text-navy"
+                isDark ? "text-photon" : "text-navy"
               )}
             >
               {title}
@@ -108,11 +128,7 @@ export function ClubInfoCard({
             <p
               className={cn(
                 "text-sm leading-relaxed",
-                isScanline
-                  ? "text-photon/95"
-                  : isDark
-                    ? "text-mist"
-                    : "text-slate-ink"
+                isDark ? "text-[#C7D6EE]" : "text-slate-ink"
               )}
             >
               {summary}
@@ -124,14 +140,10 @@ export function ClubInfoCard({
           <div
             className={cn(
               "flex flex-wrap items-center justify-between gap-2 border-t border-dashed pt-3.5 font-mono text-xs",
-              isScanline || isDark ? "border-white/20" : "border-navy/20"
+              isDark ? "border-white/16" : "border-navy/16"
             )}
           >
-            <span
-              className={cn(
-                isScanline || isDark ? "text-mist" : "text-slate-ink"
-              )}
-            >
+            <span className={cn(isDark ? "text-[#9FB4D6]" : "text-[#475569]")}>
               {meta}
             </span>
 
@@ -142,12 +154,8 @@ export function ClubInfoCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "inline-flex items-center gap-1 font-bold hover:underline underline-offset-4",
-                    isScanline
-                      ? "text-photon"
-                      : isDark
-                        ? "text-phase-y"
-                        : "text-phase-r"
+                    "inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
+                    linkClass
                   )}
                 >
                   <span>{action.label}</span>
@@ -157,12 +165,8 @@ export function ClubInfoCard({
                 <a
                   href={action.href}
                   className={cn(
-                    "inline-flex items-center gap-1 font-bold hover:underline underline-offset-4",
-                    isScanline
-                      ? "text-photon"
-                      : isDark
-                        ? "text-phase-y"
-                        : "text-phase-r"
+                    "inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
+                    linkClass
                   )}
                 >
                   <span>{action.label}</span>
