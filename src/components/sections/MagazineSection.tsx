@@ -24,8 +24,8 @@ export function MagazineSection() {
   const onFrame = useCallback((progress: number) => {
     const node = coverPlateRef.current;
     if (!node) return;
-    const translateY = remapRange(progress, 0.15, 0.85, 16, -14, true);
-    const rotateDeg = remapRange(progress, 0.15, 0.85, -1.1, 0.7, true);
+    const translateY = remapRange(progress, 0.15, 0.85, 14, -12, true);
+    const rotateDeg = remapRange(progress, 0.15, 0.85, -0.8, 0.5, true);
     node.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) rotate(${rotateDeg.toFixed(2)}deg)`;
   }, []);
 
@@ -54,12 +54,29 @@ export function MagazineSection() {
       ref={sectionRef}
       id="magazine"
       aria-labelledby="magazine-heading"
-      className="relative z-30 border-t border-navy/10 bg-studio-crosshair py-24 text-navy sm:py-32"
+      className="relative z-30 overflow-x-clip border-t border-navy/10 bg-studio-crosshair py-12 text-navy sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Left Sticky/Scroll-Driven Editorial Plate */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
+          {/* Header renders first on mobile, top-right on desktop */}
+          <div className="order-1 space-y-2 border-b border-navy/12 pb-5 sm:space-y-3 sm:pb-8 lg:col-span-7 lg:col-start-6 lg:row-start-1">
+            <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-r tabular-nums">
+              02 // CLUB MAGAZINE
+            </p>
+            <h2
+              id="magazine-heading"
+              className="font-display text-2xl font-extrabold tracking-tight text-navy text-balance sm:text-5xl"
+            >
+              {MAGAZINE_EDITION.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-lg">
+              {MAGAZINE_EDITION.subtitle} — student writing across energy systems,
+              campus builds, design craft, and reflections from the launch ceremony.
+            </p>
+          </div>
+
+          {/* Sticky / Scroll-Driven Editorial Cover Plate */}
+          <div className="order-2 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-24">
             <div
               ref={coverPlateRef}
               style={{
@@ -71,12 +88,12 @@ export function MagazineSection() {
                 variant="octa"
                 strokeColor="#243B6B"
                 bgColor="#08132B"
-                className="p-6 text-photon shadow-[0_24px_52px_-24px_rgba(0,24,64,0.42)]"
+                className="p-4 text-photon shadow-[0_24px_52px_-24px_rgba(0,24,64,0.42)] sm:p-6"
               >
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-3 sm:gap-4">
                   <div className="h-0.5 w-full rounded-full bg-gradient-to-r from-phase-r via-phase-y to-phase-b opacity-85" />
 
-                  <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-3 font-mono text-[11px] font-bold tracking-wider tabular-nums">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-2.5 font-mono text-[11px] font-bold tracking-wider tabular-nums sm:pb-3">
                     <span className="inline-flex items-center gap-2 rounded border border-white/15 bg-white/8 px-2.5 py-0.5 text-[#FDE68A]">
                       <span
                         className="size-1.5 rounded-full bg-phase-r"
@@ -88,10 +105,10 @@ export function MagazineSection() {
                   </div>
 
                   {/* SPARK Artwork Plate */}
-                  <div className="rounded-lg border border-white/12 bg-[#0E1C3D] p-4">
-                    <SparkOrbitalSvg className="pointer-events-none mx-auto mb-2 h-11 w-full opacity-75" />
+                  <div className="rounded-lg border border-white/12 bg-[#0E1C3D] p-3 sm:p-4">
+                    <SparkOrbitalSvg className="pointer-events-none mx-auto mb-1.5 hidden h-11 w-full opacity-75 sm:block" />
                     <div className="relative z-10 flex justify-center">
-                      <div className="w-full max-w-[260px] rounded-md bg-white p-3 shadow-sm">
+                      <div className="w-full max-w-[175px] rounded-md bg-white p-2 shadow-sm sm:max-w-[260px] sm:p-3">
                         <Image
                           src={withBasePath(MAGAZINE_EDITION.coverImage)}
                           alt="SPARK Volume 1 Official Club Magazine Emblem"
@@ -104,22 +121,22 @@ export function MagazineSection() {
                     </div>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-1.5 sm:space-y-2">
                     <p className="font-mono text-[11px] font-semibold tracking-wider text-[#9FC1F5]">
                       {MAGAZINE_EDITION.venue.toUpperCase()}
                     </p>
-                    <h3 className="font-display text-2xl font-extrabold text-photon text-balance sm:text-[26px]">
+                    <h3 className="font-display text-xl font-extrabold text-photon text-balance sm:text-[26px]">
                       {MAGAZINE_EDITION.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#C7D6EE] text-pretty">
+                    <p className="text-xs leading-relaxed text-[#C7D6EE] text-pretty sm:text-sm">
                       {MAGAZINE_EDITION.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-2.5 border-t border-dashed border-white/16 pt-4 sm:flex-row">
+                  <div className="flex flex-row flex-wrap gap-2 border-t border-dashed border-white/16 pt-3 sm:gap-2.5 sm:pt-4">
                     <a
                       href={mailtoHref}
-                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-photon px-5 text-xs font-extrabold tracking-wide text-navy transition-colors hover:bg-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full bg-photon px-4 text-xs font-extrabold tracking-wide text-navy transition-colors hover:bg-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y sm:min-h-11 sm:px-5 touch-manipulation"
                     >
                       <Mail className="size-3.5" aria-hidden="true" />
                       <span>Contribute / Request</span>
@@ -128,7 +145,7 @@ export function MagazineSection() {
                       href={CLUB_CONFIG.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/22 bg-white/6 px-5 text-xs font-bold text-photon transition-colors hover:border-phase-y hover:text-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation"
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-white/22 bg-white/6 px-4 text-xs font-bold text-photon transition-colors hover:border-phase-y hover:text-phase-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y sm:min-h-11 sm:px-5 touch-manipulation"
                     >
                       <span>Launch Reel</span>
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -139,28 +156,17 @@ export function MagazineSection() {
             </div>
           </div>
 
-          {/* Right Magazine Header + Highlight Cards */}
-          <div className="space-y-8 lg:col-span-7">
-            <div className="space-y-3 border-b border-navy/12 pb-8">
-              <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-r tabular-nums">
-                02 // CLUB MAGAZINE
-              </p>
-              <h2
-                id="magazine-heading"
-                className="font-display text-3xl font-extrabold tracking-tight text-navy text-balance sm:text-5xl"
-              >
-                {MAGAZINE_EDITION.title}
-              </h2>
-              <p className="text-base leading-relaxed text-slate-ink text-pretty sm:text-lg">
-                {MAGAZINE_EDITION.subtitle} — student writing across energy systems,
-                campus builds, design craft, and reflections from the launch ceremony.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5">
+          {/* Highlight Cards: horizontal swipe strip on mobile, stacked grid on desktop */}
+          <div className="order-3 space-y-2 lg:col-span-7 lg:col-start-6 lg:row-start-2">
+            <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-1 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0">
               {MAGAZINE_HIGHLIGHTS.map((highlight, idx) => (
-                <motion.div key={highlight.id} {...reveal(idx)}>
+                <motion.div
+                  key={highlight.id}
+                  {...reveal(idx)}
+                  className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                >
                   <ClubInfoCard
+                    className="h-full"
                     tabLabel={highlight.tag}
                     badge={highlight.badge}
                     title={highlight.title}
@@ -173,6 +179,9 @@ export function MagazineSection() {
                 </motion.div>
               ))}
             </div>
+            <p className="font-mono text-[11px] text-[#475569] sm:hidden">
+              Swipe horizontally for inside-the-issue articles →
+            </p>
           </div>
         </div>
       </div>

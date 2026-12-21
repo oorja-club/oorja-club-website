@@ -12,24 +12,24 @@ import {
 
 export function Footer() {
   return (
-    <footer id="footer" className="relative overflow-hidden bg-void pt-12 pb-8 text-photon">
+    <footer id="footer" className="relative overflow-hidden bg-void pt-8 pb-6 text-photon sm:pt-12 sm:pb-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <FooterWaveCanvas />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-          <OorjaApertureSvg className="size-11 sm:size-12 shrink-0 animate-spin-slow" variant="mono-light" />
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+          <OorjaApertureSvg className="size-9 sm:size-12 shrink-0 animate-spin-slow" variant="mono-light" />
           <OorjaWordmarkSvg
-            className="w-full max-w-[440px] sm:max-w-[640px] h-auto"
+            className="w-full max-w-[300px] sm:max-w-[640px] h-auto"
             theme="dark"
           />
         </div>
 
-        <div className="mt-10 grid gap-8 border-t border-white/12 pt-10 sm:grid-cols-3 lg:grid-cols-4">
-          <div className="space-y-3 text-sm text-mist">
+        <div className="mt-6 grid gap-6 border-t border-white/12 pt-6 sm:mt-10 sm:gap-8 sm:pt-10 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="space-y-2.5 text-sm text-mist sm:space-y-3">
             <p className="font-mono text-xs text-phase-y">SECTIONS</p>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:block sm:space-y-2">
               <li>
                 <Link href="/" className="hover:text-photon transition-colors">
                   Home

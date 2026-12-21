@@ -280,3 +280,12 @@ input[type="range"].electric-slider::-moz-range-thumb {
 .animate-spin-slow {
   animation: spin-slow 24s linear infinite;
 }
+
+/* Hide scrollbars cleanly on touch-scrollable mobile swipe strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

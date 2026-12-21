@@ -38,21 +38,21 @@ export function ConnectSection() {
     <section
       id="connect"
       aria-labelledby="connect-heading"
-      className="relative z-30 border-t border-navy/10 bg-studio-crosshair py-24 text-navy sm:py-32"
+      className="relative z-30 overflow-x-clip border-t border-navy/10 bg-studio-crosshair py-12 text-navy sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-navy/12 pb-10 md:flex-row md:items-end">
-          <div className="max-w-2xl space-y-3">
+        <div className="flex flex-col justify-between gap-4 border-b border-navy/12 pb-6 sm:gap-6 sm:pb-10 md:flex-row md:items-end">
+          <div className="max-w-2xl space-y-2 sm:space-y-3">
             <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-r tabular-nums">
               05 // SOCIAL MEDIA &amp; CONNECT
             </p>
             <h2
               id="connect-heading"
-              className="font-display text-3xl font-extrabold tracking-tight text-navy text-balance sm:text-5xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-navy text-balance sm:text-5xl"
             >
               Stay Connected with Oorja
             </h2>
-            <p className="text-base leading-relaxed text-slate-ink text-pretty sm:text-lg">
+            <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-lg">
               Follow event announcements, reach our student team for collaborations or
               SPARK contributions, or visit us on BIT Mesra Patna Campus.
             </p>
@@ -63,7 +63,7 @@ export function ConnectSection() {
           </span>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-3">
           <motion.div {...reveal(0)} className="h-full">
             <ClubInfoCard
               className="h-full"

@@ -29,21 +29,21 @@ export function MembersSection() {
     <section
       id="members"
       aria-labelledby="members-heading"
-      className="relative z-30 border-t border-white/10 bg-void py-24 text-photon sm:py-32"
+      className="relative z-30 overflow-x-clip border-t border-white/10 bg-void py-12 text-photon sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-10 md:flex-row md:items-end">
-          <div className="max-w-2xl space-y-3">
+        <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-6 sm:gap-6 sm:pb-10 md:flex-row md:items-end">
+          <div className="max-w-2xl space-y-2 sm:space-y-3">
             <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-y tabular-nums">
               04 // CLUB MEMBERS BY WING
             </p>
             <h2
               id="members-heading"
-              className="font-display text-3xl font-extrabold tracking-tight text-photon text-balance sm:text-5xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-photon text-balance sm:text-5xl"
             >
               Six Student Wings in Action
             </h2>
-            <p className="text-base leading-relaxed text-mist text-pretty sm:text-lg">
+            <p className="text-sm leading-relaxed text-mist text-pretty sm:text-lg">
               Filter member slots across Oorja&apos;s six student wings. Each slot is ready
               for real portraits, batches, and project contributions.
             </p>
@@ -57,11 +57,11 @@ export function MembersSection() {
           </p>
         </div>
 
-        {/* Interactive 6-Wing Filter Controls */}
+        {/* Interactive 6-Wing Filter Controls: horizontal scrollable rail on mobile */}
         <div
           role="group"
           aria-label="Filter club members by wing"
-          className="mt-8 flex flex-wrap gap-2.5"
+          className="-mx-4 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:mt-8 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0"
         >
           {filters.map((wing) => {
             const isSelected = activeWing === wing;
@@ -72,7 +72,7 @@ export function MembersSection() {
                 aria-pressed={isSelected}
                 onClick={() => setActiveWing(wing)}
                 className={cn(
-                  "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation",
+                  "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y sm:px-4 touch-manipulation",
                   isSelected
                     ? "border-phase-y bg-phase-y text-void shadow-[0_0_24px_-4px_rgba(248,192,0,0.45)]"
                     : "border-white/20 bg-white/5 text-mist hover:border-white/45 hover:bg-white/10 hover:text-photon"
@@ -95,23 +95,28 @@ export function MembersSection() {
         </div>
 
         {visibleMembers.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleMembers.map((member, idx) => (
-              <motion.div
-                key={member.id}
-                layout={!prefersReduced}
-                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.3,
-                  delay: prefersReduced ? 0 : Math.min(idx * 0.04, 0.2),
-                  ease: [0.22, 1, 0.36, 1] as const,
-                }}
-                className="h-full"
-              >
-                <MemberProfileCard member={member} surface="dark" compact />
-              </motion.div>
-            ))}
+          <div className="mt-5 space-y-2 sm:mt-10">
+            <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+              {visibleMembers.map((member, idx) => (
+                <motion.div
+                  key={member.id}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: prefersReduced ? 0 : Math.min(idx * 0.04, 0.2),
+                    ease: [0.22, 1, 0.36, 1] as const,
+                  }}
+                  className="h-full w-[76vw] max-w-[295px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                >
+                  <MemberProfileCard member={member} surface="dark" compact />
+                </motion.div>
+              ))}
+            </div>
+            <p className="font-mono text-[11px] text-[#9FB4D6] sm:hidden">
+              Swipe wing cards horizontally or filter above →
+            </p>
           </div>
         ) : (
           <div className="mt-10 rounded-xl border border-dashed border-white/20 bg-panel-dark p-8 text-center">

@@ -25,7 +25,7 @@ export function HeroSection() {
         };
 
   return (
-    <section className="relative flex min-h-[calc(100vh-2rem)] flex-col justify-between bg-studio pt-28 pb-10 sm:pt-32 sm:pb-12">
+    <section className="relative flex min-h-[calc(100svh-1rem)] sm:min-h-[calc(100vh-2rem)] flex-col justify-between bg-studio pt-22 pb-6 sm:pt-32 sm:pb-12">
       <HeroScrollChoreography>
         <div className="relative z-30 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div
@@ -77,7 +77,7 @@ export function HeroSection() {
 
           <motion.div
             {...enter(0.14)}
-            className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:mt-7 sm:flex-row sm:gap-3"
           >
             <a
               href={CLUB_CONFIG.instagramUrl}
@@ -102,7 +102,7 @@ export function HeroSection() {
       {/* DOM-Tracked 3D Luminous Orbital Discs */}
       <div
         data-portal-scene="hero-discs"
-        className="relative mx-auto my-6 h-52 w-full max-w-6xl px-4 sm:h-64 lg:h-72"
+        className="relative mx-auto my-3 h-40 w-full max-w-6xl px-4 sm:my-6 sm:h-64 lg:h-72"
       >
         <div className="portal-fallback grid h-full grid-cols-2 items-center gap-4 sm:grid-cols-4 transition-opacity duration-300">
           {[

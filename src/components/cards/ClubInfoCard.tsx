@@ -91,14 +91,14 @@ export function ClubInfoCard({
         strokeColor={strokeColor}
         bgColor={bgColor}
         className={cn(
-          "flex-1 p-6 sm:p-7",
+          "flex-1 p-4 sm:p-6 lg:p-7",
           isDark
             ? "text-photon shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
             : "text-navy shadow-[0_16px_36px_-24px_rgba(0,24,64,0.16)]"
         )}
       >
-        <div className="flex h-full flex-col justify-between gap-5">
-          <div className="space-y-3">
+        <div className="flex h-full flex-col justify-between gap-3.5 sm:gap-5">
+          <div className="space-y-2 sm:space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span
                 className={cn(
@@ -118,7 +118,7 @@ export function ClubInfoCard({
 
             <h3
               className={cn(
-                "font-display text-xl font-extrabold leading-snug sm:text-2xl",
+                "font-display text-lg font-extrabold leading-snug sm:text-xl lg:text-2xl",
                 isDark ? "text-photon" : "text-navy"
               )}
             >
@@ -127,7 +127,7 @@ export function ClubInfoCard({
 
             <p
               className={cn(
-                "text-sm leading-relaxed",
+                "text-xs leading-relaxed sm:text-sm",
                 isDark ? "text-[#C7D6EE]" : "text-slate-ink"
               )}
             >
@@ -139,7 +139,7 @@ export function ClubInfoCard({
 
           <div
             className={cn(
-              "flex flex-wrap items-center justify-between gap-2 border-t border-dashed pt-3.5 font-mono text-xs",
+              "flex flex-wrap items-center justify-between gap-2 border-t border-dashed pt-2.5 sm:pt-3.5 font-mono text-[11px] sm:text-xs",
               isDark ? "border-white/16" : "border-navy/16"
             )}
           >

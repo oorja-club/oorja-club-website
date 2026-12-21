@@ -28,21 +28,21 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative z-30 border-t border-white/10 bg-void py-24 text-photon sm:py-32"
+      className="relative z-30 overflow-x-clip border-t border-white/10 bg-void py-12 text-photon sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-10 md:flex-row md:items-end">
-          <div className="max-w-2xl space-y-3">
+        <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-6 sm:gap-6 sm:pb-10 md:flex-row md:items-end">
+          <div className="max-w-2xl space-y-2 sm:space-y-3">
             <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-y tabular-nums">
               01 // ACHIEVEMENTS &amp; MILESTONES
             </p>
             <h2
               id="achievements-heading"
-              className="font-display text-3xl font-extrabold tracking-tight text-photon text-balance sm:text-5xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-photon text-balance sm:text-5xl"
             >
               Built Around Student Milestones
             </h2>
-            <p className="text-base leading-relaxed text-mist text-pretty sm:text-lg">
+            <p className="text-sm leading-relaxed text-mist text-pretty sm:text-lg">
               Starting from Oorja&apos;s formal BIT Patna inauguration with IIC and expanding
               slot-by-slot as technical builds, workshops, and club recognition accumulate.
             </p>
@@ -51,11 +51,15 @@ export function AchievementsSection() {
           <div className="flex flex-wrap items-center gap-4 font-mono text-xs tabular-nums sm:shrink-0 sm:gap-6">
             <div className="border-l border-white/15 pl-3.5 sm:pl-4">
               <p className="text-mist/75">LAUNCHED</p>
-              <p className="mt-1 whitespace-nowrap text-base font-bold text-photon">OCT 2026</p>
+              <p className="mt-1 whitespace-nowrap text-sm font-bold text-photon sm:text-base">
+                OCT 2026
+              </p>
             </div>
             <div className="border-l border-white/15 pl-3.5 sm:pl-4">
               <p className="text-mist/75">WINGS</p>
-              <p className="mt-1 whitespace-nowrap text-base font-bold text-phase-y">06 ACTIVE</p>
+              <p className="mt-1 whitespace-nowrap text-sm font-bold text-phase-y sm:text-base">
+                06 ACTIVE
+              </p>
             </div>
             <a
               href={CLUB_CONFIG.instagramUrl}
@@ -69,7 +73,7 @@ export function AchievementsSection() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-12">
           {featured ? (
             <motion.div {...reveal(0)} className="lg:col-span-7">
               <ClubInfoCard
@@ -87,7 +91,7 @@ export function AchievementsSection() {
                   href: "#magazine",
                 }}
                 extraSlot={
-                  <div className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-white/8 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FDE68A]">
+                  <div className="mt-1.5 inline-flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-white/8 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FDE68A]">
                     <span>INAUGURAL MILESTONE</span>
                     <span className="text-white/40" aria-hidden="true">
                       ·
@@ -99,41 +103,50 @@ export function AchievementsSection() {
             </motion.div>
           ) : null}
 
-          {secondary[0] ? (
-            <motion.div {...reveal(1)} className="lg:col-span-5">
-              <ClubInfoCard
-                className="h-full"
-                tabLabel={secondary[0].tag}
-                badge={secondary[0].dateBadge}
-                title={secondary[0].title}
-                summary={secondary[0].summary}
-                meta={secondary[0].metric}
-                tone={secondary[0].tone === "red" ? "red" : "gold"}
-                surface="dark"
-                frame="top-right"
-              />
-            </motion.div>
-          ) : null}
+          <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar sm:contents">
+            {secondary[0] ? (
+              <motion.div
+                {...reveal(1)}
+                className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none lg:col-span-5"
+              >
+                <ClubInfoCard
+                  className="h-full"
+                  tabLabel={secondary[0].tag}
+                  badge={secondary[0].dateBadge}
+                  title={secondary[0].title}
+                  summary={secondary[0].summary}
+                  meta={secondary[0].metric}
+                  tone={secondary[0].tone === "red" ? "red" : "gold"}
+                  surface="dark"
+                  frame="top-right"
+                />
+              </motion.div>
+            ) : null}
 
-          {secondary.slice(1).map((item, idx) => (
-            <motion.div
-              key={item.id}
-              {...reveal(idx + 2)}
-              className="lg:col-span-6"
-            >
-              <ClubInfoCard
-                className="h-full"
-                tabLabel={item.tag}
-                badge={item.dateBadge}
-                title={item.title}
-                summary={item.summary}
-                meta={item.metric}
-                tone={item.tone}
-                surface="dark"
-                frame={idx % 2 === 0 ? "double-notch" : "top-right"}
-              />
-            </motion.div>
-          ))}
+            {secondary.slice(1).map((item, idx) => (
+              <motion.div
+                key={item.id}
+                {...reveal(idx + 2)}
+                className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none lg:col-span-6"
+              >
+                <ClubInfoCard
+                  className="h-full"
+                  tabLabel={item.tag}
+                  badge={item.dateBadge}
+                  title={item.title}
+                  summary={item.summary}
+                  meta={item.metric}
+                  tone={item.tone}
+                  surface="dark"
+                  frame={idx % 2 === 0 ? "double-notch" : "top-right"}
+                />
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="font-mono text-[11px] text-[#9FB4D6] sm:hidden">
+            Swipe horizontally for more milestone slots →
+          </p>
         </div>
       </div>
     </section>
