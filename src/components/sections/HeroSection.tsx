@@ -133,10 +133,10 @@ export function HeroSection() {
         </span>
 
         <a
-          href="#footer"
-          className="inline-flex min-h-10 items-center gap-2.5 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-phase-r hover:text-phase-r"
+          href="#achievements"
+          className="inline-flex min-h-10 items-center gap-2.5 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-phase-r hover:text-phase-r focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-r"
         >
-          <span>Connect below</span>
+          <span>Explore Achievements</span>
           <span className="animate-breathe-cue inline-flex items-center">
             <CircleArrowSvg direction="down" className="size-5 text-navy" />
           </span>

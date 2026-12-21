@@ -15,8 +15,12 @@ import {
 } from "@/components/svg/PortalSvgs";
 
 const MENU_ROUTES = [
-  { href: "/", label: "Front Showcase", index: "[01]" },
-  { href: "/#footer", label: "Campus & Contact", index: "[02]" },
+  { href: "/", label: "Front Showcase", index: "[00]" },
+  { href: "/#achievements", label: "Achievements", index: "[01]" },
+  { href: "/#magazine", label: "Club Magazine", index: "[02]" },
+  { href: "/#core-team", label: "Core Team", index: "[03]" },
+  { href: "/#members", label: "Members", index: "[04]" },
+  { href: "/#connect", label: "Social & Connect", index: "[05]" },
 ];
 
 export function Navbar() {
@@ -183,7 +187,7 @@ export function Navbar() {
 
             <nav
               aria-label="Main routes"
-              className="border-y border-dashed border-navy/25 py-5 space-y-2.5"
+              className="border-y border-dashed border-navy/25 py-4 space-y-1.5"
             >
               {MENU_ROUTES.map((item) => (
                 <Link
@@ -192,10 +196,10 @@ export function Navbar() {
                   onClick={() => setOpenAtPath(null)}
                   className="group flex items-baseline justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-navy hover:text-photon"
                 >
-                  <span className="font-display text-2xl font-bold tracking-tight">
+                  <span className="font-display text-xl font-bold tracking-tight">
                     {item.label}
                   </span>
-                  <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y">
+                  <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y tabular-nums">
                     {item.index}
                   </span>
                 </Link>
@@ -225,12 +229,12 @@ export function Navbar() {
 
             <div className="pt-4 grid grid-cols-12 items-center gap-2 font-mono text-[11px] text-slate-ink">
               <div className="col-span-3 space-y-0.5 tabular-nums">
-                <p>[01]</p>
-                <p>[02]</p>
+                <p>[01–05]</p>
+                <p>06 WINGS</p>
               </div>
               <div className="col-span-5 space-y-0.5">
                 <p className="font-bold text-navy">{CLUB_CONFIG.clubName} Club</p>
-                <p>SPARK Campus Wing</p>
+                <p>SPARK &amp; Wing Showcase</p>
               </div>
               <div className="col-span-4 flex items-center justify-end gap-2">
                 <StarClusterSvg className="h-6 w-7" />

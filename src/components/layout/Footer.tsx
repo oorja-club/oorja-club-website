@@ -28,7 +28,7 @@ export function Footer() {
 
         <div className="mt-10 grid gap-8 border-t border-white/12 pt-10 sm:grid-cols-3 lg:grid-cols-4">
           <div className="space-y-3 text-sm text-mist">
-            <p className="font-mono text-xs text-phase-y">OORJA</p>
+            <p className="font-mono text-xs text-phase-y">SECTIONS</p>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className="hover:text-photon transition-colors">
@@ -36,9 +36,29 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <p className="text-xs leading-relaxed text-mist/85">
-                  {CLUB_CONFIG.tagline}
-                </p>
+                <Link href="/#achievements" className="hover:text-photon transition-colors">
+                  Achievements
+                </Link>
+              </li>
+              <li>
+                <Link href="/#magazine" className="hover:text-photon transition-colors">
+                  Club Magazine
+                </Link>
+              </li>
+              <li>
+                <Link href="/#core-team" className="hover:text-photon transition-colors">
+                  Core Team
+                </Link>
+              </li>
+              <li>
+                <Link href="/#members" className="hover:text-photon transition-colors">
+                  Members
+                </Link>
+              </li>
+              <li>
+                <Link href="/#connect" className="hover:text-photon transition-colors">
+                  Social &amp; Connect
+                </Link>
               </li>
             </ul>
           </div>

@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CLUB_CONFIG } from "../src/config/club.ts";
+import { ACHIEVEMENTS_LIST } from "../src/content/achievements.ts";
+import { MAGAZINE_EDITION, MAGAZINE_HIGHLIGHTS } from "../src/content/magazine.ts";
+import {
+  CLUB_MEMBERS_PROFILES,
+  CLUB_MENTORS,
+  CLUB_WINGS_LIST,
+  CORE_TEAM_PROFILES,
+} from "../src/content/team.ts";
 import {
   clamp01,
   dampFactor,
@@ -15,6 +23,24 @@ test("Club config exposes verified @oorjaclub.bitp metadata", () => {
   assert.ok(CLUB_CONFIG.email.includes("@"));
   assert.ok(CLUB_CONFIG.instagramUrl.includes("oorjaclub.bitp"));
   assert.ok(CLUB_CONFIG.bio.length > 20);
+});
+
+test("Showcase section data slices maintain valid structure and coverage", () => {
+  assert.ok(ACHIEVEMENTS_LIST.length >= 4);
+  assert.equal(ACHIEVEMENTS_LIST[0]?.featured, true);
+  assert.equal(MAGAZINE_EDITION.title, "SPARK, Volume 1");
+  assert.ok(MAGAZINE_EDITION.coverImage.startsWith("/brand/"));
+  assert.ok(MAGAZINE_HIGHLIGHTS.length >= 3);
+
+  assert.equal(CLUB_WINGS_LIST.length, 6);
+  assert.equal(CLUB_MENTORS.length, 3);
+  assert.ok(CORE_TEAM_PROFILES.some((m) => m.name === "Nipun Sinha"));
+  assert.ok(CORE_TEAM_PROFILES.some((m) => m.name === "Pranjal Bhattacharya"));
+
+  const coveredWings = new Set(CLUB_MEMBERS_PROFILES.map((m) => m.wing));
+  for (const wing of CLUB_WINGS_LIST) {
+    assert.ok(coveredWings.has(wing), `Expected member slot coverage for wing: ${wing}`);
+  }
 });
 
 test("Scroll choreography math clamps, eases, and damps deterministically", () => {
