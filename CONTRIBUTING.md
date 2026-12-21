@@ -1,12 +1,11 @@
 # Updating Oorja Showcase Content
 
-Club coordinators can update events, highlights, or showcase visuals cleanly without editing 3D engine internals:
+This repository starts cleanly from the verified Front Landing baseline (`HeroSection` + `PortalStage`). New showcase sections are added incrementally:
 
-- **Contact & Links:** [src/config/club.ts](./src/config/club.ts)
-- **Event Announcements:** [src/content/events.ts](./src/content/events.ts)
-- **SPARK & Spotlights:** [src/content/highlights.ts](./src/content/highlights.ts)
-- **3D Visual Scenes:** [src/scenes/portalScenes.ts](./src/scenes/portalScenes.ts)
-- **Custom Vector SVGs:** [src/components/svg/PortalSvgs.tsx](./src/components/svg/PortalSvgs.tsx)
+- **Brand & Links:** [src/config/club.ts](./src/config/club.ts)
+- **Hero & Sections:** [src/components/sections/](./src/components/sections/)
+- **3D WebGL Scenes:** [src/scenes/portalScenes.ts](./src/scenes/portalScenes.ts)
+- **Vector SVGs:** [src/components/svg/PortalSvgs.tsx](./src/components/svg/PortalSvgs.tsx)
 
 ## Verification
 

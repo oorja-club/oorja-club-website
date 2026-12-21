@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { CLUB_CONFIG } from "@/config/club";
 import { withBasePath } from "@/lib/assets";
 import { HeroScrollChoreography } from "@/components/transitions/HeroScrollChoreography";
@@ -25,7 +25,7 @@ export function HeroSection() {
         };
 
   return (
-    <section className="relative bg-studio pt-28 pb-12 sm:pt-34 sm:pb-16">
+    <section className="relative flex min-h-[calc(100vh-2rem)] flex-col justify-between bg-studio pt-28 pb-10 sm:pt-32 sm:pb-12">
       <HeroScrollChoreography>
         <div className="relative z-30 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div
@@ -80,19 +80,20 @@ export function HeroSection() {
             className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <a
-              href="#spark"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-photon shadow-[0_14px_30px_-10px_rgba(0,24,64,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-phase-r sm:w-auto touch-manipulation"
-            >
-              <span>Explore Highlights</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-            <a
               href={CLUB_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-r hover:text-phase-r sm:w-auto touch-manipulation"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-photon shadow-[0_14px_30px_-10px_rgba(0,24,64,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-phase-r sm:w-auto touch-manipulation"
             >
-              {CLUB_CONFIG.instagramHandle}
+              <span>Follow {CLUB_CONFIG.instagramHandle}</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${CLUB_CONFIG.email}`}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-b hover:text-phase-b sm:w-auto touch-manipulation"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              <span>Contact Oorja</span>
             </a>
           </motion.div>
         </div>
@@ -101,7 +102,7 @@ export function HeroSection() {
       {/* DOM-Tracked 3D Luminous Orbital Discs */}
       <div
         data-portal-scene="hero-discs"
-        className="relative mx-auto mt-7 h-48 max-w-6xl px-4 sm:h-64 lg:h-72"
+        className="relative mx-auto my-6 h-52 w-full max-w-6xl px-4 sm:h-64 lg:h-72"
       >
         <div className="portal-fallback grid h-full grid-cols-2 items-center gap-4 sm:grid-cols-4 transition-opacity duration-300">
           {[
@@ -126,16 +127,16 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-30 mx-auto mt-4 flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
         <span className="font-mono text-xs text-slate-ink">
           {CLUB_CONFIG.motto.toUpperCase()}
         </span>
 
         <a
-          href="#void-statement"
+          href="#footer"
           className="inline-flex min-h-10 items-center gap-2.5 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-phase-r hover:text-phase-r"
         >
-          <span>Continue scrolling</span>
+          <span>Connect below</span>
           <span className="animate-breathe-cue inline-flex items-center">
             <CircleArrowSvg direction="down" className="size-5 text-navy" />
           </span>

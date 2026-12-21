@@ -15,10 +15,8 @@ import {
 } from "@/components/svg/PortalSvgs";
 
 const MENU_ROUTES = [
-  { href: "/#launchpad", label: "Spotlight & Launch", index: "[01]" },
-  { href: "/#spark", label: "Events & SPARK", index: "[02]" },
-  { href: "/#singularity", label: "Finale Horizon", index: "[03]" },
-  { href: "/join", label: "RSVP & Event Pass", index: "[04]" },
+  { href: "/", label: "Front Showcase", index: "[01]" },
+  { href: "/#footer", label: "Campus & Contact", index: "[02]" },
 ];
 
 export function Navbar() {

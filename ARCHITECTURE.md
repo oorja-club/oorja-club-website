@@ -1,24 +1,20 @@
-# Architecture — Oorja Event & Club Showcase
+# Architecture — Oorja Front Landing Baseline
 
 ```text
 src/
-├── config/club.ts               # Club identity, contact email & campus URLs
-├── content/
-│   ├── highlights.ts            # Countdown pillars & SPARK wing copy
-│   └── events.ts                # Upcoming club announcements & event showcase cards
+├── config/club.ts               # Club identity, contact email, @oorjaclub.bitp & campus links
 ├── engine/
 │   ├── scrollMath.ts            # Clamping, easing & exponential damping math
-│   ├── scrollPhysics.ts         # Unified 60fps DOM scroll driver (zero re-renders)
+│   ├── scrollPhysics.ts         # Unified 60fps DOM scroll driver
 │   ├── PortalStage.tsx          # Single-context scissor-tracked Three.js WebGL stage
 │   └── PortalStageClient.tsx    # Client boundary & WebGL fallback guard
-├── scenes/portalScenes.ts       # 6 luminous 3D portals (`hero-discs` .. `singularity`)
+├── scenes/portalScenes.ts       # WebGL 3D scene registry (`hero-discs`)
 ├── components/
-│   ├── svg/PortalSvgs.tsx       # Aperture, Wordmark, Spark crest, Chevrons, Frames, Trapezoid
-│   ├── transitions/             # PortalGL scroll transition bands
-│   ├── interactive/JoinClubForm.tsx # RSVP & instant Digital Event Pass generator
-│   ├── layout/                  # Floating Navbar, Sticky RSVP pill & Wave Footer
-│   └── sections/HeroSection.tsx # Opening showcase hero
+│   ├── svg/PortalSvgs.tsx       # Aperture, Wordmark, Sound Wave, Circle Arrow & Star Cluster SVGs
+│   ├── transitions/HeroScrollChoreography.tsx # Hero exit scroll zoom & fade
+│   ├── layout/                  # Floating Navbar & Standing-Wave Footer
+│   └── sections/HeroSection.tsx # Front landing hero section
 └── app/
-    ├── page.tsx                 # Main showcase landing page (`/`)
-    └── join/page.tsx            # Digital Event Pass & RSVP (`/join/`)
+    ├── page.tsx                 # Front landing page (`/`)
+    └── not-found.tsx            # 404 fallback route
 ```

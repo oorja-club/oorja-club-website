@@ -12,7 +12,7 @@ import {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-void pt-12 pb-8 text-photon">
+    <footer id="footer" className="relative overflow-hidden bg-void pt-12 pb-8 text-photon">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <FooterWaveCanvas />
       </div>
@@ -28,22 +28,17 @@ export function Footer() {
 
         <div className="mt-10 grid gap-8 border-t border-white/12 pt-10 sm:grid-cols-3 lg:grid-cols-4">
           <div className="space-y-3 text-sm text-mist">
-            <p className="font-mono text-xs text-phase-y">SHOWCASE</p>
+            <p className="font-mono text-xs text-phase-y">OORJA</p>
             <ul className="space-y-2">
               <li>
-                <Link href="/#launchpad" className="hover:text-photon transition-colors">
-                  Spotlight &amp; Launch
+                <Link href="/" className="hover:text-photon transition-colors">
+                  Home
                 </Link>
               </li>
               <li>
-                <Link href="/#spark" className="hover:text-photon transition-colors">
-                  Events &amp; SPARK
-                </Link>
-              </li>
-              <li>
-                <Link href="/join" className="hover:text-photon transition-colors">
-                  Event RSVP &amp; Pass
-                </Link>
+                <p className="text-xs leading-relaxed text-mist/85">
+                  {CLUB_CONFIG.tagline}
+                </p>
               </li>
             </ul>
           </div>

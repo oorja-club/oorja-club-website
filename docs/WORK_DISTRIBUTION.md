@@ -1,7 +1,9 @@
 # Team Work Guide — Oorja Showcase
 
-| Owner | Focus Area | Primary Files |
+We are building the showcase iteratively section by section on top of the verified Front Landing baseline:
+
+| Track | Focus Area | Primary Files |
 | :--- | :--- | :--- |
-| **Events & Communications Lead** | Announcements, spotlight copy, SPARK updates & contact links | `src/config/club.ts`, `src/content/events.ts`, `src/content/highlights.ts` |
-| **Visual & 3D Lead** | WebGL scenes, scroll motion & geometric SVG motifs | `src/scenes/portalScenes.ts`, `src/components/svg/PortalSvgs.tsx`, `src/components/transitions/` |
-| **RSVP & Operations Lead** | Digital Event Pass fields & email/sheet integration | `src/components/interactive/JoinClubForm.tsx`, `src/lib/validation.ts` |
+| **Brand & Copy** | Club details, bio & links | `src/config/club.ts`, `public/brand/` |
+| **3D Scenes & Motion** | Scissor-tracked Three.js portals & scroll choreography | `src/scenes/portalScenes.ts`, `src/engine/`, `src/components/transitions/` |
+| **UI & Vectors** | Geometric SVG components & landing sections | `src/components/svg/PortalSvgs.tsx`, `src/components/sections/` |
