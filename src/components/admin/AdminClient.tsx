@@ -546,7 +546,11 @@ export function AdminClient() {
                   )}
                 />
                 <span>
-                  {backendOnline ? "SQLite Backend Online" : "Offline / Static Mode"}
+                  {backendOnline
+                    ? "SQLite Backend Online"
+                    : checkingServer
+                      ? "Waking Backend…"
+                      : "Offline / Static Mode"}
                 </span>
               </span>
               {source === "preview" ? (
@@ -610,14 +614,18 @@ export function AdminClient() {
                   ? authConfigured
                     ? "Sign In to Oorja Backend"
                     : "First-Time Admin Passcode Setup"
-                  : "Connect Backend or Open Draft Workspace"}
+                  : checkingServer
+                    ? "Connecting to Oorja Backend…"
+                    : "Connect Backend or Open Draft Workspace"}
               </h2>
               <p className="text-sm text-slate-ink">
                 {backendOnline
                   ? authConfigured
                     ? "Enter your club admin passcode to update sections, batches, members, and photos live in SQLite."
                     : "No admin passcode exists yet. Choose a passcode (min 6 characters) to initialize your backend server."
-                  : "Start the Node backend locally (`npm run backend`), enter a deployed backend URL, or open Offline Draft Mode to edit & publish/export JSON."}
+                  : checkingServer
+                    ? "Reaching the SQLite API server (Render free-tier wakeups can take 20–40 seconds)…"
+                    : "Start the Node backend locally (`npm run backend`), enter a deployed backend URL, or open Offline Draft Mode to edit & publish/export JSON."}
               </p>
             </div>
 
@@ -678,9 +686,17 @@ export function AdminClient() {
               ) : (
                 <div className="rounded-xl border border-dashed border-navy/20 bg-studio-bright p-4 space-y-3">
                   <p className="text-xs leading-relaxed text-slate-ink">
-                    No Node backend server detected at <code>{activeApi || "localhost:4000"}</code>.
-                    You can still edit every section, save a local preview draft, download{" "}
-                    <code>club-data.json</code>, or publish straight to GitHub Pages.
+                    {checkingServer ? (
+                      <>
+                        Checking <code>{activeApi || "localhost:4000"}</code>… If it is spinning up from sleep, the passcode login will appear automatically in a few seconds.
+                      </>
+                    ) : (
+                      <>
+                        No Node backend server detected at <code>{activeApi || "localhost:4000"}</code>.
+                        You can still edit every section, save a local preview draft, download{" "}
+                        <code>club-data.json</code>, or publish straight to GitHub Pages.
+                      </>
+                    )}
                   </p>
                   <button
                     type="button"

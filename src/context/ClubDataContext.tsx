@@ -97,47 +97,55 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
       window.localStorage.removeItem(PREVIEW_STORAGE_KEY);
     }
 
-    // 2. Live Backend REST API if configured / running on localhost
+    // 2 & 3. Fetch fresh static JSON immediately alongside the live REST API
+    // (45s API budget allows Render free-tier cold starts to resolve without delaying initial UI)
     const targetApi = resolveDefaultApiUrl();
     setApiUrlState(targetApi);
 
-    if (targetApi) {
+    let apiSettled = false;
+
+    const loadStatic = async () => {
       try {
-        const controller = new AbortController();
-        const timer = window.setTimeout(() => controller.abort(), 1400);
+        const res = await fetch(withBasePath("/data/club-data.json"), {
+          cache: "no-store",
+        });
+        if (res.ok && !apiSettled) {
+          const fresh = (await res.json()) as ClubDataBundle;
+          if (!apiSettled && fresh?.siteConfig && Array.isArray(fresh?.members)) {
+            setData(fresh);
+            setSource("static");
+          }
+        }
+      } catch {
+        // Keep bundled default fallback cleanly
+      }
+    };
+
+    const loadApi = async () => {
+      if (!targetApi) return;
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 45_000);
+      try {
         const res = await fetch(`${targetApi}/api/content`, {
           signal: controller.signal,
           cache: "no-store",
         });
-        window.clearTimeout(timer);
         if (res.ok) {
           const payload = (await res.json()) as ClubDataBundle;
           if (payload?.siteConfig && Array.isArray(payload?.members)) {
+            apiSettled = true;
             setData(payload);
             setSource("api");
-            return;
           }
         }
       } catch {
-        // Silent graceful fallback to static JSON when backend server isn't running
+        // Silent graceful fallback to static JSON when backend server isn't reachable
+      } finally {
+        window.clearTimeout(timer);
       }
-    }
+    };
 
-    // 3. Fresh static JSON (picks up GitHub Pages CMS updates without hard rebuild wait)
-    try {
-      const res = await fetch(withBasePath("/data/club-data.json"), {
-        cache: "no-store",
-      });
-      if (res.ok) {
-        const fresh = (await res.json()) as ClubDataBundle;
-        if (fresh?.siteConfig && Array.isArray(fresh?.members)) {
-          setData(fresh);
-          setSource("static");
-        }
-      }
-    } catch {
-      // Keep bundled default fallback cleanly
-    }
+    await Promise.allSettled([loadStatic(), loadApi()]);
   }, []);
 
   useEffect(() => {

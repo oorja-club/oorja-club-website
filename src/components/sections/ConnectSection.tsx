@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, CheckCircle2, Copy, Mail, Send } from "lucide-react";
-import { useClubData } from "@/context/ClubDataContext";
+import { resolveDefaultApiUrl, useClubData } from "@/context/ClubDataContext";
 import { ClubInfoCard } from "@/components/cards/ClubInfoCard";
 import {
   OORJA_EASE,
@@ -59,7 +59,8 @@ export function ConnectSection() {
     setSubmitting(true);
     setInquiryState(null);
 
-    if (!apiUrl) {
+    const targetApi = apiUrl || resolveDefaultApiUrl();
+    if (!targetApi) {
       setSubmitting(false);
       setInquiryState({
         kind: "offline",
@@ -69,7 +70,7 @@ export function ConnectSection() {
     }
 
     try {
-      const res = await fetch(`${apiUrl}/api/inquiries`, {
+      const res = await fetch(`${targetApi}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, contact, batch, topic, message }),
