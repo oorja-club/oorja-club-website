@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: oorja-club-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: https://oorja-club.github.io
+      - key: OORJA_SESSION_SECRET
+        generateValue: true
+      - key: OORJA_ADMIN_PASSWORD
+        sync: false

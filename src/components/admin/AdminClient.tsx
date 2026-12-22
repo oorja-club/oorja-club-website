@@ -8,12 +8,15 @@ import {
   CloudUpload,
   Download,
   ExternalLink,
+  Inbox,
+  KeyRound,
   Layers,
   Lock,
   LogOut,
   Plus,
   RefreshCw,
   Save,
+  Search,
   Server,
   ShieldCheck,
   Trash2,
@@ -28,13 +31,21 @@ import type {
   AchievementItem,
   ClubBatch,
   ClubDataBundle,
+  ClubInquiry,
   ClubMemberProfile,
   ClubMentorProfile,
   ClubWingName,
   MagazineHighlight,
 } from "@/types/domain";
 
-type AdminTab = "site" | "batches-members" | "achievements" | "magazine" | "mentors";
+type AdminTab =
+  | "site"
+  | "batches-members"
+  | "achievements"
+  | "magazine"
+  | "mentors"
+  | "inquiries"
+  | "security";
 
 const TOKEN_STORAGE_KEY = "oorja_admin_session_token";
 const GITHUB_TOKEN_STORAGE_KEY = "oorja_github_cms_token";
@@ -92,10 +103,16 @@ export function AdminClient() {
 
   // Batches & Members sub-state
   const [memberBatchFilter, setMemberBatchFilter] = useState<string>("All Batches");
+  const [memberQuery, setMemberQuery] = useState<string>("");
   const [newBatchName, setNewBatchName] = useState("");
   const [newBatchSubtitle, setNewBatchSubtitle] = useState("");
   const [newBatchStatus, setNewBatchStatus] = useState("Active");
   const [editingMember, setEditingMember] = useState<ClubMemberProfile | null>(null);
+
+  // Inquiries Inbox & Security state
+  const [inquiries, setInquiries] = useState<ClubInquiry[]>([]);
+  const [currentPassInput, setCurrentPassInput] = useState("");
+  const [newPassInput, setNewPassInput] = useState("");
 
   const notify = useCallback((kind: "ok" | "err", text: string) => {
     setToast({ kind, text });
@@ -145,6 +162,30 @@ export function AdminClient() {
 
   const activeApi = serverUrlInput.trim().replace(/\/+$/, "");
   const isAuthenticated = (backendOnline && Boolean(authToken)) || offlineUnlocked;
+
+  const fetchInquiriesList = useCallback(async (baseUrl: string, token: string) => {
+    if (!baseUrl || !token) return;
+    try {
+      const res = await fetch(`${baseUrl}/api/inquiries`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const body = (await res.json()) as { inquiries?: ClubInquiry[] };
+        if (Array.isArray(body.inquiries)) setInquiries(body.inquiries);
+      }
+    } catch {
+      // Ignore transient network errors
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!backendOnline || !authToken || !activeApi) return;
+    const t = window.setTimeout(() => {
+      void fetchInquiriesList(activeApi, authToken);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [backendOnline, authToken, activeApi, fetchInquiriesList]);
 
   const apiRequest = async (path: string, method: string, body?: unknown) => {
     const res = await fetch(`${activeApi}${path}`, {
@@ -419,10 +460,65 @@ export function AdminClient() {
     }
   };
 
-  const visibleMembers =
-    memberBatchFilter === "All Batches"
-      ? draft.members
-      : draft.members.filter((m) => m.batch === memberBatchFilter);
+  const visibleMembers = draft.members.filter((m) => {
+    if (memberBatchFilter !== "All Batches" && m.batch !== memberBatchFilter) {
+      return false;
+    }
+    const q = memberQuery.trim().toLowerCase();
+    if (q) {
+      const hay = `${m.name} ${m.role} ${m.wing} ${m.batch}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const handleToggleInquiryStatus = async (item: ClubInquiry) => {
+    if (!backendOnline || !authToken) return;
+    const nextStatus = item.status === "reviewed" ? "new" : "reviewed";
+    try {
+      const res = (await apiRequest(
+        `/api/inquiries/${encodeURIComponent(item.id)}`,
+        "PUT",
+        { status: nextStatus }
+      )) as { inquiry: ClubInquiry };
+      setInquiries((prev) => prev.map((x) => (x.id === item.id ? res.inquiry : x)));
+      notify("ok", `Marked inquiry from ${item.name} as ${nextStatus}.`);
+    } catch (err) {
+      notify("err", err instanceof Error ? err.message : "Failed to update inquiry");
+    }
+  };
+
+  const handleDeleteInquiry = async (id: string) => {
+    if (!backendOnline || !authToken) return;
+    try {
+      await apiRequest(`/api/inquiries/${encodeURIComponent(id)}`, "DELETE");
+      setInquiries((prev) => prev.filter((x) => x.id !== id));
+      notify("ok", "Inquiry deleted.");
+    } catch (err) {
+      notify("err", err instanceof Error ? err.message : "Failed to delete inquiry");
+    }
+  };
+
+  const handleRotatePassword = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!backendOnline || !authToken) return;
+    setBusy(true);
+    try {
+      await apiRequest("/api/auth/password", "POST", {
+        currentPassword: currentPassInput,
+        newPassword: newPassInput,
+      });
+      setCurrentPassInput("");
+      setNewPassInput("");
+      notify("ok", "Admin passcode updated cleanly.");
+    } catch (err) {
+      notify("err", err instanceof Error ? err.message : "Could not update passcode");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const unreadInquiriesCount = inquiries.filter((i) => i.status === "new").length;
 
   return (
     <div className="min-h-screen bg-studio-bright pt-24 pb-16 text-navy sm:pt-28">
@@ -613,6 +709,14 @@ export function AdminClient() {
                     { id: "achievements", label: "Achievements" },
                     { id: "magazine", label: "Club Magazine" },
                     { id: "mentors", label: "Faculty Mentors" },
+                    {
+                      id: "inquiries",
+                      label:
+                        unreadInquiriesCount > 0
+                          ? `Inbox (${unreadInquiriesCount})`
+                          : "Inbox",
+                    },
+                    { id: "security", label: "Server & Security" },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -857,6 +961,21 @@ export function AdminClient() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                      <div className="relative">
+                        <Search
+                          className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-slate-ink"
+                          aria-hidden="true"
+                        />
+                        <input
+                          type="search"
+                          value={memberQuery}
+                          onChange={(e) => setMemberQuery(e.target.value)}
+                          placeholder="Search member..."
+                          aria-label="Search roster members"
+                          className="min-h-9 w-40 rounded-xl border border-navy/15 bg-studio-bright pl-8 pr-2.5 text-xs text-navy"
+                        />
+                      </div>
+
                       <select
                         value={memberBatchFilter}
                         onChange={(e) => setMemberBatchFilter(e.target.value)}
@@ -1411,23 +1530,53 @@ export function AdminClient() {
                       <label className="block font-mono text-[11px] font-semibold text-slate-ink">
                         {label.toUpperCase()}
                       </label>
-                      <input
-                        type="text"
-                        value={draft.magazine.edition[field]}
-                        onChange={(e) =>
-                          setDraft((prev) => ({
-                            ...prev,
-                            magazine: {
-                              ...prev.magazine,
-                              edition: {
-                                ...prev.magazine.edition,
-                                [field]: e.target.value,
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={draft.magazine.edition[field]}
+                          onChange={(e) =>
+                            setDraft((prev) => ({
+                              ...prev,
+                              magazine: {
+                                ...prev.magazine,
+                                edition: {
+                                  ...prev.magazine.edition,
+                                  [field]: e.target.value,
+                                },
                               },
-                            },
-                          }))
-                        }
-                        className="min-h-9 w-full rounded-lg border border-navy/15 bg-studio-bright px-3 text-sm text-navy"
-                      />
+                            }))
+                          }
+                          className="min-h-9 flex-1 rounded-lg border border-navy/15 bg-studio-bright px-3 text-sm text-navy"
+                        />
+                        {field === "coverImage" ? (
+                          <label className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-navy/15 bg-white px-3 font-mono text-xs font-semibold text-navy hover:bg-navy/5">
+                            <Upload className="size-3.5" aria-hidden="true" />
+                            <span>Upload</span>
+                            <input
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp"
+                              className="sr-only"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  void handleUploadImage(file, (url) =>
+                                    setDraft((prev) => ({
+                                      ...prev,
+                                      magazine: {
+                                        ...prev.magazine,
+                                        edition: {
+                                          ...prev.magazine.edition,
+                                          coverImage: url,
+                                        },
+                                      },
+                                    }))
+                                  );
+                                }
+                              }}
+                            />
+                          </label>
+                        ) : null}
+                      </div>
                     </div>
                   ))}
                   <div className="space-y-1 sm:col-span-2">
@@ -1715,6 +1864,179 @@ export function AdminClient() {
                   ))}
                 </div>
               </section>
+            ) : null}
+
+            {/* TAB 6: VISITOR INQUIRIES INBOX */}
+            {activeTab === "inquiries" ? (
+              <section className="rounded-2xl border border-navy/12 bg-white p-5 shadow-xs space-y-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Inbox className="size-5 text-phase-b" aria-hidden="true" />
+                    <h2 className="font-display text-xl font-extrabold text-navy">
+                      Visitor Inquiries Inbox ({inquiries.length})
+                    </h2>
+                  </div>
+                  {backendOnline && authToken ? (
+                    <button
+                      type="button"
+                      onClick={() => void fetchInquiriesList(activeApi, authToken)}
+                      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-navy/15 bg-studio-bright px-3 font-mono text-xs font-semibold text-navy hover:bg-navy/10"
+                    >
+                      <RefreshCw className="size-3.5" aria-hidden="true" />
+                      <span>Refresh Inbox</span>
+                    </button>
+                  ) : null}
+                </div>
+
+                {!backendOnline || !authToken ? (
+                  <div className="rounded-xl border border-dashed border-navy/20 bg-studio-bright p-6 text-center">
+                    <p className="font-mono text-xs text-slate-ink">
+                      Connect and sign in to your Render/local Node Backend API to receive and
+                      review visitor submissions from the Connect form.
+                    </p>
+                  </div>
+                ) : inquiries.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-navy/20 bg-studio-bright p-6 text-center">
+                    <p className="font-mono text-xs text-slate-ink">
+                      No inquiries submitted yet.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {inquiries.map((inq) => (
+                      <div
+                        key={inq.id}
+                        className="rounded-xl border border-navy/12 bg-studio-bright p-4 space-y-2"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-sm font-extrabold text-navy">
+                              {inq.name}
+                            </span>
+                            <span className="rounded bg-navy px-2 py-0.5 font-mono text-[10px] font-bold text-photon">
+                              {inq.topic}
+                            </span>
+                            {inq.batch ? (
+                              <span className="rounded bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-ink border border-navy/10">
+                                {inq.batch}
+                              </span>
+                            ) : null}
+                            <span
+                              className={cn(
+                                "rounded-full px-2 py-0.5 font-mono text-[10px] font-bold",
+                                inq.status === "new"
+                                  ? "bg-phase-y text-navy"
+                                  : "bg-emerald-100 text-emerald-800"
+                              )}
+                            >
+                              {inq.status.toUpperCase()}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => void handleToggleInquiryStatus(inq)}
+                              className="min-h-8 cursor-pointer rounded-lg border border-navy/15 bg-white px-2.5 font-mono text-[11px] font-semibold text-navy hover:bg-navy hover:text-photon"
+                            >
+                              {inq.status === "new" ? "Mark Reviewed" : "Reopen"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleDeleteInquiry(inq.id)}
+                              aria-label={`Delete inquiry from ${inq.name}`}
+                              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-navy/15 bg-white text-slate-ink hover:text-phase-r"
+                            >
+                              <Trash2 className="size-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+                        <p className="font-mono text-xs text-phase-b">
+                          Contact: {inq.contact} · {new Date(inq.createdAt).toLocaleString()}
+                        </p>
+                        <p className="text-sm text-navy">{inq.message}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ) : null}
+
+            {/* TAB 7: SERVER CONNECTION & SECURITY */}
+            {activeTab === "security" ? (
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <section className="rounded-2xl border border-navy/12 bg-white p-5 shadow-xs space-y-4 sm:p-6">
+                  <div className="flex items-center gap-2">
+                    <Server className="size-5 text-phase-b" aria-hidden="true" />
+                    <h2 className="font-display text-lg font-extrabold text-navy">
+                      Backend API Connection (Render / Local)
+                    </h2>
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-ink">
+                    Configure where the frontend loads live data and submits Admin edits. For
+                    production Vercel builds, set <code>NEXT_PUBLIC_API_URL</code> to your Render
+                    service URL.
+                  </p>
+                  <div className="flex gap-2">
+                    <input
+                      type="url"
+                      value={serverUrlInput}
+                      onChange={(e) => setServerUrlInput(e.target.value)}
+                      placeholder="https://oorja-club-api.onrender.com"
+                      className="min-h-10 flex-1 rounded-xl border border-navy/15 bg-studio-bright px-3 font-mono text-xs text-navy"
+                    />
+                    <button
+                      type="button"
+                      disabled={checkingServer}
+                      onClick={() => void probeBackend(serverUrlInput)}
+                      className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-navy px-4 font-mono text-xs font-bold text-photon hover:bg-phase-b"
+                    >
+                      <span>{checkingServer ? "Checking..." : "Test & Save"}</span>
+                    </button>
+                  </div>
+                </section>
+
+                <section className="rounded-2xl border border-navy/12 bg-white p-5 shadow-xs space-y-4 sm:p-6">
+                  <div className="flex items-center gap-2">
+                    <KeyRound className="size-5 text-phase-r" aria-hidden="true" />
+                    <h2 className="font-display text-lg font-extrabold text-navy">
+                      Rotate Admin Passcode
+                    </h2>
+                  </div>
+                  {backendOnline && authToken ? (
+                    <form onSubmit={handleRotatePassword} className="space-y-3">
+                      <input
+                        type="password"
+                        required
+                        value={currentPassInput}
+                        onChange={(e) => setCurrentPassInput(e.target.value)}
+                        placeholder="Current passcode"
+                        className="min-h-10 w-full rounded-xl border border-navy/15 bg-studio-bright px-3 text-sm text-navy"
+                      />
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={newPassInput}
+                        onChange={(e) => setNewPassInput(e.target.value)}
+                        placeholder="New passcode (min 6 characters)"
+                        className="min-h-10 w-full rounded-xl border border-navy/15 bg-studio-bright px-3 text-sm text-navy"
+                      />
+                      <button
+                        type="submit"
+                        disabled={busy}
+                        className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-navy px-5 font-mono text-xs font-bold text-photon hover:bg-phase-b"
+                      >
+                        Update Passcode
+                      </button>
+                    </form>
+                  ) : (
+                    <p className="text-xs text-slate-ink">
+                      Sign in with an active backend session to rotate passcodes (or set{" "}
+                      <code>OORJA_ADMIN_PASSWORD</code> cleanly in Render environment variables).
+                    </p>
+                  )}
+                </section>
+              </div>
             ) : null}
           </div>
         )}

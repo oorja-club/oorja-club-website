@@ -21,8 +21,13 @@
 3. **Club Magazine (`#magazine`):** Interactive scroll-driven **SPARK, Volume 1** showcase (`public/brand/spark-showcase.webp`) and feature article cards.
 4. **Core Team (`#core-team`):** Faculty Mentors strip (`Dr. Shradha Kishore`, `Dr. Adhishree`, `Mr. R. K. Mishra`) alongside OORJA ’27 leadership cards.
 5. **Batch-Wise Member Directory (`#members`):** Organized cohort-by-cohort (`Batch 2K23`, `Batch 2K24`, `Batch 2K25`, `Batch 2K26`) with gliding Batch filter tabs, Wing filters, and live search.
-6. **Social Media & Connect (`#connect`):** Direct links to `@oorjaclub.bitp`, one-click copyable `oorjaclubbitp@gmail.com`, and BIT Mesra Patna Campus details.
-7. **Admin Panel (`/admin/`) & Backend (`backend/`):** Node + SQLite (`node:sqlite`) REST API + Admin workspace for updating batches, batch-wise members, portraits, core mentors, achievements, magazine, and club contact info — plus direct GitHub Pages publishing and JSON export.
+6. **Social Media & Connect (`#connect`):** Direct links to `@oorjaclub.bitp`, one-click copyable `oorjaclubbitp@gmail.com`, BIT Mesra Patna Campus details, and an interactive Club Inquiry / Join form synced with the backend inbox.
+7. **Admin Panel (`/admin`) & Backend (`backend/`):** Node + SQLite (`node:sqlite`) REST API + Admin workspace for updating batches, batch-wise members, portraits, core mentors, achievements, magazine, inquiries inbox, and club contact info.
+
+## Deploy Architecture (Vercel Frontend + Render Backend)
+
+- **Backend (Render Blueprint — `render.yaml`):** Deploys `npm run backend` on Node `22.14.0` with health check `/api/health`, dynamic Vercel CORS preview support (`ALLOW_VERCEL_PREVIEWS=true`), and auto-generated `OORJA_SESSION_SECRET`. Set `OORJA_ADMIN_PASSWORD` in Render env vars (or initialize on first boot).
+- **Frontend (Vercel — `vercel.json`):** Deploys Next.js App Router cleanly with `NEXT_PUBLIC_API_URL` pointing to your Render web service URL (e.g., `https://oorja-club-api.onrender.com`). GitHub Pages static export continues working seamlessly via `GITHUB_PAGES=true`.
 
 ## Local Development & Backend
 

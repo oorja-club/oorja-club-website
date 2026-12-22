@@ -1,10 +1,13 @@
 # Architecture — Oorja Club Platform & Admin CMS
 
 ```text
+render.yaml                                # Render Web Service Blueprint (`oorja-club-api`)
+vercel.json                                # Vercel Next.js build & security header config
+
 backend/
 ├── auth.mjs                               # Scrypt password hashing + HMAC-SHA256 session tokens
-├── store.mjs                              # node:sqlite relational store + atomic public JSON sync
-└── server.mjs                             # Zero-dep REST API + image upload server (`/api/*`, `/uploads/*`)
+├── store.mjs                              # node:sqlite relational store (incl. `inquiries`) + JSON sync
+└── server.mjs                             # Zero-dep REST API (`0.0.0.0`, Vercel CORS, `/api/*`, `/uploads/*`)
 
 public/
 ├── data/club-data.json                    # Single source of truth synced by backend / GitHub CMS

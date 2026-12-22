@@ -166,6 +166,77 @@ test("Backend server enforces auth, cascades batch renames, supports CRUD and up
     });
     assert.equal(delRes.status, 200);
 
+    // 8. Vercel preview origin CORS header check
+    const corsRes = await fetch(`${baseUrl}/api/content`, {
+      headers: { Origin: "https://oorja-club-preview.vercel.app" },
+    });
+    assert.equal(
+      corsRes.headers.get("access-control-allow-origin"),
+      "https://oorja-club-preview.vercel.app"
+    );
+
+    // 9. Public Inquiry submission -> Admin Inbox management
+    const badInq = await fetch(`${baseUrl}/api/inquiries`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "A", contact: "x", message: "hi" }),
+    });
+    assert.equal(badInq.status, 400);
+
+    const goodInq = await fetch(`${baseUrl}/api/inquiries`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "Rohan Kumar",
+        contact: "btech10234.25@bitmesra.ac.in",
+        batch: "Batch 2K25",
+        topic: "Join Oorja Club",
+        message: "Interested in Technical & Innovation projects.",
+      }),
+    });
+    assert.equal(goodInq.status, 201);
+    const { inquiry } = await goodInq.json();
+
+    const unauthInbox = await fetch(`${baseUrl}/api/inquiries`);
+    assert.equal(unauthInbox.status, 401);
+
+    const inboxRes = await fetch(`${baseUrl}/api/inquiries`, {
+      headers: authHeaders,
+    }).then((r) => r.json());
+    assert.equal(inboxRes.inquiries.length, 1);
+    assert.equal(inboxRes.inquiries[0].status, "new");
+
+    const markRes = await fetch(`${baseUrl}/api/inquiries/${inquiry.id}`, {
+      method: "PUT",
+      headers: authHeaders,
+      body: JSON.stringify({ status: "reviewed" }),
+    }).then((r) => r.json());
+    assert.equal(markRes.inquiry.status, "reviewed");
+
+    const delInq = await fetch(`${baseUrl}/api/inquiries/${inquiry.id}`, {
+      method: "DELETE",
+      headers: authHeaders,
+    });
+    assert.equal(delInq.status, 200);
+
+    // 10. Passcode rotation & login with new passcode
+    const rotRes = await fetch(`${baseUrl}/api/auth/password`, {
+      method: "POST",
+      headers: authHeaders,
+      body: JSON.stringify({
+        currentPassword: "oorja-admin-secret",
+        newPassword: "oorja-rotated-2027",
+      }),
+    });
+    assert.equal(rotRes.status, 200);
+
+    const loginRotated = await fetch(`${baseUrl}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "oorja-rotated-2027" }),
+    });
+    assert.equal(loginRotated.status, 200);
+
     const finalContent = await fetch(`${baseUrl}/api/content`).then((r) => r.json());
     assert.equal(finalContent.siteConfig.tagline, "Updated Live Tagline");
     assert.ok(

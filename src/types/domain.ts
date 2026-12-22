@@ -81,6 +81,17 @@ export interface ClubMentorProfile {
   detail: string;
 }
 
+export interface ClubInquiry {
+  id: string;
+  name: string;
+  contact: string;
+  batch: string;
+  topic: string;
+  message: string;
+  status: "new" | "reviewed";
+  createdAt: string;
+}
+
 export interface ClubDataBundle {
   siteConfig: ClubSiteConfig;
   batches: ClubBatch[];

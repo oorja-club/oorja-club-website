@@ -89,6 +89,17 @@ export class OorjaStore {
         accent TEXT NOT NULL DEFAULT 'blue',
         tier TEXT NOT NULL DEFAULT 'member'
       );
+
+      CREATE TABLE IF NOT EXISTS inquiries (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        contact TEXT NOT NULL,
+        batch TEXT NOT NULL DEFAULT '',
+        topic TEXT NOT NULL,
+        message TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'new',
+        created_at TEXT NOT NULL
+      );
     `);
   }
 
@@ -560,6 +571,67 @@ export class OorjaStore {
     this.db.prepare("DELETE FROM members WHERE id = ?").run(id);
     this.syncPublicBundle();
     return { deleted: true, members: this.getBundle().members };
+  }
+
+  listInquiries() {
+    return this.db
+      .prepare(
+        "SELECT id, name, contact, batch, topic, message, status, created_at AS createdAt FROM inquiries ORDER BY created_at DESC"
+      )
+      .all();
+  }
+
+  createInquiry({ name, contact, batch = "", topic = "General Inquiry", message }) {
+    const cleanName = String(name || "").trim();
+    const cleanContact = String(contact || "").trim();
+    const cleanMessage = String(message || "").trim();
+    if (cleanName.length < 2 || cleanContact.length < 3 || cleanMessage.length < 5) {
+      throw Object.assign(
+        new Error("Please provide your name, contact detail, and a brief message."),
+        { statusCode: 400 }
+      );
+    }
+    const id = makeId("inq");
+    const createdAt = new Date().toISOString();
+    this.db
+      .prepare(
+        "INSERT INTO inquiries (id, name, contact, batch, topic, message, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'new', ?)"
+      )
+      .run(
+        id,
+        cleanName.slice(0, 80),
+        cleanContact.slice(0, 120),
+        String(batch || "").trim().slice(0, 40),
+        String(topic || "General Inquiry").trim().slice(0, 60),
+        cleanMessage.slice(0, 1200),
+        createdAt
+      );
+    return this.db
+      .prepare(
+        "SELECT id, name, contact, batch, topic, message, status, created_at AS createdAt FROM inquiries WHERE id = ?"
+      )
+      .get(id);
+  }
+
+  updateInquiryStatus(id, status) {
+    const existing = this.db.prepare("SELECT id FROM inquiries WHERE id = ?").get(id);
+    if (!existing) return null;
+    const normalized = status === "reviewed" ? "reviewed" : "new";
+    this.db
+      .prepare("UPDATE inquiries SET status = ? WHERE id = ?")
+      .run(normalized, id);
+    return this.db
+      .prepare(
+        "SELECT id, name, contact, batch, topic, message, status, created_at AS createdAt FROM inquiries WHERE id = ?"
+      )
+      .get(id);
+  }
+
+  deleteInquiry(id) {
+    const existing = this.db.prepare("SELECT id FROM inquiries WHERE id = ?").get(id);
+    if (!existing) return { deleted: false };
+    this.db.prepare("DELETE FROM inquiries WHERE id = ?").run(id);
+    return { deleted: true, inquiries: this.listInquiries() };
   }
 
   close() {

@@ -73,12 +73,16 @@ function sendJson(res, status, data, corsOrigin) {
   res.end(body);
 }
 
-function resolveCorsOrigin(originHeader, allowedOrigins) {
+function resolveCorsOrigin(originHeader, allowedOrigins, allowVercelPreviews) {
   if (!originHeader) return "*";
   if (allowedOrigins.includes("*")) return originHeader;
   if (allowedOrigins.includes(originHeader)) return originHeader;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHeader)) {
+    return originHeader;
+  }
   if (
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHeader)
+    allowVercelPreviews &&
+    /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(originHeader)
   ) {
     return originHeader;
   }
@@ -87,10 +91,11 @@ function resolveCorsOrigin(originHeader, allowedOrigins) {
 
 export function createBackendServer({
   rootDir = process.cwd(),
-  dataDir = path.join(rootDir, "backend", "data"),
+  dataDir = process.env.OORJA_DATA_DIR || path.join(rootDir, "backend", "data"),
   seedPath = path.join(rootDir, "public", "data", "club-data.json"),
-  uploadsDir = path.join(rootDir, "public", "uploads"),
-  syncPublicJson = true,
+  uploadsDir = process.env.OORJA_UPLOADS_DIR || path.join(rootDir, "public", "uploads"),
+  syncPublicJson = process.env.SYNC_PUBLIC_JSON !== "false",
+  allowVercelPreviews = process.env.ALLOW_VERCEL_PREVIEWS !== "false",
   allowedOrigins = (
     process.env.ALLOWED_ORIGINS ||
     "http://localhost:3000,http://127.0.0.1:3000,https://oorja-club.github.io"
@@ -102,6 +107,7 @@ export function createBackendServer({
   fs.mkdirSync(uploadsDir, { recursive: true });
   const store = new OorjaStore({ dataDir, seedPath, syncPublicJson });
   const sessionSecret = resolveSessionSecret(dataDir);
+  const inquiryHits = new Map();
 
   const isAuthConfigured = () => {
     if (process.env.OORJA_ADMIN_PASSWORD?.trim()) return true;
@@ -128,7 +134,11 @@ export function createBackendServer({
   const server = http.createServer(async (req, res) => {
     const reqUrl = new URL(req.url || "/", "http://127.0.0.1");
     const pathname = reqUrl.pathname;
-    const corsOrigin = resolveCorsOrigin(req.headers.origin, allowedOrigins);
+    const corsOrigin = resolveCorsOrigin(
+      req.headers.origin,
+      allowedOrigins,
+      allowVercelPreviews
+    );
 
     if (req.method === "OPTIONS") {
       res.writeHead(204, {
@@ -167,13 +177,43 @@ export function createBackendServer({
         return;
       }
 
-      if (req.method === "GET" && pathname === "/api/health") {
+      if (req.method === "GET" && (pathname === "/" || pathname === "/api/health")) {
         sendJson(
           res,
           200,
-          { ok: true, engine: "sqlite", timestamp: new Date().toISOString() },
+          {
+            ok: true,
+            service: "oorja-club-api",
+            engine: "sqlite",
+            timestamp: new Date().toISOString(),
+          },
           corsOrigin
         );
+        return;
+      }
+
+      if (req.method === "POST" && pathname === "/api/inquiries") {
+        const ip =
+          String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "anon")
+            .split(",")[0]
+            .trim();
+        const nowMs = Date.now();
+        const recent = (inquiryHits.get(ip) || []).filter((t) => nowMs - t < 60_000);
+        if (recent.length >= 12) {
+          sendJson(
+            res,
+            429,
+            { error: "Too many submissions in a minute. Please wait briefly." },
+            corsOrigin
+          );
+          return;
+        }
+        recent.push(nowMs);
+        inquiryHits.set(ip, recent);
+
+        const body = await parseJsonBody(req, 32 * 1024);
+        const inquiry = store.createInquiry(body);
+        sendJson(res, 201, { ok: true, inquiry }, corsOrigin);
         return;
       }
 
@@ -394,6 +434,26 @@ export function createBackendServer({
         return;
       }
 
+      if (req.method === "GET" && pathname === "/api/inquiries") {
+        sendJson(res, 200, { inquiries: store.listInquiries() }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "PUT" && pathname.startsWith("/api/inquiries/")) {
+        const id = decodeURIComponent(pathname.slice("/api/inquiries/".length));
+        const body = await parseJsonBody(req);
+        const updated = store.updateInquiryStatus(id, body.status);
+        sendJson(res, updated ? 200 : 404, updated ? { inquiry: updated } : { error: "Not found" }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "DELETE" && pathname.startsWith("/api/inquiries/")) {
+        const id = decodeURIComponent(pathname.slice("/api/inquiries/".length));
+        const out = store.deleteInquiry(id);
+        sendJson(res, out.deleted ? 200 : 404, out, corsOrigin);
+        return;
+      }
+
       if (req.method === "POST" && pathname === "/api/upload") {
         const body = await parseJsonBody(req, 5 * 1024 * 1024);
         const dataUrl = String(body.dataUrl || "");
@@ -458,7 +518,7 @@ const isEntrypoint =
 
 if (isEntrypoint) {
   const port = Number(process.env.PORT || 4000);
-  const host = process.env.HOST || "127.0.0.1";
+  const host = process.env.HOST || "0.0.0.0";
   const { server } = createBackendServer();
   server.listen(port, host, () => {
     console.log(`Oorja backend API running at http://${host}:${port}`);

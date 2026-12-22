@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, Copy } from "lucide-react";
+import { Check, CheckCircle2, Copy, Mail, Send } from "lucide-react";
 import { useClubData } from "@/context/ClubDataContext";
 import { ClubInfoCard } from "@/components/cards/ClubInfoCard";
 import {
@@ -12,11 +12,30 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/cn";
 
+const INQUIRY_TOPICS = [
+  "Join Oorja Club",
+  "SPARK Magazine Contribution",
+  "Technical Showcase / Build",
+  "Event & Collaboration",
+  "General Inquiry",
+];
+
 export function ConnectSection() {
   const prefersReduced = useReducedMotion();
-  const { data } = useClubData();
+  const { data, apiUrl } = useClubData();
   const siteConfig = data.siteConfig;
+
   const [copied, setCopied] = useState(false);
+  const [name, setName] = useState("");
+  const [contact, setContact] = useState("");
+  const [batch, setBatch] = useState(data.batches[1]?.name || "Batch 2K24");
+  const [topic, setTopic] = useState(INQUIRY_TOPICS[0]);
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [inquiryState, setInquiryState] = useState<{
+    kind: "ok" | "offline" | "err";
+    text: string;
+  } | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -25,6 +44,54 @@ export function ConnectSection() {
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const mailtoFallbackHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    `[${topic}] ${name || "Student Inquiry"}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nContact: ${contact}\nBatch: ${batch}\n\n${message}`
+  )}`;
+
+  const handleInquirySubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !contact.trim() || !message.trim()) return;
+    setSubmitting(true);
+    setInquiryState(null);
+
+    if (!apiUrl) {
+      setSubmitting(false);
+      setInquiryState({
+        kind: "offline",
+        text: "Backend API is offline in static preview. Use the direct email fallback below.",
+      });
+      return;
+    }
+
+    try {
+      const res = await fetch(`${apiUrl}/api/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, contact, batch, topic, message }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload?.error || "Submission failed");
+      }
+      setName("");
+      setContact("");
+      setMessage("");
+      setInquiryState({
+        kind: "ok",
+        text: `Submitted cleanly (Ref: ${payload?.inquiry?.id || "saved"}). Our team will reach out soon.`,
+      });
+    } catch {
+      setInquiryState({
+        kind: "offline",
+        text: "Could not reach backend server right now — click below to send via your email app instead.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -64,8 +131,8 @@ export function ConnectSection() {
               Stay Connected with Oorja
             </h2>
             <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-base lg:text-lg">
-              Follow event announcements, reach our student team for collaborations or
-              SPARK contributions, or visit us on {siteConfig.institute}.
+              Follow event announcements, send a note to the club inbox, contribute to
+              SPARK, or visit us on {siteConfig.institute}.
             </p>
           </div>
 
@@ -170,6 +237,125 @@ export function ConnectSection() {
             />
           </motion.div>
         </div>
+
+        {/* Clean Direct Inquiry Form */}
+        <motion.div {...reveal(3)} className="mt-6 sm:mt-8">
+          <form
+            onSubmit={handleInquirySubmit}
+            className="rounded-2xl border border-navy/12 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(0,24,64,0.16)] sm:p-7"
+          >
+            <div className="flex flex-col justify-between gap-2 border-b border-navy/10 pb-4 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="font-display text-lg font-extrabold text-navy sm:text-xl">
+                  Send a Note to Oorja Team
+                </h3>
+                <p className="text-xs text-slate-ink sm:text-sm">
+                  Submissions reach the Oorja Admin Inbox when connected to the backend
+                  service.
+                </p>
+              </div>
+              <span className="font-mono text-[11px] font-semibold text-phase-b">
+                INDUCTION · SPARK · EVENTS
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <input
+                type="text"
+                required
+                minLength={2}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your Full Name"
+                aria-label="Your Full Name"
+                className="min-h-10 rounded-xl border border-navy/15 bg-studio-bright px-3.5 text-sm text-navy placeholder:text-slate-ink/70 focus:border-navy focus:outline-none"
+              />
+              <input
+                type="text"
+                required
+                minLength={3}
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+                placeholder="Email or Roll Number"
+                aria-label="Email or Roll Number"
+                className="min-h-10 rounded-xl border border-navy/15 bg-studio-bright px-3.5 text-sm text-navy placeholder:text-slate-ink/70 focus:border-navy focus:outline-none"
+              />
+              <select
+                value={batch}
+                onChange={(e) => setBatch(e.target.value)}
+                aria-label="Your Batch"
+                className="min-h-10 rounded-xl border border-navy/15 bg-studio-bright px-3.5 text-sm text-navy focus:border-navy focus:outline-none"
+              >
+                {data.batches.map((b) => (
+                  <option key={b.id} value={b.name}>
+                    {b.name}
+                  </option>
+                ))}
+                <option value="Faculty / Alumni / Guest">Faculty / Alumni / Guest</option>
+              </select>
+              <select
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                aria-label="Inquiry Topic"
+                className="min-h-10 rounded-xl border border-navy/15 bg-studio-bright px-3.5 text-sm text-navy focus:border-navy focus:outline-none"
+              >
+                {INQUIRY_TOPICS.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+              <textarea
+                required
+                minLength={5}
+                rows={2}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Write your message, idea, or club question..."
+                aria-label="Message"
+                className="min-h-16 flex-1 rounded-xl border border-navy/15 bg-studio-bright px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-ink/70 focus:border-navy focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-navy px-6 text-xs font-bold text-photon transition-colors hover:bg-phase-r disabled:opacity-60 touch-manipulation"
+              >
+                <Send className="size-3.5" aria-hidden="true" />
+                <span>{submitting ? "Sending..." : "Send Message"}</span>
+              </button>
+            </div>
+
+            {inquiryState ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className={cn(
+                  "mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium",
+                  inquiryState.kind === "ok"
+                    ? "border-emerald-600/25 bg-emerald-50 text-emerald-900"
+                    : "border-amber-600/25 bg-amber-50 text-amber-900"
+                )}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{inquiryState.text}</span>
+                </span>
+                {inquiryState.kind !== "ok" ? (
+                  <a
+                    href={mailtoFallbackHref}
+                    className="inline-flex items-center gap-1 font-mono font-bold text-navy underline underline-offset-4"
+                  >
+                    <Mail className="size-3.5" aria-hidden="true" />
+                    <span>Open Email App</span>
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </form>
+        </motion.div>
       </div>
     </section>
   );
