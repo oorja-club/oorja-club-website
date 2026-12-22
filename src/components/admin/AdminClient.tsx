@@ -72,6 +72,7 @@ export function AdminClient() {
   const [serverUrlInput, setServerUrlInput] = useState("");
   const [backendOnline, setBackendOnline] = useState(false);
   const [checkingServer, setCheckingServer] = useState(true);
+  const [backendSupportsV2, setBackendSupportsV2] = useState(true);
   const [authConfigured, setAuthConfigured] = useState(false);
   const [authToken, setAuthToken] = useState("");
   const [offlineUnlocked, setOfflineUnlocked] = useState(false);
@@ -115,7 +116,16 @@ export function AdminClient() {
           signal: controller.signal,
           cache: "no-store",
         }).then((r) => r.json())) as { configured?: boolean };
+        const contentCheck = await fetch(`${clean}/api/content`, {
+          signal: controller.signal,
+          cache: "no-store",
+        })
+          .then((r) => r.json())
+          .catch(() => null) as { announcements?: unknown } | null;
         setBackendOnline(true);
+        setBackendSupportsV2(
+          Boolean(contentCheck && Array.isArray(contentCheck.announcements))
+        );
         setAuthConfigured(Boolean(status.configured));
         setApiUrl(clean);
       } catch {
@@ -709,6 +719,25 @@ export function AdminClient() {
 
         {/* Workspace Canvas */}
         <div className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">
+          {backendOnline && !backendSupportsV2 ? (
+            <div
+              role="status"
+              className="mb-5 rounded-xl border border-amber-500/40 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950"
+            >
+              <strong>Backend update needed on Render:</strong>{" "}
+              <code>{activeApi}</code> is currently running an older API build without
+              Announcements &amp; PDF upload endpoints. Open your{" "}
+              <a
+                href="https://dashboard.render.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline"
+              >
+                Render Dashboard
+              </a>{" "}
+              and trigger <strong>Manual Deploy → Deploy latest commit</strong> (or re-enable Auto-Deploy) to activate all CMS features live.
+            </div>
+          ) : null}
           {toast ? (
             <div
               role="status"

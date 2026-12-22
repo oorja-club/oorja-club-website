@@ -57,7 +57,6 @@ export async function uploadImageAsset({
         headers: {
           Authorization: `Bearer ${authToken}`,
           "Content-Type": file.type,
-          "X-Upload-Filename": file.name,
         },
         body: file,
       }
@@ -114,7 +113,6 @@ export async function uploadPdfAsset({
       headers: {
         Authorization: `Bearer ${authToken}`,
         "Content-Type": "application/pdf",
-        "X-Upload-Filename": file.name,
       },
       body: file,
     }
