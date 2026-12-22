@@ -10,10 +10,12 @@ import {
 } from "react";
 import { DEFAULT_CLUB_DATA } from "@/content/defaultData";
 import { withBasePath } from "@/lib/assets";
+import { normalizeClubBundle } from "@/lib/clubDataNormalize";
 import type { ClubDataBundle } from "@/types/domain";
 
 const PREVIEW_STORAGE_KEY = "oorja_admin_preview_draft";
 const BACKEND_URL_STORAGE_KEY = "oorja_backend_api_url";
+const SYNC_CHANNEL_NAME = "oorja-data-sync";
 
 export type DataSourceMode = "static" | "api" | "preview";
 
@@ -22,6 +24,7 @@ interface ClubDataContextValue {
   source: DataSourceMode;
   apiUrl: string;
   setApiUrl: (url: string) => void;
+  applyLiveBundle: (next: ClubDataBundle) => void;
   refreshData: () => Promise<void>;
   savePreviewDraft: (next: ClubDataBundle) => void;
   clearPreviewDraft: () => void;
@@ -32,6 +35,7 @@ const ClubDataContext = createContext<ClubDataContextValue>({
   source: "static",
   apiUrl: "",
   setApiUrl: () => {},
+  applyLiveBundle: () => {},
   refreshData: async () => {},
   savePreviewDraft: () => {},
   clearPreviewDraft: () => {},
@@ -59,10 +63,31 @@ export function resolveAssetUrl(src: string | undefined, apiUrl: string): string
   if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("data:")) {
     return src;
   }
-  if (src.startsWith("/uploads/") && apiUrl) {
-    return `${apiUrl}${src}`;
+  if (src.startsWith("/uploads/")) {
+    const base = apiUrl || resolveDefaultApiUrl();
+    return base ? `${base}${src}` : src;
   }
   return withBasePath(src);
+}
+
+export function resolveDownloadUrl(src: string | undefined, apiUrl: string): string | undefined {
+  const resolved = resolveAssetUrl(src, apiUrl);
+  if (!resolved) return undefined;
+  if (src?.startsWith("/uploads/")) {
+    return resolved.includes("?") ? `${resolved}&download=1` : `${resolved}?download=1`;
+  }
+  return resolved;
+}
+
+function broadcastDataChange() {
+  if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") return;
+  try {
+    const ch = new BroadcastChannel(SYNC_CHANNEL_NAME);
+    ch.postMessage({ type: "refresh", ts: Date.now() });
+    ch.close();
+  } catch {
+    // Ignore channel errors on unsupported environments
+  }
 }
 
 export function ClubDataProvider({ children }: { children: ReactNode }) {
@@ -79,16 +104,23 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const applyLiveBundle = useCallback((next: ClubDataBundle) => {
+    const normalized = normalizeClubBundle(next, DEFAULT_CLUB_DATA);
+    setData(normalized);
+    setSource("api");
+    broadcastDataChange();
+  }, []);
+
   const refreshData = useCallback(async () => {
     if (typeof window === "undefined") return;
 
-    // 1. Admin local preview draft takes highest priority for instant testing
+    // 1. Admin local preview draft takes highest priority when testing unpublished changes
     try {
       const previewRaw = window.localStorage.getItem(PREVIEW_STORAGE_KEY);
       if (previewRaw) {
-        const parsed = JSON.parse(previewRaw) as ClubDataBundle;
+        const parsed = JSON.parse(previewRaw) as Partial<ClubDataBundle>;
         if (parsed?.siteConfig && Array.isArray(parsed?.members)) {
-          setData(parsed);
+          setData(normalizeClubBundle(parsed, DEFAULT_CLUB_DATA));
           setSource("preview");
           return;
         }
@@ -97,8 +129,8 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
       window.localStorage.removeItem(PREVIEW_STORAGE_KEY);
     }
 
-    // 2 & 3. Fetch fresh static JSON immediately alongside the live REST API
-    // (45s API budget allows Render free-tier cold starts to resolve without delaying initial UI)
+    // 2 & 3. Fetch static JSON immediately alongside live REST API concurrently
+    // (45s API budget allows Render free-tier cold starts to complete cleanly)
     const targetApi = resolveDefaultApiUrl();
     setApiUrlState(targetApi);
 
@@ -110,9 +142,9 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
           cache: "no-store",
         });
         if (res.ok && !apiSettled) {
-          const fresh = (await res.json()) as ClubDataBundle;
+          const fresh = (await res.json()) as Partial<ClubDataBundle>;
           if (!apiSettled && fresh?.siteConfig && Array.isArray(fresh?.members)) {
-            setData(fresh);
+            setData(normalizeClubBundle(fresh, DEFAULT_CLUB_DATA));
             setSource("static");
           }
         }
@@ -131,10 +163,10 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
           cache: "no-store",
         });
         if (res.ok) {
-          const payload = (await res.json()) as ClubDataBundle;
+          const payload = (await res.json()) as Partial<ClubDataBundle>;
           if (payload?.siteConfig && Array.isArray(payload?.members)) {
             apiSettled = true;
-            setData(payload);
+            setData(normalizeClubBundle(payload, DEFAULT_CLUB_DATA));
             setSource("api");
           }
         }
@@ -152,21 +184,48 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
     const id = window.setTimeout(() => {
       void refreshData();
     }, 0);
-    return () => window.clearTimeout(id);
+
+    let ch: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      try {
+        ch = new BroadcastChannel(SYNC_CHANNEL_NAME);
+        ch.addEventListener("message", () => {
+          void refreshData();
+        });
+      } catch {
+        ch = null;
+      }
+    }
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void refreshData();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.clearTimeout(id);
+      document.removeEventListener("visibilitychange", onVisibility);
+      ch?.close();
+    };
   }, [refreshData]);
 
   const savePreviewDraft = useCallback((next: ClubDataBundle) => {
-    setData(next);
+    const normalized = normalizeClubBundle(next, DEFAULT_CLUB_DATA);
+    setData(normalized);
     setSource("preview");
     if (typeof window !== "undefined") {
-      window.localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(normalized));
     }
+    broadcastDataChange();
   }, []);
 
   const clearPreviewDraft = useCallback(() => {
     if (typeof window !== "undefined") {
       window.localStorage.removeItem(PREVIEW_STORAGE_KEY);
     }
+    broadcastDataChange();
     void refreshData();
   }, [refreshData]);
 
@@ -177,6 +236,7 @@ export function ClubDataProvider({ children }: { children: ReactNode }) {
         source,
         apiUrl,
         setApiUrl,
+        applyLiveBundle,
         refreshData,
         savePreviewDraft,
         clearPreviewDraft,

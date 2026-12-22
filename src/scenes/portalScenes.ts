@@ -113,13 +113,23 @@ export function createPortalScenes(
     scene,
     camera,
     update: (time, p, px, py) => {
-      const spread = remapRange(p, 0.45, 0.96, 0, 1.85, true);
+      const spread = remapRange(p, 0.45, 0.96, 0, 1.55, true);
+      const compactMobile = camera.aspect < 1.7;
+      const mobilePositions = [
+        { x: -1.6, y: 0.92 },
+        { x: 1.6, y: 0.92 },
+        { x: -1.6, y: -0.92 },
+        { x: 1.6, y: -0.92 },
+      ];
       discs.forEach(({ mesh, base }, i) => {
-        const dir = i < 2 ? -1 : 1;
-        mesh.position.x = base.x + dir * spread * (0.48 + Math.abs(base.x) * 0.28);
+        const home = compactMobile ? mobilePositions[i] : { x: base.x, y: base.y };
+        const dir = compactMobile ? (i % 2 === 0 ? -1 : 1) : i < 2 ? -1 : 1;
+        const scale = compactMobile ? 0.72 : 1;
+        mesh.scale.setScalar(scale);
+        mesh.position.x = home.x + dir * spread * (compactMobile ? 0.36 : 0.42 + Math.abs(base.x) * 0.24);
         mesh.position.y =
-          base.y + Math.sin(time * 1.15 + i * 1.4) * 0.08 + spread * 0.55;
-        mesh.position.z = spread * (i % 2 === 0 ? 1.1 : -0.6);
+          home.y + Math.sin(time * 1.15 + i * 1.4) * 0.07 + spread * (compactMobile ? 0.24 : 0.45);
+        mesh.position.z = spread * (i % 2 === 0 ? 0.85 : -0.45);
         mesh.rotation.x =
           base.rx + py * 0.24 + Math.sin(time * 0.9 + i) * 0.08 + spread * 0.35;
         mesh.rotation.y =

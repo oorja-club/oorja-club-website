@@ -1,5 +1,6 @@
 import { PortalStageClient } from "@/engine/PortalStageClient";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { AnnouncementsSection } from "@/components/sections/AnnouncementsSection";
 import { AchievementsSection } from "@/components/sections/AchievementsSection";
 import { MagazineSection } from "@/components/sections/MagazineSection";
 import { CoreTeamSection } from "@/components/sections/CoreTeamSection";
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <PortalStageClient />
       <HeroSection />
+      <AnnouncementsSection />
       <AchievementsSection />
       <MagazineSection />
       <CoreTeamSection />

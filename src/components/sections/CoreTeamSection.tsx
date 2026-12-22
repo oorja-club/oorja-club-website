@@ -1,33 +1,17 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { Compass } from "lucide-react";
 import { useClubData } from "@/context/ClubDataContext";
 import { MemberProfileCard } from "@/components/cards/MemberProfileCard";
-import {
-  OORJA_EASE,
-  OORJA_VIEWPORT,
-  RevealHeaderBlock,
-} from "@/components/motion/MotionPrimitives";
+import { RevealHeaderBlock } from "@/components/motion/MotionPrimitives";
 
 export function CoreTeamSection() {
-  const prefersReduced = useReducedMotion();
   const { data } = useClubData();
+  const sectionMeta = data.siteConfig.sections?.coreTeam;
   const mentors = data.mentors;
   const coreTeam = data.members.filter((m) => m.tier === "core");
 
-  const reveal = (index: number) =>
-    prefersReduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16, scale: 0.985 },
-          whileInView: { opacity: 1, y: 0, scale: 1 },
-          viewport: OORJA_VIEWPORT,
-          transition: {
-            duration: 0.42,
-            delay: Math.min(index * 0.05, 0.24),
-            ease: OORJA_EASE,
-          },
-        };
+  if (sectionMeta && sectionMeta.visible === false) return null;
 
   return (
     <section
@@ -40,19 +24,20 @@ export function CoreTeamSection() {
           className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end"
           dividerClassName="mt-6 h-px bg-navy/12 sm:mt-8"
         >
-          <div className="max-w-2xl space-y-2 sm:space-y-3">
-            <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-r tabular-nums">
-              03 // FACULTY MENTORS &amp; CORE TEAM
-            </p>
+          <div className="max-w-2xl space-y-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-3 py-1 font-mono text-[11px] font-bold text-phase-r">
+              <Compass className="size-3.5" aria-hidden="true" />
+              <span>MENTORS &amp; CORE TEAM</span>
+            </div>
             <h2
               id="core-team-heading"
               className="font-display text-2xl font-extrabold tracking-tight text-navy text-balance sm:text-4xl lg:text-5xl"
             >
-              Leadership Guiding Oorja
+              {sectionMeta?.heading || "Leadership Guiding Oorja"}
             </h2>
             <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-base lg:text-lg">
-              Faculty guidance alongside OORJA &apos;27 and founding presidential
-              leadership, editable live from the Admin Panel.
+              {sectionMeta?.subtitle ||
+                "Faculty mentors guiding OORJA ’27 student leads and founding presidential advisory."}
             </p>
           </div>
 
@@ -69,9 +54,8 @@ export function CoreTeamSection() {
         {/* Clean Faculty Mentors Row */}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
           {mentors.map((mentor, idx) => (
-            <motion.div
+            <div
               key={mentor.id}
-              {...reveal(idx)}
               className={
                 mentors.length === 3 && idx === 2 ? "sm:col-span-2 md:col-span-1" : ""
               }
@@ -93,16 +77,16 @@ export function CoreTeamSection() {
                   aria-hidden="true"
                 />
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Core Team Cards */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {coreTeam.map((member, idx) => (
-            <motion.div key={member.id} {...reveal(idx + 3)} className="h-full">
+          {coreTeam.map((member) => (
+            <div key={member.id} className="h-full">
               <MemberProfileCard member={member} surface="light" />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

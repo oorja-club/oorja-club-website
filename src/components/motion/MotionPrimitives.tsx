@@ -11,7 +11,7 @@ export const OORJA_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const OORJA_VIEWPORT = {
   once: true,
-  amount: 0.14 as const,
+  amount: "some" as const,
 };
 
 /**
@@ -88,7 +88,8 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Orchestrated staggered scroll-reveal wrapper for cards & grid panels.
+ * Scroll-responsive card container that always defaults to visible (opacity 1)
+ * so fast anchor jumps never leave content stuck hidden.
  */
 export function RevealCard({
   index = 0,
@@ -107,12 +108,12 @@ export function RevealCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={OORJA_VIEWPORT}
       transition={{
-        duration: 0.48,
-        delay: Math.min(index * 0.06, 0.28),
+        duration: 0.42,
+        delay: Math.min(index * 0.04, 0.16),
         ease: OORJA_EASE,
       }}
       className={className}
@@ -123,7 +124,8 @@ export function RevealCard({
 }
 
 /**
- * Staggered entrance header for showcase sections with expanding divider hairline.
+ * Section header wrapper starting from an already-visible state (`opacity: 1`),
+ * paired with a compositor divider rule reveal.
  */
 export function RevealHeaderBlock({
   children,
@@ -144,10 +146,10 @@ export function RevealHeaderBlock({
         <div className={className}>{children}</div>
       ) : (
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 10 }}
+          whileInView={{ y: 0 }}
           viewport={OORJA_VIEWPORT}
-          transition={{ duration: 0.46, ease: OORJA_EASE }}
+          transition={{ duration: 0.4, ease: OORJA_EASE }}
           className={className}
         >
           {children}
@@ -158,10 +160,10 @@ export function RevealHeaderBlock({
           <div className={dividerClassName} aria-hidden="true" />
         ) : (
           <motion.div
-            initial={{ scaleX: 0 }}
+            initial={{ scaleX: 0.25 }}
             whileInView={{ scaleX: 1 }}
             viewport={OORJA_VIEWPORT}
-            transition={{ duration: 0.58, delay: 0.08, ease: OORJA_EASE }}
+            transition={{ duration: 0.5, delay: 0.04, ease: OORJA_EASE }}
             style={{ transformOrigin: "left center" }}
             className={dividerClassName}
             aria-hidden="true"

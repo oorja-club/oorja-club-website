@@ -18,6 +18,8 @@ import {
   remapRange,
   smoothstep,
 } from "../src/engine/scrollMath.ts";
+import { DEFAULT_CLUB_DATA } from "../src/content/defaultData.ts";
+import { normalizeClubBundle } from "../src/lib/clubDataNormalize.ts";
 import { withBasePath } from "../src/lib/assets.ts";
 
 test("Club config exposes verified @oorjaclub.bitp metadata", () => {
@@ -25,6 +27,22 @@ test("Club config exposes verified @oorjaclub.bitp metadata", () => {
   assert.ok(CLUB_CONFIG.email.includes("@"));
   assert.ok(CLUB_CONFIG.instagramUrl.includes("oorjaclub.bitp"));
   assert.ok(CLUB_CONFIG.bio.length > 20);
+  assert.ok(CLUB_CONFIG.sections?.announcements.visible === true);
+  assert.ok(DEFAULT_CLUB_DATA.announcements.length >= 1);
+});
+
+test("normalizeClubBundle safely upgrades partial legacy bundles", () => {
+  const legacy = {
+    siteConfig: { ...CLUB_CONFIG, sections: undefined },
+    batches: CLUB_BATCHES_LIST,
+    achievements: ACHIEVEMENTS_LIST,
+    magazine: { edition: MAGAZINE_EDITION, highlights: MAGAZINE_HIGHLIGHTS },
+    mentors: CLUB_MENTORS,
+    members: ALL_MEMBERS_PROFILES,
+  };
+  const upgraded = normalizeClubBundle(legacy, DEFAULT_CLUB_DATA);
+  assert.equal(upgraded.siteConfig.sections?.magazine.visible, true);
+  assert.ok(upgraded.announcements.length >= 1);
 });
 
 test("Showcase section data slices maintain valid batch and wing structure", () => {

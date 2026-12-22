@@ -13,12 +13,13 @@ import {
 } from "./auth.mjs";
 import { OorjaStore } from "./store.mjs";
 
-const ALLOWED_IMAGE_MIMES = new Map([
+const ALLOWED_UPLOAD_MIMES = new Map([
   ["image/png", ".png"],
   ["image/jpeg", ".jpg"],
   ["image/jpg", ".jpg"],
   ["image/webp", ".webp"],
   ["image/gif", ".gif"],
+  ["application/pdf", ".pdf"],
 ]);
 
 const EXT_TO_MIME = {
@@ -27,9 +28,13 @@ const EXT_TO_MIME = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".gif": "image/gif",
+  ".pdf": "application/pdf",
 };
 
-function parseJsonBody(req, maxBytes = 512 * 1024) {
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_PDF_BYTES = 25 * 1024 * 1024;
+
+function readRequestBuffer(req, maxBytes) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
@@ -42,19 +47,19 @@ function parseJsonBody(req, maxBytes = 512 * 1024) {
       }
       chunks.push(chunk);
     });
-    req.on("end", () => {
-      if (total === 0) {
-        resolve({});
-        return;
-      }
-      try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
-      } catch {
-        reject(Object.assign(new Error("Invalid JSON body"), { statusCode: 400 }));
-      }
-    });
+    req.on("end", () => resolve(Buffer.concat(chunks)));
     req.on("error", reject);
   });
+}
+
+async function parseJsonBody(req, maxBytes = 1024 * 1024) {
+  const buf = await readRequestBuffer(req, maxBytes);
+  if (buf.length === 0) return {};
+  try {
+    return JSON.parse(buf.toString("utf8"));
+  } catch {
+    throw Object.assign(new Error("Invalid JSON body"), { statusCode: 400 });
+  }
 }
 
 function sendJson(res, status, data, corsOrigin) {
@@ -65,7 +70,8 @@ function sendJson(res, status, data, corsOrigin) {
   };
   if (corsOrigin) {
     headers["Access-Control-Allow-Origin"] = corsOrigin;
-    headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
+    headers["Access-Control-Allow-Headers"] =
+      "Content-Type, Authorization, X-Upload-Filename";
     headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
     headers["Vary"] = "Origin";
   }
@@ -87,6 +93,16 @@ function resolveCorsOrigin(originHeader, allowedOrigins, allowVercelPreviews) {
     return originHeader;
   }
   return "";
+}
+
+function sanitizeUploadBase(rawName, fallback = "asset") {
+  const stripped = String(rawName || fallback)
+    .replace(/\.[^.]+$/, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  return stripped || fallback;
 }
 
 export function createBackendServer({
@@ -143,7 +159,8 @@ export function createBackendServer({
     if (req.method === "OPTIONS") {
       res.writeHead(204, {
         "Access-Control-Allow-Origin": corsOrigin || "*",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization",
+        "Access-Control-Allow-Headers":
+          "Content-Type, Authorization, X-Upload-Filename",
         "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
         "Access-Control-Max-Age": "86400",
       });
@@ -152,9 +169,9 @@ export function createBackendServer({
     }
 
     try {
-      // Static serve uploaded files safely
+      // Static serve uploaded images & magazine PDFs with byte-range support
       if (req.method === "GET" && pathname.startsWith("/uploads/")) {
-        const filename = path.basename(pathname);
+        const filename = path.basename(decodeURIComponent(pathname));
         if (!filename || filename === ".gitkeep") {
           sendJson(res, 404, { error: "Not found" }, corsOrigin);
           return;
@@ -168,10 +185,40 @@ export function createBackendServer({
           return;
         }
         const ext = path.extname(resolved).toLowerCase();
-        res.writeHead(200, {
-          "Content-Type": EXT_TO_MIME[ext] || "application/octet-stream",
+        const mime = EXT_TO_MIME[ext] || "application/octet-stream";
+        const stat = fs.statSync(resolved);
+        const forceDownload = reqUrl.searchParams.get("download") === "1";
+        const disposition = `${forceDownload ? "attachment" : "inline"}; filename="${filename.replace(/"/g, "")}"`;
+
+        const baseHeaders = {
+          "Content-Type": mime,
+          "Accept-Ranges": "bytes",
           "Cache-Control": "public, max-age=31536000, immutable",
           "Access-Control-Allow-Origin": corsOrigin || "*",
+          ...(ext === ".pdf" || forceDownload
+            ? { "Content-Disposition": disposition }
+            : {}),
+        };
+
+        const rangeHeader = req.headers.range;
+        if (rangeHeader && /^bytes=\d*-\d*$/.test(rangeHeader)) {
+          const [rawStart, rawEnd] = rangeHeader.replace("bytes=", "").split("-");
+          const start = rawStart ? Number(rawStart) : 0;
+          const end = rawEnd ? Math.min(Number(rawEnd), stat.size - 1) : stat.size - 1;
+          if (start >= 0 && end >= start && end < stat.size) {
+            res.writeHead(206, {
+              ...baseHeaders,
+              "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+              "Content-Length": end - start + 1,
+            });
+            fs.createReadStream(resolved, { start, end }).pipe(res);
+            return;
+          }
+        }
+
+        res.writeHead(200, {
+          ...baseHeaders,
+          "Content-Length": stat.size,
         });
         fs.createReadStream(resolved).pipe(res);
         return;
@@ -278,6 +325,22 @@ export function createBackendServer({
         return;
       }
 
+      if (req.method === "GET" && pathname === "/api/announcements") {
+        const bundle = store.getBundle();
+        const includeHidden = reqUrl.searchParams.get("all") === "1";
+        const announcements = includeHidden
+          ? bundle.announcements
+          : bundle.announcements.filter((a) => a.active !== false);
+        sendJson(res, 200, { announcements }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "GET" && pathname === "/api/magazine") {
+        const bundle = store.getBundle();
+        sendJson(res, 200, { magazine: bundle.magazine }, corsOrigin);
+        return;
+      }
+
       if (req.method === "GET" && pathname === "/api/content") {
         const bundle = store.getBundle();
         const batchFilter = reqUrl.searchParams.get("batch");
@@ -336,7 +399,7 @@ export function createBackendServer({
       }
 
       if (req.method === "PUT" && pathname === "/api/content") {
-        const body = await parseJsonBody(req, 1024 * 1024);
+        const body = await parseJsonBody(req, 2 * 1024 * 1024);
         const updated = store.replaceBundle(body);
         sendJson(res, 200, updated, corsOrigin);
         return;
@@ -346,6 +409,37 @@ export function createBackendServer({
         const body = await parseJsonBody(req);
         const siteConfig = store.updateSiteConfig(body);
         sendJson(res, 200, { siteConfig }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "PUT" && pathname === "/api/content/announcements") {
+        const body = await parseJsonBody(req);
+        const announcements = store.replaceAnnouncements(
+          Array.isArray(body) ? body : body.announcements || []
+        );
+        sendJson(res, 200, { announcements }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "POST" && pathname === "/api/content/announcements") {
+        const body = await parseJsonBody(req);
+        const announcement = store.upsertAnnouncement(body);
+        sendJson(res, 201, { announcement }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "PUT" && pathname.startsWith("/api/content/announcements/")) {
+        const id = decodeURIComponent(pathname.slice("/api/content/announcements/".length));
+        const body = await parseJsonBody(req);
+        const announcement = store.upsertAnnouncement({ ...body, id });
+        sendJson(res, 200, { announcement }, corsOrigin);
+        return;
+      }
+
+      if (req.method === "DELETE" && pathname.startsWith("/api/content/announcements/")) {
+        const id = decodeURIComponent(pathname.slice("/api/content/announcements/".length));
+        const out = store.deleteAnnouncement(id);
+        sendJson(res, out.deleted ? 200 : 404, out, corsOrigin);
         return;
       }
 
@@ -443,7 +537,12 @@ export function createBackendServer({
         const id = decodeURIComponent(pathname.slice("/api/inquiries/".length));
         const body = await parseJsonBody(req);
         const updated = store.updateInquiryStatus(id, body.status);
-        sendJson(res, updated ? 200 : 404, updated ? { inquiry: updated } : { error: "Not found" }, corsOrigin);
+        sendJson(
+          res,
+          updated ? 200 : 404,
+          updated ? { inquiry: updated } : { error: "Not found" },
+          corsOrigin
+        );
         return;
       }
 
@@ -454,37 +553,94 @@ export function createBackendServer({
         return;
       }
 
+      // Supports raw binary uploads (image/* or application/pdf up to 25MB) AND JSON dataUrl payloads
       if (req.method === "POST" && pathname === "/api/upload") {
-        const body = await parseJsonBody(req, 5 * 1024 * 1024);
-        const dataUrl = String(body.dataUrl || "");
-        const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-        if (!match) {
-          sendJson(res, 400, { error: "Unsupported or invalid image payload." }, corsOrigin);
-          return;
-        }
-        const mime = match[1].toLowerCase();
-        const ext = ALLOWED_IMAGE_MIMES.get(mime);
-        if (!ext) {
-          sendJson(
-            res,
-            400,
-            { error: "Only PNG, JPG, WebP, or GIF image uploads are supported." },
-            corsOrigin
+        const contentType = String(req.headers["content-type"] || "")
+          .split(";")[0]
+          .trim()
+          .toLowerCase();
+
+        let mime = "";
+        let ext = "";
+        let buffer = null;
+        let requestedName =
+          reqUrl.searchParams.get("filename") ||
+          String(req.headers["x-upload-filename"] || "asset");
+
+        if (ALLOWED_UPLOAD_MIMES.has(contentType)) {
+          mime = contentType;
+          ext = ALLOWED_UPLOAD_MIMES.get(mime);
+          const maxAllowed = mime === "application/pdf" ? MAX_PDF_BYTES : MAX_IMAGE_BYTES;
+          buffer = await readRequestBuffer(req, maxAllowed);
+          if (buffer.length === 0) {
+            sendJson(res, 400, { error: "Uploaded file is empty." }, corsOrigin);
+            return;
+          }
+          if (mime === "application/pdf" && !buffer.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
+            sendJson(res, 400, { error: "Uploaded file is not a valid PDF document." }, corsOrigin);
+            return;
+          }
+        } else {
+          const body = await parseJsonBody(req, 16 * 1024 * 1024);
+          requestedName = String(body.filename || requestedName);
+          const dataUrl = String(body.dataUrl || "");
+          const match = dataUrl.match(
+            /^data:((?:image|application)\/[a-zA-Z0-9+.-]+);base64,(.+)$/
           );
-          return;
+          if (!match) {
+            sendJson(
+              res,
+              400,
+              { error: "Unsupported or invalid upload payload." },
+              corsOrigin
+            );
+            return;
+          }
+          mime = match[1].toLowerCase();
+          ext = ALLOWED_UPLOAD_MIMES.get(mime);
+          if (!ext) {
+            sendJson(
+              res,
+              400,
+              { error: "Only PNG, JPG, WebP, GIF, or PDF uploads are supported." },
+              corsOrigin
+            );
+            return;
+          }
+          buffer = Buffer.from(match[2], "base64");
+          const maxAllowed = mime === "application/pdf" ? MAX_PDF_BYTES : MAX_IMAGE_BYTES;
+          if (buffer.length > maxAllowed) {
+            sendJson(
+              res,
+              413,
+              { error: `Uploaded file exceeds ${Math.round(maxAllowed / (1024 * 1024))}MB limit.` },
+              corsOrigin
+            );
+            return;
+          }
+          if (mime === "application/pdf" && !buffer.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
+            sendJson(res, 400, { error: "Uploaded file is not a valid PDF document." }, corsOrigin);
+            return;
+          }
         }
-        const buffer = Buffer.from(match[2], "base64");
-        if (buffer.length > 4 * 1024 * 1024) {
-          sendJson(res, 413, { error: "Uploaded image exceeds 4MB limit." }, corsOrigin);
-          return;
-        }
-        const safeBase = String(body.filename || "photo")
-          .toLowerCase()
-          .replace(/[^a-z0-9_-]/g, "-")
-          .slice(0, 32);
+
+        const safeBase = sanitizeUploadBase(
+          requestedName,
+          ext === ".pdf" ? "spark-issue" : "asset"
+        );
         const fileName = `${safeBase}-${crypto.randomUUID().slice(0, 8)}${ext}`;
         fs.writeFileSync(path.join(uploadsDir, fileName), buffer);
-        sendJson(res, 201, { url: `/uploads/${fileName}`, filename: fileName }, corsOrigin);
+        sendJson(
+          res,
+          201,
+          {
+            url: `/uploads/${fileName}`,
+            filename: fileName,
+            mime,
+            sizeBytes: buffer.length,
+          },
+          corsOrigin
+        );
         return;
       }
 

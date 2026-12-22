@@ -129,7 +129,7 @@ test("Backend server enforces auth, cascades batch renames, supports CRUD and up
     });
     assert.equal(renameRes.status, 200);
 
-    // 5. Image upload & static fetch
+    // 5. Image upload & raw binary Magazine PDF upload + range/download streaming
     const uploadRes = await fetch(`${baseUrl}/api/upload`, {
       method: "POST",
       headers: authHeaders,
@@ -145,6 +145,116 @@ test("Backend server enforces auth, cascades batch renames, supports CRUD and up
     const uploadedFile = await fetch(`${baseUrl}${uploadUrl}`);
     assert.equal(uploadedFile.status, 200);
     assert.equal(uploadedFile.headers.get("content-type"), "image/png");
+
+    // Reject non-PDF spoofed with application/pdf
+    const fakePdfRes = await fetch(`${baseUrl}/api/upload?filename=bad.pdf`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/pdf",
+      },
+      body: Buffer.from("NOT_A_PDF_HEADER"),
+    });
+    assert.equal(fakePdfRes.status, 400);
+
+    const samplePdfBytes = Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n");
+    const pdfUploadRes = await fetch(`${baseUrl}/api/upload?filename=spark-vol-1.pdf`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/pdf",
+      },
+      body: samplePdfBytes,
+    });
+    assert.equal(pdfUploadRes.status, 201);
+    const pdfPayload = await pdfUploadRes.json();
+    assert.ok(pdfPayload.url.endsWith(".pdf"));
+    assert.equal(pdfPayload.sizeBytes, samplePdfBytes.length);
+
+    const pdfInline = await fetch(`${baseUrl}${pdfPayload.url}`);
+    assert.equal(pdfInline.status, 200);
+    assert.equal(pdfInline.headers.get("content-type"), "application/pdf");
+    assert.match(pdfInline.headers.get("content-disposition") || "", /^inline;/);
+
+    const pdfRange = await fetch(`${baseUrl}${pdfPayload.url}`, {
+      headers: { Range: "bytes=0-4" },
+    });
+    assert.equal(pdfRange.status, 206);
+    assert.equal(await pdfRange.text(), "%PDF-");
+
+    const pdfDownload = await fetch(`${baseUrl}${pdfPayload.url}?download=1`);
+    assert.equal(pdfDownload.status, 200);
+    assert.match(pdfDownload.headers.get("content-disposition") || "", /^attachment;/);
+
+    const magSaveRes = await fetch(`${baseUrl}/api/content/magazine`, {
+      method: "PUT",
+      headers: authHeaders,
+      body: JSON.stringify({
+        edition: {
+          pdfUrl: pdfPayload.url,
+          pdfName: "SPARK-Volume-1.pdf",
+          pdfSizeBytes: pdfPayload.sizeBytes,
+        },
+      }),
+    });
+    assert.equal(magSaveRes.status, 200);
+
+    // 5b. Announcements CRUD + section visibility update
+    const createAnnRes = await fetch(`${baseUrl}/api/content/announcements`, {
+      method: "POST",
+      headers: authHeaders,
+      body: JSON.stringify({
+        title: "SPARK Hackathon Registration Live",
+        summary: "Submit team details by Friday.",
+        category: "Event",
+        dateLabel: "FRIDAY",
+        ctaLabel: "Apply",
+        ctaUrl: "#connect",
+        pinned: true,
+        active: true,
+        tone: "red",
+      }),
+    });
+    assert.equal(createAnnRes.status, 201);
+    const createdAnn = (await createAnnRes.json()).announcement;
+
+    const updAnnRes = await fetch(`${baseUrl}/api/content/announcements/${createdAnn.id}`, {
+      method: "PUT",
+      headers: authHeaders,
+      body: JSON.stringify({ title: "SPARK Hackathon Registration Extended" }),
+    });
+    assert.equal(updAnnRes.status, 200);
+
+    const siteSecRes = await fetch(`${baseUrl}/api/content/site`, {
+      method: "PUT",
+      headers: authHeaders,
+      body: JSON.stringify({
+        sections: {
+          announcements: {
+            visible: false,
+            heading: "Custom Notices Heading",
+            subtitle: "Updated subtitle",
+          },
+        },
+      }),
+    });
+    assert.equal(siteSecRes.status, 200);
+
+    const checkAnn = await fetch(`${baseUrl}/api/content`).then((r) => r.json());
+    assert.equal(checkAnn.magazine.edition.pdfUrl, pdfPayload.url);
+    assert.equal(checkAnn.siteConfig.sections.announcements.visible, false);
+    assert.equal(checkAnn.siteConfig.sections.announcements.heading, "Custom Notices Heading");
+    assert.ok(
+      (checkAnn.announcements as Array<{ title: string }>).some(
+        (a) => a.title === "SPARK Hackathon Registration Extended"
+      )
+    );
+
+    const delAnnRes = await fetch(`${baseUrl}/api/content/announcements/${createdAnn.id}`, {
+      method: "DELETE",
+      headers: authHeaders,
+    });
+    assert.equal(delAnnRes.status, 200);
 
     // 6. Verify content reflects batch rename cascade & filter query
     const filtered = await fetch(

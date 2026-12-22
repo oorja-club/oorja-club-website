@@ -133,7 +133,7 @@ export function PortalStage() {
 
         const aspect = rect.width / rect.height;
         entry.camera.aspect = aspect;
-        entry.camera.position.z = aspect < 1.8 ? 9.8 : 8.6;
+        entry.camera.position.z = aspect < 1.7 ? 10.6 : 8.6;
         entry.camera.updateProjectionMatrix();
         entry.update(simTime, smoothProgress, smoothPx, smoothPy);
 

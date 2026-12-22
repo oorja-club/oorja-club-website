@@ -12,8 +12,87 @@
     "instagramHandle": "@oorjaclub.bitp",
     "instagramUrl": "https://www.instagram.com/oorjaclub.bitp/",
     "bitPatnaUrl": "https://bitmesra.ac.in/bitpatna",
-    "clubRepoUrl": "https://github.com/oorja-club/oorja-club-website"
+    "clubRepoUrl": "https://github.com/oorja-club/oorja-club-website",
+    "heroPrimaryCtaLabel": "Follow @oorjaclub.bitp",
+    "heroSecondaryCtaLabel": "Contact Oorja",
+    "heroExploreLabel": "Explore Updates & Achievements",
+    "footerBlurb": "BIT Mesra — Patna Off-Campus",
+    "connectPrimaryHeading": "Send a Note to Oorja Team",
+    "connectFormEnabled": true,
+    "sections": {
+      "announcements": {
+        "visible": true,
+        "heading": "Announcements & Campus Notices",
+        "subtitle": "Live updates, induction openings, workshop schedules, and official notices published by the Oorja team."
+      },
+      "achievements": {
+        "visible": true,
+        "heading": "Built Around Student Milestones",
+        "subtitle": "Starting from Oorja's formal BIT Patna inauguration with IIC and growing across technical builds, workshops, and campus spotlights."
+      },
+      "magazine": {
+        "visible": true,
+        "heading": "SPARK, Volume 1",
+        "subtitle": "Official Club Magazine — student writing across energy systems, campus builds, design craft, and inaugural launch reflections."
+      },
+      "coreTeam": {
+        "visible": true,
+        "heading": "Leadership Guiding Oorja",
+        "subtitle": "Faculty mentors guiding OORJA ’27 student leadership and all six student wings."
+      },
+      "members": {
+        "visible": true,
+        "heading": "Members Organized by Batch",
+        "subtitle": "Browse Oorja cohorts batch-by-batch, filter by student wing, or search contributors across campus."
+      },
+      "connect": {
+        "visible": true,
+        "heading": "Stay Connected with Oorja",
+        "subtitle": "Follow event drops, send a note to the club desk, contribute to SPARK, or visit us on campus."
+      }
+    }
   },
+  "announcements": [
+    {
+      "id": "ann-oorja-27-inductions",
+      "title": "OORJA ’27 Wing Inductions & Project Calls Open",
+      "summary": "Students across Batch 2K25 and 2K26 interested in Technical & Innovation, Creativity, Editorial, Cultural, or Mentorship tracks can reach out via the campus connect form.",
+      "category": "Recruitment",
+      "dateLabel": "ACTIVE NOW",
+      "ctaLabel": "Apply via Inbox",
+      "ctaUrl": "#connect",
+      "pinned": true,
+      "active": true,
+      "tone": "red",
+      "createdAt": "2026-12-20T09:00:00.000Z"
+    },
+    {
+      "id": "ann-spark-vol-1-archive",
+      "title": "SPARK Volume 1 — Inaugural Publication Spotlight",
+      "summary": "Explore featured articles from SPARK Volume 1 and submit technical essays or visual spreads for the upcoming edition through the club desk.",
+      "category": "Magazine",
+      "dateLabel": "PUBLICATION",
+      "ctaLabel": "Open Magazine",
+      "ctaUrl": "#magazine",
+      "pinned": false,
+      "active": true,
+      "tone": "gold",
+      "createdAt": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "id": "ann-workshop-showcase",
+      "title": "EEE Innovation & Hands-On Hardware Showcase Prep",
+      "summary": "Cross-wing hardware prototypes, simulation demos, and power-electronics mini builds are underway at the BIT Patna campus lab.",
+      "category": "Workshop",
+      "dateLabel": "UPCOMING",
+      "ctaLabel": "View Feed",
+      "ctaUrl": "https://www.instagram.com/oorjaclub.bitp/",
+      "pinned": false,
+      "active": true,
+      "tone": "blue",
+      "createdAt": "2026-12-15T10:30:00.000Z"
+    }
+  ],
   "batches": [
     {
       "id": "batch-2k23",
@@ -56,30 +135,30 @@
       "tone": "red"
     },
     {
-      "id": "innovation-showcase-placeholder",
+      "id": "technical-innovation-track",
       "tag": "MILESTONE 02",
-      "dateBadge": "SLOT READY",
-      "title": "[Achievement Title — Technical Showcase / Award]",
-      "summary": "Placeholder card ready for an engineering competition win, prototype demo day milestone, or campus technical exhibition highlight.",
-      "metric": "Team Recognition · Editable in Admin",
+      "dateBadge": "EEE WING",
+      "title": "Campus Hardware & Energy Showcase Builds",
+      "summary": "Student teams across batches collaborate on power systems demonstrations, microcontroller prototypes, and interactive electrical showcase setups.",
+      "metric": "Technical & Innovation Wing",
       "tone": "gold"
     },
     {
-      "id": "workshop-impact-placeholder",
+      "id": "workshop-sprint-impact",
       "tag": "MILESTONE 03",
-      "dateBadge": "SLOT READY",
-      "title": "[Achievement Title — Workshop & Sprint Impact]",
-      "summary": "Placeholder card ready for participant turnout stats, hands-on workshop sessions, or multi-branch collaborative builds.",
-      "metric": "Student Reach · Editable in Admin",
+      "dateBadge": "CAMPUS LABS",
+      "title": "Hands-On Technical & Design Sprints",
+      "summary": "Peer-led workshops introducing core circuit simulation, CAD/media storytelling, and collaborative campus problem solving.",
+      "metric": "Multi-Batch Engagement",
       "tone": "navy"
     },
     {
-      "id": "community-honor-placeholder",
+      "id": "alumni-mentorship-circle",
       "tag": "MILESTONE 04",
-      "dateBadge": "SLOT READY",
-      "title": "[Achievement Title — Innovation Recognition]",
-      "summary": "Placeholder card ready for inter-college representation, national challenge selection, or alumni mentorship milestone.",
-      "metric": "Campus Honor · Editable in Admin",
+      "dateBadge": "MENTORSHIP",
+      "title": "Faculty & Alumni Advisory Network",
+      "summary": "Structured faculty oversight paired with senior cohort guidance linking BIT Patna students to industry and research perspectives.",
+      "metric": "BIT Patna Chapter",
       "tone": "gold"
     }
   ],
@@ -103,19 +182,19 @@
         "meta": "Editorial Desk · Launch Feature"
       },
       {
-        "id": "mag-tech-placeholder",
+        "id": "mag-tech-column",
         "tag": "FEATURE 02",
-        "badge": "ARTICLE SLOT",
-        "title": "[Featured Technical / Energy Article Title]",
-        "summary": "Placeholder slot for a student-authored deep dive, project breakdown, or clean-energy perspective featured in SPARK.",
-        "meta": "Author Name · Technical Column"
+        "badge": "ENERGY & TECH",
+        "title": "Smart Grids, Clean Energy & Student Engineering",
+        "summary": "Exploring how undergraduate builds in power electronics, embedded telemetry, and sustainable energy translate classroom theory into practice.",
+        "meta": "Technical Column · SPARK Vol. 1"
       },
       {
-        "id": "mag-creative-placeholder",
+        "id": "mag-creative-spread",
         "tag": "FEATURE 03",
-        "badge": "CREATIVE SLOT",
-        "title": "[Student Creativity & Campus Showcase Spread]",
-        "summary": "Placeholder slot for artwork, photography, event recap spreads, or alumni interviews from the Creativity Wing.",
+        "badge": "CREATIVE DESK",
+        "title": "Design Craft, Visual Storytelling & Campus Culture",
+        "summary": "Curated visual spreads, launch ceremony recaps, and creative reflections contributed by Oorja's Creativity and Cultural teams.",
         "meta": "Creativity Wing · Issue Spread"
       }
     ]
@@ -166,94 +245,94 @@
       "tier": "core"
     },
     {
-      "id": "core-vp-placeholder",
-      "name": "[Vice President Name]",
+      "id": "core-vp-seat",
+      "name": "Vice President Seat",
       "initials": "VP",
       "role": "Vice President · Core Lead",
       "wing": "Executive Team",
       "batch": "Batch 2K24",
-      "detail": "Placeholder card for Vice President photo, branch details, and primary club focus.",
+      "detail": "Coordinating internal wing execution, campus scheduling, and institutional liaison.",
       "handle": "Batch 2K24 Core",
       "accent": "blue",
       "tier": "core"
     },
     {
-      "id": "core-tech-placeholder",
-      "name": "[Technical Lead Name]",
+      "id": "core-tech-seat",
+      "name": "Technical Wing Lead",
       "initials": "TI",
       "role": "Technical & Innovation Lead",
       "wing": "Technical & Innovation",
       "batch": "Batch 2K24",
-      "detail": "Placeholder card for Technical Lead leading prototypes, workshops, and hardware showcases.",
+      "detail": "Overseeing prototypes, hardware workshops, and interactive EEE campus demonstrations.",
       "handle": "Batch 2K24 Core",
       "accent": "red",
       "tier": "core"
     },
     {
-      "id": "core-creative-placeholder",
-      "name": "[Creativity Lead Name]",
+      "id": "core-creative-seat",
+      "name": "Creativity Wing Lead",
       "initials": "CR",
       "role": "Creativity & Publication Lead",
       "wing": "Creativity",
       "batch": "Batch 2K24",
-      "detail": "Placeholder card for Creativity Lead overseeing visual design, posters, and SPARK editions.",
+      "detail": "Directing visual identity, SPARK publication design, and campus media campaigns.",
       "handle": "Batch 2K24 Core",
       "accent": "gold",
       "tier": "core"
     },
     {
-      "id": "core-networking-placeholder",
-      "name": "[Mentorship Lead Name]",
+      "id": "core-networking-seat",
+      "name": "Mentorship Wing Lead",
       "initials": "NM",
       "role": "Networking & Mentorship Lead",
       "wing": "Networking & Mentorship",
       "batch": "Batch 2K24",
-      "detail": "Placeholder card for alumni outreach, mentor sessions, and inter-campus relations.",
+      "detail": "Connecting alumni mentors, guest speakers, and inter-department collaborators.",
       "handle": "Batch 2K24 Core",
       "accent": "blue",
       "tier": "core"
     },
     {
       "id": "mem-exec-1",
-      "name": "[Executive Member 01]",
-      "initials": "E1",
+      "name": "Executive Coordinator (2K25)",
+      "initials": "EC",
       "role": "Executive Coordinator",
       "wing": "Executive Team",
       "batch": "Batch 2K25",
-      "detail": "Operations planning, event scheduling, and stage execution across campus.",
+      "detail": "Operations planning, event logistics, and stage coordination across BIT Patna.",
       "handle": "Executive Track",
       "accent": "red",
       "tier": "member"
     },
     {
       "id": "mem-tech-1",
-      "name": "[Innovation Member 01]",
-      "initials": "T1",
-      "role": "Projects & Build Contributor",
+      "name": "Innovation Coordinator (2K25)",
+      "initials": "IC",
+      "role": "Projects & Build Coordinator",
       "wing": "Technical & Innovation",
       "batch": "Batch 2K25",
-      "detail": "Prototyping energy-tech concepts and interactive demonstrations for events.",
+      "detail": "Prototyping energy-tech concepts and interactive lab builds for club showcases.",
       "handle": "Tech & Innovation",
       "accent": "blue",
       "tier": "member"
     },
     {
       "id": "mem-tech-2",
-      "name": "[Innovation Member 02]",
+      "name": "Innovation Contributor (2K26)",
       "initials": "T2",
-      "role": "Innovation Contributor",
+      "role": "Technical Contributor",
       "wing": "Technical & Innovation",
       "batch": "Batch 2K26",
-      "detail": "Supporting simulation builds, circuit setups, and technical showcases.",
+      "detail": "Supporting simulation builds, circuit setups, and technical demonstrations.",
       "handle": "Tech & Innovation",
       "accent": "gold",
       "tier": "member"
     },
     {
       "id": "mem-create-1",
-      "name": "[Creativity Member 01]",
-      "initials": "C1",
-      "role": "Design & Media Contributor",
+      "name": "Creative & SPARK Designer (2K25)",
+      "initials": "CD",
+      "role": "Design & Media Coordinator",
       "wing": "Creativity",
       "batch": "Batch 2K25",
       "detail": "Visual identity, event posters, and editorial formatting for SPARK.",
@@ -263,21 +342,21 @@
     },
     {
       "id": "mem-cultural-1",
-      "name": "[Cultural Member 01]",
-      "initials": "CL",
+      "name": "Cultural Engagement Coordinator",
+      "initials": "CE",
       "role": "Events & Engagement Coordinator",
       "wing": "Cultural & Recreational",
       "batch": "Batch 2K25",
-      "detail": "Hosting audience activities, flagship event flow, and campus hospitality.",
+      "detail": "Hosting audience sessions, flagship event flow, and campus hospitality.",
       "handle": "Cultural Wing",
       "accent": "red",
       "tier": "member"
     },
     {
       "id": "mem-network-1",
-      "name": "[Mentorship Member 01]",
-      "initials": "N1",
-      "role": "Alumni & Peer Coordinator",
+      "name": "Alumni & Peer Coordinator",
+      "initials": "AP",
+      "role": "Mentorship Coordinator",
       "wing": "Networking & Mentorship",
       "batch": "Batch 2K25",
       "detail": "Coordinating guest talks, career mentorship circles, and speaker outreach.",
@@ -287,9 +366,9 @@
     },
     {
       "id": "mem-finance-1",
-      "name": "[Finance Member 01]",
-      "initials": "F1",
-      "role": "Finance & Logistics Coordinator",
+      "name": "Finance & Logistics Coordinator",
+      "initials": "FL",
+      "role": "Finance & Sponsorships",
       "wing": "Finance Team",
       "batch": "Batch 2K25",
       "detail": "Managing event budgets, sponsorships, and transparent resource tracking.",
@@ -299,13 +378,13 @@
     },
     {
       "id": "mem-finance-2",
-      "name": "[Open Member Slot 08]",
-      "initials": "+1",
-      "role": "Upcoming Cohort Seat",
+      "name": "Operations Trainee (2K26)",
+      "initials": "OT",
+      "role": "Finance & Operations",
       "wing": "Finance Team",
       "batch": "Batch 2K26",
-      "detail": "Open slot placeholder ready for new induction members across BIT Patna.",
-      "handle": "Join Oorja",
+      "detail": "Supporting event procurement, documentation, and freshers onboarding.",
+      "handle": "Finance Team",
       "accent": "red",
       "tier": "member"
     }

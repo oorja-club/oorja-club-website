@@ -1,3 +1,18 @@
+export interface SectionMetaConfig {
+  visible: boolean;
+  heading: string;
+  subtitle: string;
+}
+
+export interface SiteSectionsConfig {
+  announcements: SectionMetaConfig;
+  achievements: SectionMetaConfig;
+  magazine: SectionMetaConfig;
+  coreTeam: SectionMetaConfig;
+  members: SectionMetaConfig;
+  connect: SectionMetaConfig;
+}
+
 export interface ClubSiteConfig {
   clubName: string;
   shortTag: string;
@@ -12,6 +27,34 @@ export interface ClubSiteConfig {
   instagramUrl: string;
   bitPatnaUrl: string;
   clubRepoUrl: string;
+  heroPrimaryCtaLabel?: string;
+  heroSecondaryCtaLabel?: string;
+  heroExploreLabel?: string;
+  footerBlurb?: string;
+  connectPrimaryHeading?: string;
+  connectFormEnabled?: boolean;
+  sections?: SiteSectionsConfig;
+}
+
+export type AnnouncementCategory =
+  | "Event"
+  | "Recruitment"
+  | "Workshop"
+  | "Magazine"
+  | "Notice";
+
+export interface ClubAnnouncement {
+  id: string;
+  title: string;
+  summary: string;
+  category: AnnouncementCategory;
+  dateLabel: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  pinned?: boolean;
+  active: boolean;
+  tone: "red" | "gold" | "blue";
+  createdAt: string;
 }
 
 export interface ClubBatch {
@@ -29,6 +72,7 @@ export interface AchievementItem {
   title: string;
   summary: string;
   metric: string;
+  imageSrc?: string;
   featured?: boolean;
   tone: "red" | "gold" | "navy";
 }
@@ -40,6 +84,10 @@ export interface MagazineEditionInfo {
   venue: string;
   description: string;
   coverImage: string;
+  pdfUrl?: string;
+  pdfName?: string;
+  pdfSizeBytes?: number;
+  pageCountLabel?: string;
   ctaEmailSubject: string;
 }
 
@@ -94,6 +142,7 @@ export interface ClubInquiry {
 
 export interface ClubDataBundle {
   siteConfig: ClubSiteConfig;
+  announcements: ClubAnnouncement[];
   batches: ClubBatch[];
   achievements: AchievementItem[];
   magazine: {

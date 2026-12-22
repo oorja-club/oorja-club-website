@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ShieldCheck, X } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
@@ -17,25 +17,39 @@ import {
   StickyPillWordmarkSvg,
 } from "@/components/svg/PortalSvgs";
 
-const MENU_ROUTES = [
-  { href: "/", label: "Front Showcase", index: "[00]" },
-  { href: "/#achievements", label: "Achievements", index: "[01]" },
-  { href: "/#magazine", label: "Club Magazine", index: "[02]" },
-  { href: "/#core-team", label: "Core Team", index: "[03]" },
-  { href: "/#members", label: "Batch Members", index: "[04]" },
-  { href: "/#connect", label: "Social & Connect", index: "[05]" },
-];
-
 export function Navbar() {
   const pathname = usePathname();
   const { data } = useClubData();
   const siteConfig = data.siteConfig;
+  const sections = siteConfig.sections;
   const prefersReduced = useReducedMotion();
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
+
+  const isAdminRoute = pathname?.startsWith("/admin");
   const menuOpen = openAtPath === pathname;
+
+  const menuRoutes = useMemo(() => {
+    const routes = [{ href: "/", label: "Front Showcase", index: "[00]" }];
+    let counter = 1;
+    const pushIfVisible = (visible: boolean | undefined, href: string, label: string) => {
+      if (visible === false) return;
+      routes.push({
+        href,
+        label,
+        index: `[${String(counter++).padStart(2, "0")}]`,
+      });
+    };
+    pushIfVisible(sections?.announcements?.visible, "/#announcements", "Announcements");
+    pushIfVisible(sections?.achievements?.visible, "/#achievements", "Achievements");
+    pushIfVisible(sections?.magazine?.visible, "/#magazine", "Club Magazine");
+    pushIfVisible(sections?.coreTeam?.visible, "/#core-team", "Core Team");
+    pushIfVisible(sections?.members?.visible, "/#members", "Batch Members");
+    pushIfVisible(sections?.connect?.visible, "/#connect", "Social & Connect");
+    return routes;
+  }, [sections]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -49,6 +63,8 @@ export function Navbar() {
       }
     };
   }, []);
+
+  if (isAdminRoute) return null;
 
   const toggleAmbientHum = () => {
     if (typeof window === "undefined") return;
@@ -224,7 +240,7 @@ export function Navbar() {
                 aria-label="Main routes"
                 className="space-y-1.5 border-y border-dashed border-navy/25 py-4"
               >
-                {MENU_ROUTES.map((item, idx) => (
+                {menuRoutes.map((item, idx) => (
                   <motion.div
                     key={item.href}
                     initial={prefersReduced ? false : { opacity: 0, x: -8 }}
@@ -267,13 +283,13 @@ export function Navbar() {
                   className="inline-flex items-center gap-1.5 rounded-full bg-navy/8 px-3 py-1 font-mono text-[11px] font-bold text-navy transition-colors hover:bg-navy hover:text-photon"
                 >
                   <ShieldCheck className="size-3.5" aria-hidden="true" />
-                  <span>Admin Panel</span>
+                  <span>Admin Dashboard</span>
                 </Link>
               </div>
 
               <div className="grid grid-cols-12 items-center gap-2 pt-4 font-mono text-[11px] text-slate-ink">
                 <div className="col-span-3 space-y-0.5 tabular-nums">
-                  <p>[01–05]</p>
+                  <p>[LIVE CMS]</p>
                   <p>{data.batches.length} BATCHES</p>
                 </div>
                 <div className="col-span-5 space-y-0.5">

@@ -17,6 +17,21 @@ function deriveInitials(name, fallback = "OO") {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
+function deepMergeSections(stored, defaults) {
+  const out = {};
+  const keys = new Set([
+    ...Object.keys(defaults || {}),
+    ...Object.keys(stored || {}),
+  ]);
+  for (const key of keys) {
+    out[key] = {
+      ...(defaults?.[key] || { visible: true, heading: "", subtitle: "" }),
+      ...(stored?.[key] || {}),
+    };
+  }
+  return out;
+}
+
 export class OorjaStore {
   constructor({ dataDir, seedPath, syncPublicJson = false }) {
     this.dataDir = dataDir;
@@ -28,6 +43,15 @@ export class OorjaStore {
     this.db.exec("PRAGMA journal_mode = WAL;");
     this.initSchema();
     this.seedIfEmpty();
+  }
+
+  readSeedFallback() {
+    if (!fs.existsSync(this.seedPath)) return null;
+    try {
+      return JSON.parse(fs.readFileSync(this.seedPath, "utf8"));
+    } catch {
+      return null;
+    }
   }
 
   initSchema() {
@@ -45,6 +69,21 @@ export class OorjaStore {
         sort_order INTEGER NOT NULL
       );
 
+      CREATE TABLE IF NOT EXISTS announcements (
+        id TEXT PRIMARY KEY,
+        sort_order INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        summary TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'Notice',
+        date_label TEXT NOT NULL DEFAULT 'LATEST',
+        cta_label TEXT NOT NULL DEFAULT '',
+        cta_url TEXT NOT NULL DEFAULT '',
+        pinned INTEGER NOT NULL DEFAULT 0,
+        active INTEGER NOT NULL DEFAULT 1,
+        tone TEXT NOT NULL DEFAULT 'gold',
+        created_at TEXT NOT NULL
+      );
+
       CREATE TABLE IF NOT EXISTS achievements (
         id TEXT PRIMARY KEY,
         sort_order INTEGER NOT NULL,
@@ -53,6 +92,7 @@ export class OorjaStore {
         title TEXT NOT NULL,
         summary TEXT NOT NULL,
         metric TEXT NOT NULL,
+        image_src TEXT,
         featured INTEGER NOT NULL DEFAULT 0,
         tone TEXT NOT NULL DEFAULT 'navy'
       );
@@ -101,6 +141,12 @@ export class OorjaStore {
         created_at TEXT NOT NULL
       );
     `);
+
+    // Migrate existing achievements table if created before image_src existed
+    const cols = this.db.prepare("PRAGMA table_info(achievements)").all();
+    if (!cols.some((c) => c.name === "image_src")) {
+      this.db.exec("ALTER TABLE achievements ADD COLUMN image_src TEXT;");
+    }
   }
 
   getMeta(key) {
@@ -117,19 +163,63 @@ export class OorjaStore {
   }
 
   seedIfEmpty() {
-    const seeded = this.getMeta("seeded_v1");
-    if (seeded) return;
-    if (!fs.existsSync(this.seedPath)) {
-      throw new Error(`Missing seed JSON at ${this.seedPath}`);
+    const seededV1 = this.getMeta("seeded_v1");
+    if (!seededV1) {
+      const raw = this.readSeedFallback();
+      if (!raw) throw new Error(`Missing seed JSON at ${this.seedPath}`);
+      this.replaceBundle(raw, { skipSync: true });
+      this.setMeta("seeded_v1", new Date().toISOString());
+      this.setMeta("seeded_announcements_v2", new Date().toISOString());
+      return;
     }
-    const raw = JSON.parse(fs.readFileSync(this.seedPath, "utf8"));
-    this.replaceBundle(raw, { skipSync: true });
-    this.setMeta("seeded_v1", new Date().toISOString());
+
+    // Upgrade existing DBs cleanly: backfill announcements once if table is still empty
+    const seededAnn = this.getMeta("seeded_announcements_v2");
+    if (!seededAnn) {
+      const count = this.db.prepare("SELECT COUNT(*) AS c FROM announcements").get().c;
+      if (count === 0) {
+        const raw = this.readSeedFallback();
+        if (raw?.announcements?.length) {
+          this.replaceAnnouncements(raw.announcements, { skipSync: true });
+        }
+      }
+      this.setMeta("seeded_announcements_v2", new Date().toISOString());
+    }
   }
 
   getBundle() {
-    const siteConfig = JSON.parse(this.getMeta("site_config") || "{}");
-    const edition = JSON.parse(this.getMeta("magazine_edition") || "{}");
+    const fallback = this.readSeedFallback() || {};
+    const storedSite = JSON.parse(this.getMeta("site_config") || "{}");
+    const defaultSite = fallback.siteConfig || {};
+    const siteConfig = {
+      ...defaultSite,
+      ...storedSite,
+      sections: deepMergeSections(storedSite.sections, defaultSite.sections),
+    };
+
+    const storedEdition = JSON.parse(this.getMeta("magazine_edition") || "{}");
+    const edition = {
+      ...(fallback.magazine?.edition || {}),
+      ...storedEdition,
+    };
+
+    const announcements = this.db
+      .prepare(
+        "SELECT id, title, summary, category, date_label AS dateLabel, cta_label AS ctaLabel, cta_url AS ctaUrl, pinned, active, tone, created_at AS createdAt FROM announcements ORDER BY pinned DESC, sort_order ASC, created_at DESC"
+      )
+      .all()
+      .map((row) => ({
+        ...row,
+        pinned: Boolean(row.pinned),
+        active: Boolean(row.active),
+        ...(row.ctaLabel ? { ctaLabel: row.ctaLabel } : {}),
+        ...(row.ctaUrl ? { ctaUrl: row.ctaUrl } : {}),
+      }))
+      .map((row) => {
+        if (!row.ctaLabel) delete row.ctaLabel;
+        if (!row.ctaUrl) delete row.ctaUrl;
+        return row;
+      });
 
     const batches = this.db
       .prepare(
@@ -139,13 +229,17 @@ export class OorjaStore {
 
     const achievements = this.db
       .prepare(
-        "SELECT id, tag, date_badge AS dateBadge, title, summary, metric, featured, tone FROM achievements ORDER BY sort_order ASC"
+        "SELECT id, tag, date_badge AS dateBadge, title, summary, metric, image_src AS imageSrc, featured, tone FROM achievements ORDER BY sort_order ASC"
       )
       .all()
-      .map((row) => ({
-        ...row,
-        featured: Boolean(row.featured),
-      }));
+      .map((row) => {
+        const clean = {
+          ...row,
+          featured: Boolean(row.featured),
+        };
+        if (!clean.imageSrc) delete clean.imageSrc;
+        return clean;
+      });
 
     const highlights = this.db
       .prepare(
@@ -154,9 +248,7 @@ export class OorjaStore {
       .all();
 
     const mentors = this.db
-      .prepare(
-        "SELECT id, name, role, detail FROM mentors ORDER BY sort_order ASC"
-      )
+      .prepare("SELECT id, name, role, detail FROM mentors ORDER BY sort_order ASC")
       .all();
 
     const members = this.db
@@ -171,6 +263,7 @@ export class OorjaStore {
 
     return {
       siteConfig,
+      announcements,
       batches,
       achievements,
       magazine: {
@@ -200,6 +293,27 @@ export class OorjaStore {
         JSON.stringify(bundle.magazine?.edition || {})
       );
 
+      this.db.exec("DELETE FROM announcements;");
+      const insertAnn = this.db.prepare(
+        "INSERT INTO announcements (id, sort_order, title, summary, category, date_label, cta_label, cta_url, pinned, active, tone, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      );
+      (bundle.announcements || []).forEach((a, idx) => {
+        insertAnn.run(
+          a.id || makeId("ann"),
+          idx + 1,
+          String(a.title || "").trim(),
+          String(a.summary || "").trim(),
+          String(a.category || "Notice").trim(),
+          String(a.dateLabel || "LATEST").trim(),
+          String(a.ctaLabel || "").trim(),
+          String(a.ctaUrl || "").trim(),
+          a.pinned ? 1 : 0,
+          a.active === false ? 0 : 1,
+          ["red", "gold", "blue"].includes(a.tone) ? a.tone : "gold",
+          String(a.createdAt || new Date().toISOString())
+        );
+      });
+
       this.db.exec("DELETE FROM batches;");
       const insertBatch = this.db.prepare(
         "INSERT INTO batches (id, name, subtitle, status, sort_order) VALUES (?, ?, ?, ?, ?)"
@@ -216,7 +330,7 @@ export class OorjaStore {
 
       this.db.exec("DELETE FROM achievements;");
       const insertAch = this.db.prepare(
-        "INSERT INTO achievements (id, sort_order, tag, date_badge, title, summary, metric, featured, tone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        "INSERT INTO achievements (id, sort_order, tag, date_badge, title, summary, metric, image_src, featured, tone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       );
       (bundle.achievements || []).forEach((a, idx) => {
         insertAch.run(
@@ -227,6 +341,7 @@ export class OorjaStore {
           String(a.title || ""),
           String(a.summary || ""),
           String(a.metric || ""),
+          a.imageSrc ? String(a.imageSrc) : null,
           a.featured ? 1 : 0,
           ["red", "gold", "navy"].includes(a.tone) ? a.tone : "navy"
         );
@@ -293,11 +408,101 @@ export class OorjaStore {
   }
 
   updateSiteConfig(patch) {
-    const current = JSON.parse(this.getMeta("site_config") || "{}");
-    const next = { ...current, ...patch };
+    const current = this.getBundle().siteConfig || {};
+    const next = {
+      ...current,
+      ...patch,
+      sections: patch?.sections
+        ? deepMergeSections(patch.sections, current.sections)
+        : current.sections,
+    };
     this.setMeta("site_config", JSON.stringify(next));
     this.syncPublicBundle();
-    return next;
+    return this.getBundle().siteConfig;
+  }
+
+  replaceAnnouncements(list, { skipSync = false } = {}) {
+    this.db.exec("BEGIN;");
+    try {
+      this.db.exec("DELETE FROM announcements;");
+      const insert = this.db.prepare(
+        "INSERT INTO announcements (id, sort_order, title, summary, category, date_label, cta_label, cta_url, pinned, active, tone, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      );
+      list.forEach((a, idx) => {
+        insert.run(
+          a.id || makeId("ann"),
+          idx + 1,
+          String(a.title || "").trim(),
+          String(a.summary || "").trim(),
+          String(a.category || "Notice").trim(),
+          String(a.dateLabel || "LATEST").trim(),
+          String(a.ctaLabel || "").trim(),
+          String(a.ctaUrl || "").trim(),
+          a.pinned ? 1 : 0,
+          a.active === false ? 0 : 1,
+          ["red", "gold", "blue"].includes(a.tone) ? a.tone : "gold",
+          String(a.createdAt || new Date().toISOString())
+        );
+      });
+      this.db.exec("COMMIT;");
+    } catch (err) {
+      this.db.exec("ROLLBACK;");
+      throw err;
+    }
+    if (!skipSync) this.syncPublicBundle();
+    return this.getBundle().announcements;
+  }
+
+  upsertAnnouncement(item) {
+    const id = item.id || makeId("ann");
+    const existing = this.db.prepare("SELECT * FROM announcements WHERE id = ?").get(id);
+    const title = String(item.title ?? existing?.title ?? "").trim();
+    if (!title) throw new Error("Announcement title is required");
+    const sortOrder =
+      existing?.sort_order ??
+      this.db.prepare("SELECT COUNT(*) AS c FROM announcements").get().c + 1;
+
+    this.db
+      .prepare(
+        `INSERT INTO announcements (id, sort_order, title, summary, category, date_label, cta_label, cta_url, pinned, active, tone, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET
+           title = excluded.title,
+           summary = excluded.summary,
+           category = excluded.category,
+           date_label = excluded.date_label,
+           cta_label = excluded.cta_label,
+           cta_url = excluded.cta_url,
+           pinned = excluded.pinned,
+           active = excluded.active,
+           tone = excluded.tone`
+      )
+      .run(
+        id,
+        sortOrder,
+        title,
+        String(item.summary ?? existing?.summary ?? "").trim(),
+        String(item.category ?? existing?.category ?? "Notice").trim(),
+        String(item.dateLabel ?? existing?.date_label ?? "LATEST").trim(),
+        String(item.ctaLabel ?? existing?.cta_label ?? "").trim(),
+        String(item.ctaUrl ?? existing?.cta_url ?? "").trim(),
+        item.pinned !== undefined ? (item.pinned ? 1 : 0) : (existing?.pinned ?? 0),
+        item.active !== undefined ? (item.active ? 1 : 0) : (existing?.active ?? 1),
+        ["red", "gold", "blue"].includes(item.tone)
+          ? item.tone
+          : existing?.tone || "gold",
+        existing?.created_at || new Date().toISOString()
+      );
+    this.syncPublicBundle();
+    return this.getBundle().announcements.find((a) => a.id === id);
+  }
+
+  deleteAnnouncement(id) {
+    const existing = this.db.prepare("SELECT id FROM announcements WHERE id = ?").get(id);
+    if (!existing) return { deleted: false };
+    this.db.prepare("DELETE FROM announcements WHERE id = ?").run(id);
+    this.syncPublicBundle();
+    return { deleted: true, announcements: this.getBundle().announcements };
   }
 
   replaceBatches(list) {
@@ -354,7 +559,7 @@ export class OorjaStore {
       const nextOrder = Number.isFinite(batch.order)
         ? batch.order
         : existing?.sort_order ??
-          (this.db.prepare("SELECT COUNT(*) AS c FROM batches").get().c + 1);
+          this.db.prepare("SELECT COUNT(*) AS c FROM batches").get().c + 1;
       this.db
         .prepare(
           `INSERT INTO batches (id, name, subtitle, status, sort_order)
@@ -394,7 +599,7 @@ export class OorjaStore {
     try {
       this.db.exec("DELETE FROM achievements;");
       const insert = this.db.prepare(
-        "INSERT INTO achievements (id, sort_order, tag, date_badge, title, summary, metric, featured, tone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        "INSERT INTO achievements (id, sort_order, tag, date_badge, title, summary, metric, image_src, featured, tone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       );
       list.forEach((a, idx) => {
         insert.run(
@@ -405,6 +610,7 @@ export class OorjaStore {
           String(a.title || ""),
           String(a.summary || ""),
           String(a.metric || ""),
+          a.imageSrc ? String(a.imageSrc) : null,
           a.featured ? 1 : 0,
           ["red", "gold", "navy"].includes(a.tone) ? a.tone : "navy"
         );
@@ -423,10 +629,13 @@ export class OorjaStore {
     try {
       if (payload.edition) {
         const prev = JSON.parse(this.getMeta("magazine_edition") || "{}");
-        this.setMeta(
-          "magazine_edition",
-          JSON.stringify({ ...prev, ...payload.edition })
-        );
+        const merged = { ...prev, ...payload.edition };
+        if (!merged.pdfUrl) {
+          delete merged.pdfUrl;
+          delete merged.pdfName;
+          delete merged.pdfSizeBytes;
+        }
+        this.setMeta("magazine_edition", JSON.stringify(merged));
       }
       if (Array.isArray(payload.highlights)) {
         this.db.exec("DELETE FROM magazine_highlights;");
