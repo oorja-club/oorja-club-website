@@ -131,7 +131,9 @@ export function PortalStage() {
         const smoothProgress = lerp(prevProgress, rawProgress, damp);
         smoothedProgress.set(el, smoothProgress);
 
-        entry.camera.aspect = rect.width / rect.height;
+        const aspect = rect.width / rect.height;
+        entry.camera.aspect = aspect;
+        entry.camera.position.z = aspect < 1.8 ? 9.8 : 8.6;
         entry.camera.updateProjectionMatrix();
         entry.update(simTime, smoothProgress, smoothPx, smoothPy);
 
@@ -147,13 +149,22 @@ export function PortalStage() {
       }
     };
 
+    const onVisibility = () => {
+      if (!document.hidden && !prefersReduced && rafId === 0) {
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      } else if (document.hidden && rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     renderFrame(performance.now());
-    if (!prefersReduced) {
-      rafId = requestAnimationFrame(renderFrame);
-    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
       delete document.documentElement.dataset.portalWebgl;

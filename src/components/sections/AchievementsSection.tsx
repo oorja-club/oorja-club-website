@@ -5,6 +5,11 @@ import { ArrowUpRight } from "lucide-react";
 import { ACHIEVEMENTS_LIST } from "@/content/achievements";
 import { CLUB_CONFIG } from "@/config/club";
 import { ClubInfoCard } from "@/components/cards/ClubInfoCard";
+import {
+  OORJA_EASE,
+  OORJA_VIEWPORT,
+  RevealHeaderBlock,
+} from "@/components/motion/MotionPrimitives";
 
 export function AchievementsSection() {
   const prefersReduced = useReducedMotion();
@@ -14,13 +19,13 @@ export function AchievementsSection() {
     prefersReduced
       ? {}
       : {
-          initial: { opacity: 0, y: 20 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.14 as const },
+          initial: { opacity: 0, y: 20, scale: 0.985 },
+          whileInView: { opacity: 1, y: 0, scale: 1 },
+          viewport: OORJA_VIEWPORT,
           transition: {
             duration: 0.48,
-            delay: index * 0.08,
-            ease: [0.22, 1, 0.36, 1] as const,
+            delay: index * 0.07,
+            ease: OORJA_EASE,
           },
         };
 
@@ -28,21 +33,24 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative z-30 overflow-x-clip border-t border-white/10 bg-void py-12 text-photon sm:py-32"
+      className="relative z-30 overflow-x-clip border-t border-white/10 bg-void py-12 text-photon sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-6 sm:gap-6 sm:pb-10 md:flex-row md:items-end">
+        <RevealHeaderBlock
+          className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end"
+          dividerClassName="mt-6 h-px bg-white/12 sm:mt-8"
+        >
           <div className="max-w-2xl space-y-2 sm:space-y-3">
             <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-y tabular-nums">
               01 // ACHIEVEMENTS &amp; MILESTONES
             </p>
             <h2
               id="achievements-heading"
-              className="font-display text-2xl font-extrabold tracking-tight text-photon text-balance sm:text-5xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-photon text-balance sm:text-4xl lg:text-5xl"
             >
               Built Around Student Milestones
             </h2>
-            <p className="text-sm leading-relaxed text-mist text-pretty sm:text-lg">
+            <p className="text-sm leading-relaxed text-mist text-pretty sm:text-base lg:text-lg">
               Starting from Oorja&apos;s formal BIT Patna inauguration with IIC and expanding
               slot-by-slot as technical builds, workshops, and club recognition accumulate.
             </p>
@@ -71,11 +79,11 @@ export function AchievementsSection() {
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </RevealHeaderBlock>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-12">
           {featured ? (
-            <motion.div {...reveal(0)} className="lg:col-span-7">
+            <motion.div {...reveal(0)} className="sm:col-span-2 lg:col-span-7">
               <ClubInfoCard
                 className="h-full"
                 tabLabel={featured.tag}
@@ -107,7 +115,7 @@ export function AchievementsSection() {
             {secondary[0] ? (
               <motion.div
                 {...reveal(1)}
-                className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none lg:col-span-5"
+                className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:col-span-2 sm:w-auto sm:max-w-none lg:col-span-5"
               >
                 <ClubInfoCard
                   className="h-full"
@@ -127,7 +135,7 @@ export function AchievementsSection() {
               <motion.div
                 key={item.id}
                 {...reveal(idx + 2)}
-                className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none lg:col-span-6"
+                className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:col-span-1 sm:w-auto sm:max-w-none lg:col-span-6"
               >
                 <ClubInfoCard
                   className="h-full"

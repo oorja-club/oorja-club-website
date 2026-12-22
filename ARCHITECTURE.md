@@ -15,6 +15,7 @@ src/
 │   └── PortalStageClient.tsx              # Client boundary & WebGL fallback guard
 ├── scenes/portalScenes.ts                 # WebGL 3D scene registry (`hero-discs`)
 ├── components/
+│   ├── motion/MotionPrimitives.tsx        # Scroll progress bar, reveal choreography & easing tokens
 │   ├── svg/PortalSvgs.tsx                 # Aperture, Wordmark, FolderTab, ChamferFrame & Orbital SVGs
 │   ├── cards/
 │   │   ├── ClubInfoCard.tsx               # PortalGL folder-tabbed beveled showcase card

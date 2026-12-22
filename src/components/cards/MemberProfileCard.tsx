@@ -45,7 +45,7 @@ export function MemberProfileCard({
   const accent = ACCENT_MAP[member.accent];
 
   return (
-    <article className="group min-w-0 h-full transition-transform duration-300 hover:-translate-y-1.5">
+    <article className="group min-w-0 h-full transition-transform duration-300 ease-out hover:-translate-y-1.5 active:scale-[0.99]">
       <ChamferVectorFrame
         variant="top-right"
         strokeColor={isDark ? "#233A6B" : "#C8D4E6"}

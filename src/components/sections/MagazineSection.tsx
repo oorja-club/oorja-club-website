@@ -15,6 +15,11 @@ import {
   SparkOrbitalSvg,
 } from "@/components/svg/PortalSvgs";
 import { ClubInfoCard } from "@/components/cards/ClubInfoCard";
+import {
+  OORJA_EASE,
+  OORJA_VIEWPORT,
+  RevealHeaderBlock,
+} from "@/components/motion/MotionPrimitives";
 
 export function MagazineSection() {
   const prefersReduced = useReducedMotion();
@@ -39,13 +44,13 @@ export function MagazineSection() {
     prefersReduced
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.14 as const },
+          initial: { opacity: 0, y: 18, scale: 0.985 },
+          whileInView: { opacity: 1, y: 0, scale: 1 },
+          viewport: OORJA_VIEWPORT,
           transition: {
             duration: 0.48,
             delay: index * 0.08,
-            ease: [0.22, 1, 0.36, 1] as const,
+            ease: OORJA_EASE,
           },
         };
 
@@ -54,29 +59,33 @@ export function MagazineSection() {
       ref={sectionRef}
       id="magazine"
       aria-labelledby="magazine-heading"
-      className="relative z-30 overflow-x-clip border-t border-navy/10 bg-studio-crosshair py-12 text-navy sm:py-32"
+      className="relative z-30 overflow-x-clip border-t border-navy/10 bg-studio-crosshair py-12 text-navy sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
           {/* Header renders first on mobile, top-right on desktop */}
-          <div className="order-1 space-y-2 border-b border-navy/12 pb-5 sm:space-y-3 sm:pb-8 lg:col-span-7 lg:col-start-6 lg:row-start-1">
+          <RevealHeaderBlock
+            containerClassName="order-1 lg:col-span-7 lg:col-start-6 lg:row-start-1"
+            className="space-y-2 sm:space-y-3"
+            dividerClassName="mt-5 h-px bg-navy/12 sm:mt-7"
+          >
             <p className="font-mono text-xs font-semibold tracking-[0.2em] text-phase-r tabular-nums">
               02 // CLUB MAGAZINE
             </p>
             <h2
               id="magazine-heading"
-              className="font-display text-2xl font-extrabold tracking-tight text-navy text-balance sm:text-5xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-navy text-balance sm:text-4xl lg:text-5xl"
             >
               {MAGAZINE_EDITION.title}
             </h2>
-            <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-lg">
+            <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-base lg:text-lg">
               {MAGAZINE_EDITION.subtitle} — student writing across energy systems,
               campus builds, design craft, and reflections from the launch ceremony.
             </p>
-          </div>
+          </RevealHeaderBlock>
 
           {/* Sticky / Scroll-Driven Editorial Cover Plate */}
-          <div className="order-2 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-24">
+          <div className="order-2 sm:mx-auto sm:max-w-lg lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-none lg:sticky lg:top-24">
             <div
               ref={coverPlateRef}
               style={{
@@ -156,14 +165,18 @@ export function MagazineSection() {
             </div>
           </div>
 
-          {/* Highlight Cards: horizontal swipe strip on mobile, stacked grid on desktop */}
+          {/* Highlight Cards: horizontal swipe strip on mobile, 2-col tablet, single stack desktop */}
           <div className="order-3 space-y-2 lg:col-span-7 lg:col-start-6 lg:row-start-2">
-            <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-1 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0">
+            <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1">
               {MAGAZINE_HIGHLIGHTS.map((highlight, idx) => (
                 <motion.div
                   key={highlight.id}
                   {...reveal(idx)}
-                  className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                  className={
+                    idx === 2
+                      ? "w-[82vw] max-w-[310px] shrink-0 snap-start sm:col-span-2 sm:w-auto sm:max-w-none lg:col-span-1"
+                      : "w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                  }
                 >
                   <ClubInfoCard
                     className="h-full"

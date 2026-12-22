@@ -32,16 +32,16 @@ export function HeroSection() {
             {...enter(0)}
             className="flex flex-col items-center justify-center gap-3"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <Image
                 src={withBasePath("/brand/oorja-crest.webp")}
                 alt="Official Oorja Club Crest"
                 width={52}
                 height={52}
                 priority
-                className="size-12 sm:size-13 rounded-full bg-white p-0.5 object-cover shadow-sm ring-1 ring-navy/15"
+                className="size-10 rounded-full bg-white p-0.5 object-cover shadow-sm ring-1 ring-navy/15 sm:size-13"
               />
-              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-slate-ink">
+              <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-ink sm:text-xs sm:tracking-[0.2em]">
                 BIT MESRA · PATNA CAMPUS
               </span>
               <Image
@@ -50,7 +50,7 @@ export function HeroSection() {
                 width={40}
                 height={40}
                 priority
-                className="size-10 rounded-full object-cover shadow-sm ring-1 ring-navy/15"
+                className="size-8 rounded-full object-cover shadow-sm ring-1 ring-navy/15 sm:size-10"
               />
             </div>
           </motion.div>

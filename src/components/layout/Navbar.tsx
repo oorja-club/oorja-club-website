@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
 import { CLUB_CONFIG } from "@/config/club";
+import { OORJA_EASE } from "@/components/motion/MotionPrimitives";
+import { cn } from "@/lib/cn";
 import {
   OorjaApertureSvg,
   SoundWaveSvg,
@@ -25,6 +28,7 @@ const MENU_ROUTES = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -103,13 +107,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-        <div className="pointer-events-auto inline-flex items-center rounded-full border border-navy/18 bg-white/92 p-1 shadow-[0_14px_34px_-12px_rgba(0,24,64,0.3)] backdrop-blur-md">
+      <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:top-4 sm:px-4">
+        <div className="pointer-events-auto inline-flex max-w-[calc(100vw-1.5rem)] items-center rounded-full border border-navy/18 bg-white/92 p-1 shadow-[0_14px_34px_-12px_rgba(0,24,64,0.3)] backdrop-blur-md transition-shadow duration-300 hover:shadow-[0_18px_40px_-10px_rgba(0,24,64,0.36)]">
           <Link
             href="/"
             onClick={() => setOpenAtPath(null)}
             aria-label="Oorja Club home"
-            className="flex h-9 items-center gap-2 rounded-full bg-navy pl-1.5 pr-3.5 text-photon transition-colors hover:bg-phase-b"
+            className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-navy pl-1.5 pr-3 transition-colors duration-200 hover:bg-phase-b sm:pr-3.5"
           >
             <span className="flex size-6.5 items-center justify-center rounded-full bg-white p-0.5">
               <Image
@@ -129,9 +133,9 @@ export function Navbar() {
             onClick={toggleAmbientHum}
             aria-pressed={soundOn}
             aria-label={soundOn ? "Mute ambient synth" : "Play ambient synth"}
-            className="flex h-9 items-center justify-center rounded-full px-3 text-navy transition-colors hover:bg-studio touch-manipulation"
+            className="flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-full px-2.5 text-navy transition-colors hover:bg-studio sm:px-3 touch-manipulation"
           >
-            <SoundWaveSvg active={soundOn} className="h-3.5 w-8 text-navy" />
+            <SoundWaveSvg active={soundOn} className="h-3.5 w-7 text-navy sm:w-8" />
           </button>
 
           <button
@@ -142,108 +146,148 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="oorja-portal-menu"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-9 items-center gap-2 rounded-full pl-2.5 pr-3.5 text-xs font-semibold text-navy transition-colors hover:bg-studio touch-manipulation"
+            className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full pl-2 pr-3 text-xs font-semibold text-navy transition-colors hover:bg-studio sm:pl-2.5 sm:pr-3.5 touch-manipulation"
           >
-            <span className="hidden sm:inline font-mono text-[11px] text-slate-ink">
+            <span className="hidden font-mono text-[11px] text-slate-ink sm:inline">
               MENU
             </span>
             <span className="flex flex-col gap-1.5" aria-hidden="true">
-              <span className="block h-0.5 w-4.5 bg-navy" />
-              <span className="block h-0.5 w-4.5 bg-phase-r" />
+              <span
+                className={cn(
+                  "block h-0.5 w-4.5 bg-navy transition-transform duration-200",
+                  menuOpen && "translate-y-[4px] rotate-45"
+                )}
+              />
+              <span
+                className={cn(
+                  "block h-0.5 w-4.5 bg-phase-r transition-transform duration-200",
+                  menuOpen && "-translate-y-[4px] -rotate-45"
+                )}
+              />
             </span>
           </button>
         </div>
       </header>
 
-      {menuOpen ? (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-void/70 px-4 pt-6 backdrop-blur-md"
-          onClick={() => setOpenAtPath(null)}
-        >
-          <div
-            id="oorja-portal-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Oorja Navigation"
-            onClick={(e) => e.stopPropagation()}
-            className="chamfer-card w-full max-w-md border border-navy/18 bg-studio p-6 text-navy shadow-2xl overscroll-contain"
+      <AnimatePresence>
+        {menuOpen ? (
+          <motion.div
+            key="oorja-menu-backdrop"
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed inset-0 z-50 flex items-start justify-center bg-void/72 px-4 pt-6 backdrop-blur-md sm:pt-10"
+            onClick={() => setOpenAtPath(null)}
           >
-            <div className="flex items-center justify-between pb-4">
-              <div className="flex items-center gap-2.5">
-                <OorjaApertureSvg className="size-7 animate-spin-slow" variant="ryb" />
-                <span className="font-wide text-sm tracking-[0.14em] text-navy">
-                  {CLUB_CONFIG.clubName}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpenAtPath(null)}
-                aria-label="Close navigation dialog"
-                className="inline-flex h-9 w-11 items-center justify-center rounded-full bg-navy text-photon transition-colors hover:bg-phase-r touch-manipulation"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            <nav
-              aria-label="Main routes"
-              className="border-y border-dashed border-navy/25 py-4 space-y-1.5"
+            <motion.div
+              key="oorja-menu-dialog"
+              id="oorja-portal-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Oorja Navigation"
+              onClick={(e) => e.stopPropagation()}
+              initial={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: -14, scale: 0.96 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: -8, scale: 0.97 }
+              }
+              transition={{ duration: 0.24, ease: OORJA_EASE }}
+              className="chamfer-card max-h-[calc(100dvh-3rem)] w-full max-w-md overflow-y-auto border border-navy/18 bg-studio p-5 text-navy shadow-2xl overscroll-contain sm:p-6"
             >
-              {MENU_ROUTES.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
+              <div className="flex items-center justify-between pb-4">
+                <div className="flex items-center gap-2.5">
+                  <OorjaApertureSvg className="size-7 animate-spin-slow" variant="ryb" />
+                  <span className="font-wide text-sm tracking-[0.14em] text-navy">
+                    {CLUB_CONFIG.clubName}
+                  </span>
+                </div>
+                <button
+                  type="button"
                   onClick={() => setOpenAtPath(null)}
-                  className="group flex items-baseline justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-navy hover:text-photon"
+                  aria-label="Close navigation dialog"
+                  className="inline-flex h-9 w-11 cursor-pointer items-center justify-center rounded-full bg-navy text-photon transition-colors hover:bg-phase-r touch-manipulation"
                 >
-                  <span className="font-display text-xl font-bold tracking-tight">
-                    {item.label}
-                  </span>
-                  <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y tabular-nums">
-                    {item.index}
-                  </span>
-                </Link>
-              ))}
-            </nav>
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
-              <a
-                href={CLUB_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-phase-r hover:underline"
+              <nav
+                aria-label="Main routes"
+                className="space-y-1.5 border-y border-dashed border-navy/25 py-4"
               >
-                <span>{CLUB_CONFIG.instagramHandle}</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={CLUB_CONFIG.bitPatnaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-phase-r"
-              >
-                <span>BIT Mesra Patna</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-            </div>
+                {MENU_ROUTES.map((item, idx) => (
+                  <motion.div
+                    key={item.href}
+                    initial={prefersReduced ? false : { opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.22,
+                      delay: prefersReduced ? 0 : 0.03 * idx,
+                      ease: OORJA_EASE,
+                    }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpenAtPath(null)}
+                      className="group flex items-baseline justify-between rounded-lg px-2 py-1.5 transition-all duration-150 hover:translate-x-1 hover:bg-navy hover:text-photon"
+                    >
+                      <span className="font-display text-xl font-bold tracking-tight">
+                        {item.label}
+                      </span>
+                      <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y tabular-nums">
+                        {item.index}
+                      </span>
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
 
-            <div className="pt-4 grid grid-cols-12 items-center gap-2 font-mono text-[11px] text-slate-ink">
-              <div className="col-span-3 space-y-0.5 tabular-nums">
-                <p>[01–05]</p>
-                <p>06 WINGS</p>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
+                <a
+                  href={CLUB_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-phase-r hover:underline"
+                >
+                  <span>{CLUB_CONFIG.instagramHandle}</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={CLUB_CONFIG.bitPatnaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-phase-r"
+                >
+                  <span>BIT Mesra Patna</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
               </div>
-              <div className="col-span-5 space-y-0.5">
-                <p className="font-bold text-navy">{CLUB_CONFIG.clubName} Club</p>
-                <p>SPARK &amp; Wing Showcase</p>
+
+              <div className="grid grid-cols-12 items-center gap-2 pt-4 font-mono text-[11px] text-slate-ink">
+                <div className="col-span-3 space-y-0.5 tabular-nums">
+                  <p>[01–05]</p>
+                  <p>06 WINGS</p>
+                </div>
+                <div className="col-span-5 space-y-0.5">
+                  <p className="font-bold text-navy">{CLUB_CONFIG.clubName} Club</p>
+                  <p>SPARK &amp; Wing Showcase</p>
+                </div>
+                <div className="col-span-4 flex items-center justify-end gap-2">
+                  <StarClusterSvg className="h-6 w-7" />
+                  <OorjaApertureSvg className="size-7" variant="ryb" />
+                </div>
               </div>
-              <div className="col-span-4 flex items-center justify-end gap-2">
-                <StarClusterSvg className="h-6 w-7" />
-                <OorjaApertureSvg className="size-7" variant="ryb" />
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

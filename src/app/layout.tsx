@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono, Manrope, Michroma } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
 import { CLUB_CONFIG } from "@/config/club";
 
 const michroma = Michroma({
@@ -80,6 +81,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <ScrollProgressBar />
         <Navbar />
         <main id="main-content" className="relative flex-1 min-w-0 overflow-x-clip">
           {children}

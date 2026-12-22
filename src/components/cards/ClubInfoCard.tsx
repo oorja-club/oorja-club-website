@@ -77,15 +77,17 @@ export function ClubInfoCard({
   return (
     <div
       className={cn(
-        "group min-w-0 flex flex-col transition-transform duration-300 hover:-translate-y-1",
+        "group min-w-0 flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1.5 active:scale-[0.99]",
         className
       )}
     >
-      <FolderTabSvg
-        label={tabLabel}
-        tone={isFeaturedDark ? "red" : tone}
-        surface={isDark ? "dark" : "light"}
-      />
+      <div className="transition-transform duration-300 ease-out group-hover:translate-x-1">
+        <FolderTabSvg
+          label={tabLabel}
+          tone={isFeaturedDark ? "red" : tone}
+          surface={isDark ? "dark" : "light"}
+        />
+      </div>
       <ChamferVectorFrame
         variant={frame}
         strokeColor={strokeColor}
@@ -154,23 +156,29 @@ export function ClubInfoCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
+                    "group/link inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
                     linkClass
                   )}
                 >
                   <span>{action.label}</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               ) : (
                 <a
                   href={action.href}
                   className={cn(
-                    "inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
+                    "group/link inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
                     linkClass
                   )}
                 >
                   <span>{action.label}</span>
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               )
             ) : null}
