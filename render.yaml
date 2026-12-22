@@ -3,7 +3,15 @@ services:
     name: oorja-club-api
     runtime: node
     plan: free
-    buildCommand: npm ci
+    branch: main
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - backend/**
+        - public/data/club-data.json
+        - package.json
+        - render.yaml
+    buildCommand: node --version
     startCommand: npm run backend
     healthCheckPath: /api/health
     envVars:
