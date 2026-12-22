@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
+import { ClubDataProvider } from "@/context/ClubDataContext";
 import { CLUB_CONFIG } from "@/config/club";
 
 const michroma = Michroma({
@@ -75,18 +76,20 @@ export default function RootLayout({
       className={`${michroma.variable} ${archivo.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-studio text-navy antialiased flex flex-col">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-phase-r focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-photon"
-        >
-          Skip to main content
-        </a>
-        <ScrollProgressBar />
-        <Navbar />
-        <main id="main-content" className="relative flex-1 min-w-0 overflow-x-clip">
-          {children}
-        </main>
-        <Footer />
+        <ClubDataProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-phase-r focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-photon"
+          >
+            Skip to main content
+          </a>
+          <ScrollProgressBar />
+          <Navbar />
+          <main id="main-content" className="relative flex-1 min-w-0 overflow-x-clip">
+            {children}
+          </main>
+          <Footer />
+        </ClubDataProvider>
       </body>
     </html>
   );

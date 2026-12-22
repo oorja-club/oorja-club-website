@@ -1,35 +1,34 @@
-# Architecture — Oorja Club Showcase
+# Architecture — Oorja Club Platform & Admin CMS
 
 ```text
+backend/
+├── auth.mjs                               # Scrypt password hashing + HMAC-SHA256 session tokens
+├── store.mjs                              # node:sqlite relational store + atomic public JSON sync
+└── server.mjs                             # Zero-dep REST API + image upload server (`/api/*`, `/uploads/*`)
+
+public/
+├── data/club-data.json                    # Single source of truth synced by backend / GitHub CMS
+├── uploads/                               # Uploaded member portraits & magazine artwork
+└── brand/                                 # Official Oorja crests, BIT Mesra seal & SPARK cover
+
 src/
-├── types/domain.ts                        # Shared interfaces for achievements, SPARK & member profiles
-├── config/club.ts                         # Club identity, contact email, @oorjaclub.bitp & campus links
-├── content/
-│   ├── achievements.ts                    # Section 01 milestones (inauguration + editable slots)
-│   ├── magazine.ts                        # Section 02 SPARK Volume 1 edition & highlight slots
-│   └── team.ts                            # Sections 03–04 Faculty mentors, 6 club wings & roster cards
-├── engine/
-│   ├── scrollMath.ts                      # Clamping, easing & exponential damping math
-│   ├── scrollPhysics.ts                   # Unified 60fps DOM scroll driver
-│   ├── PortalStage.tsx                    # Single-context scissor-tracked Three.js WebGL stage
-│   └── PortalStageClient.tsx              # Client boundary & WebGL fallback guard
-├── scenes/portalScenes.ts                 # WebGL 3D scene registry (`hero-discs`)
+├── types/domain.ts                        # Shared domain contracts (`ClubDataBundle`, `ClubBatch`, etc.)
+├── context/ClubDataContext.tsx            # Zero-flash static seed + live API / preview draft hydration
+├── lib/
+│   ├── assets.ts                          # BasePath-aware asset URL resolution
+│   ├── cn.ts                              # Class merging helper
+│   └── githubPublish.ts                   # Direct GitHub Contents API CMS publisher for static Admin
+├── content/                               # Default typed exports backed by `public/data/club-data.json`
+├── engine/                                # Three.js WebGL stage & smooth 60fps damped scroll math
+├── scenes/portalScenes.ts                 # Hero 3D luminous orbital discs scene
 ├── components/
-│   ├── motion/MotionPrimitives.tsx        # Scroll progress bar, reveal choreography & easing tokens
-│   ├── svg/PortalSvgs.tsx                 # Aperture, Wordmark, FolderTab, ChamferFrame & Orbital SVGs
-│   ├── cards/
-│   │   ├── ClubInfoCard.tsx               # PortalGL folder-tabbed beveled showcase card
-│   │   └── MemberProfileCard.tsx          # Chamfered portrait slot + role/batch/wing card
-│   ├── transitions/HeroScrollChoreography.tsx # Hero exit scroll zoom & fade
-│   ├── layout/                            # Floating Navbar & Standing-Wave Footer
-│   └── sections/
-│       ├── HeroSection.tsx                # Front landing hero section
-│       ├── AchievementsSection.tsx        # 01 Achievements & milestones section
-│       ├── MagazineSection.tsx            # 02 SPARK Vol. 1 magazine showcase
-│       ├── CoreTeamSection.tsx            # 03 Mentors & Core leadership cards
-│       ├── MembersSection.tsx             # 04 Six-wing interactive filterable roster
-│       └── ConnectSection.tsx             # 05 Instagram, copyable email & campus portal
+│   ├── admin/AdminClient.tsx              # Full Admin CMS panel (`/admin`)
+│   ├── cards/                             # Simplified `ClubInfoCard` & `MemberProfileCard`
+│   ├── motion/MotionPrimitives.tsx        # Scroll progress bar & staggered section reveals
+│   ├── layout/                            # Floating Navbar + Standing-Wave Footer
+│   └── sections/                          # Hero, Achievements, Magazine, Core Team, Batch Members, Connect
 └── app/
-    ├── page.tsx                           # Complete ordered showcase home page (`/`)
+    ├── page.tsx                           # Showcase home page (`/`)
+    ├── admin/page.tsx                     # Admin Panel (`/admin/`)
     └── not-found.tsx                      # 404 fallback route
 ```

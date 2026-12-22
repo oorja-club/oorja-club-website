@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, X } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
-import { CLUB_CONFIG } from "@/config/club";
+import { useClubData } from "@/context/ClubDataContext";
 import { OORJA_EASE } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/cn";
 import {
@@ -22,12 +22,14 @@ const MENU_ROUTES = [
   { href: "/#achievements", label: "Achievements", index: "[01]" },
   { href: "/#magazine", label: "Club Magazine", index: "[02]" },
   { href: "/#core-team", label: "Core Team", index: "[03]" },
-  { href: "/#members", label: "Members", index: "[04]" },
+  { href: "/#members", label: "Batch Members", index: "[04]" },
   { href: "/#connect", label: "Social & Connect", index: "[05]" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
+  const { data } = useClubData();
+  const siteConfig = data.siteConfig;
   const prefersReduced = useReducedMotion();
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(false);
@@ -199,13 +201,13 @@ export function Navbar() {
                   : { opacity: 0, y: -8, scale: 0.97 }
               }
               transition={{ duration: 0.24, ease: OORJA_EASE }}
-              className="chamfer-card max-h-[calc(100dvh-3rem)] w-full max-w-md overflow-y-auto border border-navy/18 bg-studio p-5 text-navy shadow-2xl overscroll-contain sm:p-6"
+              className="max-h-[calc(100dvh-3rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-navy/18 bg-studio p-5 text-navy shadow-2xl overscroll-contain sm:p-6"
             >
               <div className="flex items-center justify-between pb-4">
                 <div className="flex items-center gap-2.5">
                   <OorjaApertureSvg className="size-7 animate-spin-slow" variant="ryb" />
                   <span className="font-wide text-sm tracking-[0.14em] text-navy">
-                    {CLUB_CONFIG.clubName}
+                    {siteConfig.clubName}
                   </span>
                 </div>
                 <button
@@ -236,9 +238,9 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setOpenAtPath(null)}
-                      className="group flex items-baseline justify-between rounded-lg px-2 py-1.5 transition-all duration-150 hover:translate-x-1 hover:bg-navy hover:text-photon"
+                      className="group flex items-baseline justify-between rounded-lg px-2.5 py-1.5 transition-all duration-150 hover:translate-x-1 hover:bg-navy hover:text-photon"
                     >
-                      <span className="font-display text-xl font-bold tracking-tight">
+                      <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
                         {item.label}
                       </span>
                       <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y tabular-nums">
@@ -251,33 +253,32 @@ export function Navbar() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
                 <a
-                  href={CLUB_CONFIG.instagramUrl}
+                  href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-phase-r hover:underline"
                 >
-                  <span>{CLUB_CONFIG.instagramHandle}</span>
+                  <span>{siteConfig.instagramHandle}</span>
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
-                <a
-                  href={CLUB_CONFIG.bitPatnaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-phase-r"
+                <Link
+                  href="/admin/"
+                  onClick={() => setOpenAtPath(null)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-navy/8 px-3 py-1 font-mono text-[11px] font-bold text-navy transition-colors hover:bg-navy hover:text-photon"
                 >
-                  <span>BIT Mesra Patna</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
+                  <ShieldCheck className="size-3.5" aria-hidden="true" />
+                  <span>Admin Panel</span>
+                </Link>
               </div>
 
               <div className="grid grid-cols-12 items-center gap-2 pt-4 font-mono text-[11px] text-slate-ink">
                 <div className="col-span-3 space-y-0.5 tabular-nums">
                   <p>[01–05]</p>
-                  <p>06 WINGS</p>
+                  <p>{data.batches.length} BATCHES</p>
                 </div>
                 <div className="col-span-5 space-y-0.5">
-                  <p className="font-bold text-navy">{CLUB_CONFIG.clubName} Club</p>
-                  <p>SPARK &amp; Wing Showcase</p>
+                  <p className="font-bold text-navy">{siteConfig.clubName} Club</p>
+                  <p>BIT Patna Showcase</p>
                 </div>
                 <div className="col-span-4 flex items-center justify-end gap-2">
                   <StarClusterSvg className="h-6 w-7" />

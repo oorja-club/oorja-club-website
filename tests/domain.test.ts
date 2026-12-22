@@ -4,6 +4,8 @@ import { CLUB_CONFIG } from "../src/config/club.ts";
 import { ACHIEVEMENTS_LIST } from "../src/content/achievements.ts";
 import { MAGAZINE_EDITION, MAGAZINE_HIGHLIGHTS } from "../src/content/magazine.ts";
 import {
+  ALL_MEMBERS_PROFILES,
+  CLUB_BATCHES_LIST,
   CLUB_MEMBERS_PROFILES,
   CLUB_MENTORS,
   CLUB_WINGS_LIST,
@@ -25,21 +27,28 @@ test("Club config exposes verified @oorjaclub.bitp metadata", () => {
   assert.ok(CLUB_CONFIG.bio.length > 20);
 });
 
-test("Showcase section data slices maintain valid structure and coverage", () => {
+test("Showcase section data slices maintain valid batch and wing structure", () => {
   assert.ok(ACHIEVEMENTS_LIST.length >= 4);
   assert.equal(ACHIEVEMENTS_LIST[0]?.featured, true);
   assert.equal(MAGAZINE_EDITION.title, "SPARK, Volume 1");
   assert.ok(MAGAZINE_EDITION.coverImage.startsWith("/brand/"));
   assert.ok(MAGAZINE_HIGHLIGHTS.length >= 3);
 
+  assert.equal(CLUB_BATCHES_LIST.length, 4);
   assert.equal(CLUB_WINGS_LIST.length, 6);
   assert.equal(CLUB_MENTORS.length, 3);
   assert.ok(CORE_TEAM_PROFILES.some((m) => m.name === "Nipun Sinha"));
   assert.ok(CORE_TEAM_PROFILES.some((m) => m.name === "Pranjal Bhattacharya"));
+  assert.ok(ALL_MEMBERS_PROFILES.length > CLUB_MEMBERS_PROFILES.length);
 
   const coveredWings = new Set(CLUB_MEMBERS_PROFILES.map((m) => m.wing));
   for (const wing of CLUB_WINGS_LIST) {
     assert.ok(coveredWings.has(wing), `Expected member slot coverage for wing: ${wing}`);
+  }
+
+  const coveredBatches = new Set(ALL_MEMBERS_PROFILES.map((m) => m.batch));
+  for (const batch of CLUB_BATCHES_LIST) {
+    assert.ok(coveredBatches.has(batch.name), `Expected member coverage for batch: ${batch.name}`);
   }
 });
 

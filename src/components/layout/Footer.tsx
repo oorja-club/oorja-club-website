@@ -1,8 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { CLUB_CONFIG } from "@/config/club";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
+import { useClubData } from "@/context/ClubDataContext";
 import { FooterWaveCanvas } from "@/components/layout/FooterWaveCanvas";
 import {
   OorjaApertureSvg,
@@ -11,6 +13,9 @@ import {
 } from "@/components/svg/PortalSvgs";
 
 export function Footer() {
+  const { data } = useClubData();
+  const siteConfig = data.siteConfig;
+
   return (
     <footer id="footer" className="relative overflow-hidden bg-void pt-8 pb-6 text-photon sm:pt-12 sm:pb-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -52,7 +57,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/#members" className="hover:text-photon transition-colors">
-                  Members
+                  Batch Members
                 </Link>
               </li>
               <li>
@@ -68,7 +73,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href={CLUB_CONFIG.bitPatnaUrl}
+                  href={siteConfig.bitPatnaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-photon transition-colors"
@@ -79,7 +84,7 @@ export function Footer() {
               </li>
               <li>
                 <p className="text-xs text-mist/85">
-                  {CLUB_CONFIG.address}
+                  {siteConfig.address}
                 </p>
               </li>
             </ul>
@@ -90,26 +95,35 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href={CLUB_CONFIG.instagramUrl}
+                  href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-photon hover:text-phase-y transition-colors"
                 >
-                  <span>Instagram {CLUB_CONFIG.instagramHandle}</span>
+                  <span>Instagram {siteConfig.instagramHandle}</span>
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${CLUB_CONFIG.email}`}
+                  href={`mailto:${siteConfig.email}`}
                   className="hover:text-photon transition-colors"
                 >
-                  {CLUB_CONFIG.email}
+                  {siteConfig.email}
                 </a>
+              </li>
+              <li>
+                <Link
+                  href="/admin/"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-phase-y/90 hover:text-phase-y transition-colors"
+                >
+                  <ShieldCheck className="size-3.5" aria-hidden="true" />
+                  <span>Admin Panel</span>
+                </Link>
               </li>
               <li className="pt-1 flex items-center gap-2 font-mono text-[11px] text-mist/85">
                 <StarClusterSvg className="h-5 w-6" />
-                <span>{CLUB_CONFIG.motto.toUpperCase()}</span>
+                <span>{siteConfig.motto.toUpperCase()}</span>
               </li>
             </ul>
           </div>
@@ -134,22 +148,20 @@ export function Footer() {
               />
             </div>
             <p className="text-xs text-mist/75 lg:text-right">
-              {CLUB_CONFIG.institute}
+              {siteConfig.institute}
             </p>
           </div>
         </div>
 
-        <div className="relative z-10 mt-10 flex flex-col gap-2 text-xs text-mist sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {CLUB_CONFIG.formalName}.
-          </p>
+        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 text-xs text-mist/75 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Oorja Club — BIT Patna.</p>
           <p>BIT Mesra — Patna Off-Campus</p>
         </div>
       </div>
 
       <div
         aria-hidden="true"
-        className="footer-busbar-glow pointer-events-none h-16 w-full"
+        className="footer-busbar-glow pointer-events-none relative mt-2 h-14 w-full"
       />
     </footer>
   );

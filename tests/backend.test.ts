@@ -1,0 +1,180 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createBackendServer } from "../backend/server.mjs";
+
+const TINY_PNG_DATA_URL =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+
+test("Backend server enforces auth, cascades batch renames, supports CRUD and uploads", async () => {
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oorja-backend-test-"));
+  const dataDir = path.join(tempRoot, "data");
+  const uploadsDir = path.join(tempRoot, "uploads");
+  const seedPath = path.resolve(process.cwd(), "public/data/club-data.json");
+
+  const app = createBackendServer({
+    rootDir: process.cwd(),
+    dataDir,
+    uploadsDir,
+    seedPath,
+    syncPublicJson: false,
+  });
+
+  await new Promise<void>((resolve) => app.server.listen(0, "127.0.0.1", () => resolve()));
+  const address = app.server.address();
+  assert.ok(address && typeof address === "object");
+  const baseUrl = `http://127.0.0.1:${address.port}`;
+
+  try {
+    // 1. Health & uninitialized status
+    const health = await fetch(`${baseUrl}/api/health`).then((r) => r.json());
+    assert.equal(health.ok, true);
+    assert.equal(health.engine, "sqlite");
+
+    const status0 = await fetch(`${baseUrl}/api/auth/status`).then((r) => r.json());
+    assert.equal(status0.configured, false);
+
+    // 2. Unauthenticated mutation rejected
+    const unauth = await fetch(`${baseUrl}/api/content/site`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tagline: "Unauthorized Change" }),
+    });
+    assert.equal(unauth.status, 401);
+
+    // 3. Initial setup + second setup rejected + login verification
+    const badSetup = await fetch(`${baseUrl}/api/auth/setup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "123" }),
+    });
+    assert.equal(badSetup.status, 400);
+
+    const setup = await fetch(`${baseUrl}/api/auth/setup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "oorja-admin-secret" }),
+    });
+    assert.equal(setup.status, 201);
+    const { token } = await setup.json();
+    assert.ok(token.length > 20);
+
+    const secondSetup = await fetch(`${baseUrl}/api/auth/setup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "another-password" }),
+    });
+    assert.equal(secondSetup.status, 409);
+
+    const badLogin = await fetch(`${baseUrl}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "wrong-password" }),
+    });
+    assert.equal(badLogin.status, 401);
+
+    const goodLogin = await fetch(`${baseUrl}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "oorja-admin-secret" }),
+    });
+    assert.equal(goodLogin.status, 200);
+    const authHeaders = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    };
+
+    // 4. Create batch + member + cascade rename batch
+    const batchRes = await fetch(`${baseUrl}/api/content/batches`, {
+      method: "POST",
+      headers: authHeaders,
+      body: JSON.stringify({
+        id: "batch-2k27",
+        name: "Batch 2K27",
+        subtitle: "Incoming Innovators",
+        status: "Active",
+        order: 5,
+      }),
+    });
+    assert.equal(batchRes.status, 201);
+
+    const memberRes = await fetch(`${baseUrl}/api/content/members`, {
+      method: "POST",
+      headers: authHeaders,
+      body: JSON.stringify({
+        id: "mem-test-2k27",
+        name: "Aarav Verma",
+        role: "Embedded Systems Member",
+        wing: "Technical & Innovation",
+        batch: "Batch 2K27",
+        detail: "Building grid telemetry prototypes.",
+        handle: "@aarav.bitp",
+        accent: "blue",
+        tier: "member",
+      }),
+    });
+    assert.equal(memberRes.status, 201);
+    const createdMember = (await memberRes.json()).member;
+    assert.equal(createdMember.initials, "AV");
+
+    const renameRes = await fetch(`${baseUrl}/api/content/batches/batch-2k27`, {
+      method: "PUT",
+      headers: authHeaders,
+      body: JSON.stringify({
+        name: "Batch 2027",
+        subtitle: "Renamed Cohort",
+      }),
+    });
+    assert.equal(renameRes.status, 200);
+
+    // 5. Image upload & static fetch
+    const uploadRes = await fetch(`${baseUrl}/api/upload`, {
+      method: "POST",
+      headers: authHeaders,
+      body: JSON.stringify({
+        filename: "Aarav Portrait",
+        dataUrl: TINY_PNG_DATA_URL,
+      }),
+    });
+    assert.equal(uploadRes.status, 201);
+    const { url: uploadUrl } = await uploadRes.json();
+    assert.ok(uploadUrl.startsWith("/uploads/"));
+
+    const uploadedFile = await fetch(`${baseUrl}${uploadUrl}`);
+    assert.equal(uploadedFile.status, 200);
+    assert.equal(uploadedFile.headers.get("content-type"), "image/png");
+
+    // 6. Verify content reflects batch rename cascade & filter query
+    const filtered = await fetch(
+      `${baseUrl}/api/content?batch=${encodeURIComponent("Batch 2027")}`
+    ).then((r) => r.json());
+    assert.equal(filtered.members.length, 1);
+    assert.equal(filtered.members[0].name, "Aarav Verma");
+    assert.equal(filtered.members[0].batch, "Batch 2027");
+
+    // 7. Site config & cleanup member delete
+    await fetch(`${baseUrl}/api/content/site`, {
+      method: "PUT",
+      headers: authHeaders,
+      body: JSON.stringify({ tagline: "Updated Live Tagline" }),
+    });
+    const delRes = await fetch(`${baseUrl}/api/content/members/mem-test-2k27`, {
+      method: "DELETE",
+      headers: authHeaders,
+    });
+    assert.equal(delRes.status, 200);
+
+    const finalContent = await fetch(`${baseUrl}/api/content`).then((r) => r.json());
+    assert.equal(finalContent.siteConfig.tagline, "Updated Live Tagline");
+    assert.ok(
+      !(finalContent.members as Array<{ id: string }>).some(
+        (m) => m.id === "mem-test-2k27"
+      )
+    );
+  } finally {
+    await app.close();
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+});

@@ -14,6 +14,14 @@ export interface ClubSiteConfig {
   clubRepoUrl: string;
 }
 
+export interface ClubBatch {
+  id: string;
+  name: string;
+  subtitle: string;
+  status: string;
+  order: number;
+}
+
 export interface AchievementItem {
   id: string;
   tag: string;
@@ -23,6 +31,16 @@ export interface AchievementItem {
   metric: string;
   featured?: boolean;
   tone: "red" | "gold" | "navy";
+}
+
+export interface MagazineEditionInfo {
+  title: string;
+  subtitle: string;
+  launchDate: string;
+  venue: string;
+  description: string;
+  coverImage: string;
+  ctaEmailSubject: string;
 }
 
 export interface MagazineHighlight {
@@ -61,4 +79,16 @@ export interface ClubMentorProfile {
   name: string;
   role: string;
   detail: string;
+}
+
+export interface ClubDataBundle {
+  siteConfig: ClubSiteConfig;
+  batches: ClubBatch[];
+  achievements: AchievementItem[];
+  magazine: {
+    edition: MagazineEditionInfo;
+    highlights: MagazineHighlight[];
+  };
+  mentors: ClubMentorProfile[];
+  members: ClubMemberProfile[];
 }

@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { CLUB_CONFIG } from "@/config/club";
 import { withBasePath } from "@/lib/assets";
+import { useClubData } from "@/context/ClubDataContext";
 import { HeroScrollChoreography } from "@/components/transitions/HeroScrollChoreography";
 import {
   CircleArrowSvg,
@@ -14,6 +14,8 @@ import {
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
+  const { data } = useClubData();
+  const siteConfig = data.siteConfig;
 
   const enter = (delay: number) =>
     prefersReduced
@@ -42,7 +44,7 @@ export function HeroSection() {
                 className="size-10 rounded-full bg-white p-0.5 object-cover shadow-sm ring-1 ring-navy/15 sm:size-13"
               />
               <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-ink sm:text-xs sm:tracking-[0.2em]">
-                BIT MESRA · PATNA CAMPUS
+                {siteConfig.institute.toUpperCase()}
               </span>
               <Image
                 src={withBasePath("/brand/bit-mesra-seal.webp")}
@@ -57,7 +59,7 @@ export function HeroSection() {
 
           <motion.div {...enter(0.08)} className="mt-5 space-y-5">
             <h1 className="sr-only">
-              Oorja Club — BIT Mesra Patna | Energy, Innovation, Technology &amp; Creativity
+              {siteConfig.formalName} | Energy, Innovation, Technology &amp; Creativity
             </h1>
             <div className="mx-auto flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
               <OorjaApertureSvg
@@ -71,7 +73,7 @@ export function HeroSection() {
             </div>
 
             <p className="mx-auto max-w-[44ch] text-base leading-relaxed text-slate-ink sm:text-xl">
-              {CLUB_CONFIG.bio}
+              {siteConfig.bio}
             </p>
           </motion.div>
 
@@ -80,16 +82,16 @@ export function HeroSection() {
             className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:mt-7 sm:flex-row sm:gap-3"
           >
             <a
-              href={CLUB_CONFIG.instagramUrl}
+              href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-photon shadow-[0_14px_30px_-10px_rgba(0,24,64,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-phase-r sm:w-auto touch-manipulation"
             >
-              <span>Follow {CLUB_CONFIG.instagramHandle}</span>
+              <span>Follow {siteConfig.instagramHandle}</span>
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
             <a
-              href={`mailto:${CLUB_CONFIG.email}`}
+              href={`mailto:${siteConfig.email}`}
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-b hover:text-phase-b sm:w-auto touch-manipulation"
             >
               <Mail className="size-4" aria-hidden="true" />
@@ -129,7 +131,7 @@ export function HeroSection() {
 
       <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
         <span className="font-mono text-xs text-slate-ink">
-          {CLUB_CONFIG.motto.toUpperCase()}
+          {siteConfig.motto.toUpperCase()}
         </span>
 
         <a

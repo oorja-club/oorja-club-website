@@ -6,6 +6,7 @@
   "description": "Official web platform for Oorja — Electrical & Electronics Engineering Club, BIT Mesra Off-Campus Patna",
   "scripts": {
     "dev": "next dev --turbopack",
+    "backend": "node backend/server.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

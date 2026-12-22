@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ChamferVectorFrame, FolderTabSvg } from "@/components/svg/PortalSvgs";
 import { cn } from "@/lib/cn";
 
 export interface ClubInfoCardProps {
@@ -11,7 +10,6 @@ export interface ClubInfoCardProps {
   meta: string;
   tone?: "red" | "gold" | "navy" | "void";
   surface?: "light" | "dark" | "red-scanline";
-  frame?: "top-right" | "double-notch" | "octa";
   action?: {
     label: string;
     href: string;
@@ -22,8 +20,8 @@ export interface ClubInfoCardProps {
 }
 
 /**
- * Disciplined PortalGL-inspired info card pairing consistent surface contrast,
- * bevel-aligned vector frames without background bleed, and understated phase indicators.
+ * Clean, readable architectural info card with disciplined Oorja accents
+ * and smooth hover lift — built for clarity across light and dark sections.
  */
 export function ClubInfoCard({
   tabLabel,
@@ -33,21 +31,12 @@ export function ClubInfoCard({
   meta,
   tone = "navy",
   surface = "light",
-  frame = "top-right",
   action,
   extraSlot,
   className,
 }: ClubInfoCardProps) {
   const isFeaturedDark = surface === "red-scanline";
   const isDark = surface === "dark" || isFeaturedDark;
-
-  const strokeColor = isFeaturedDark
-    ? "#B91C1C"
-    : isDark
-      ? "#233A6B"
-      : "#C8D4E6";
-
-  const bgColor = isFeaturedDark ? "#150912" : isDark ? "#09152E" : "#FFFFFF";
 
   const dotClass =
     tone === "red"
@@ -60,131 +49,114 @@ export function ClubInfoCard({
           ? "bg-arc-blue"
           : "bg-phase-b";
 
-  const badgeTextClass = isFeaturedDark
-    ? "text-[#FDE68A]"
-    : isDark
-      ? "text-[#9FC1F5]"
-      : tone === "red"
-        ? "text-[#9E1320]"
-        : tone === "gold"
-          ? "text-[#854D0E]"
-          : "text-[#003594]";
-
-  const linkClass = isDark
-    ? "text-[#FDE68A] hover:text-photon"
-    : "text-navy hover:text-phase-r";
-
   return (
-    <div
+    <article
       className={cn(
-        "group min-w-0 flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1.5 active:scale-[0.99]",
+        "group relative min-w-0 flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border p-5 transition-all duration-300 ease-out hover:-translate-y-1 sm:p-6",
+        isFeaturedDark
+          ? "border-[#B91C1C]/45 bg-gradient-to-br from-[#170A14] via-[#0B142E] to-[#081228] text-photon shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)] hover:border-[#E11D48]/65"
+          : isDark
+            ? "border-white/12 bg-[#09152E] text-photon shadow-[0_16px_36px_-24px_rgba(0,0,0,0.75)] hover:border-white/25 hover:bg-[#0B1A38]"
+            : "border-navy/12 bg-white text-navy shadow-[0_12px_30px_-20px_rgba(0,24,64,0.16)] hover:border-navy/25 hover:shadow-[0_18px_36px_-20px_rgba(0,24,64,0.22)]",
         className
       )}
     >
-      <div className="transition-transform duration-300 ease-out group-hover:translate-x-1">
-        <FolderTabSvg
-          label={tabLabel}
-          tone={isFeaturedDark ? "red" : tone}
-          surface={isDark ? "dark" : "light"}
+      {isFeaturedDark ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-phase-r via-phase-y to-transparent"
         />
-      </div>
-      <ChamferVectorFrame
-        variant={frame}
-        strokeColor={strokeColor}
-        bgColor={bgColor}
-        className={cn(
-          "flex-1 p-4 sm:p-6 lg:p-7",
-          isDark
-            ? "text-photon shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
-            : "text-navy shadow-[0_16px_36px_-24px_rgba(0,24,64,0.16)]"
-        )}
-      >
-        <div className="flex h-full flex-col justify-between gap-3.5 sm:gap-5">
-          <div className="space-y-2 sm:space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span
-                className={cn(
-                  "inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-wide",
-                  isFeaturedDark &&
-                    "rounded-md border border-white/15 bg-white/8 px-2.5 py-0.5",
-                  badgeTextClass
-                )}
-              >
-                <span
-                  className={cn("size-1.5 shrink-0 rounded-full", dotClass)}
-                  aria-hidden="true"
-                />
-                <span>{badge}</span>
-              </span>
-            </div>
+      ) : null}
 
-            <h3
-              className={cn(
-                "font-display text-lg font-extrabold leading-snug sm:text-xl lg:text-2xl",
-                isDark ? "text-photon" : "text-navy"
-              )}
-            >
-              {title}
-            </h3>
-
-            <p
-              className={cn(
-                "text-xs leading-relaxed sm:text-sm",
-                isDark ? "text-[#C7D6EE]" : "text-slate-ink"
-              )}
-            >
-              {summary}
-            </p>
-
-            {extraSlot}
-          </div>
-
-          <div
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span
             className={cn(
-              "flex flex-wrap items-center justify-between gap-2 border-t border-dashed pt-2.5 sm:pt-3.5 font-mono text-[11px] sm:text-xs",
-              isDark ? "border-white/16" : "border-navy/16"
+              "inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider uppercase",
+              isDark ? "text-[#9FC1F5]" : "text-slate-ink"
             )}
           >
-            <span className={cn(isDark ? "text-[#9FB4D6]" : "text-[#475569]")}>
-              {meta}
-            </span>
+            <span className={cn("size-2 shrink-0 rounded-full", dotClass)} aria-hidden="true" />
+            <span>{tabLabel}</span>
+          </span>
 
-            {action ? (
-              action.external ? (
-                <a
-                  href={action.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "group/link inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
-                    linkClass
-                  )}
-                >
-                  <span>{action.label}</span>
-                  <ArrowUpRight
-                    className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              ) : (
-                <a
-                  href={action.href}
-                  className={cn(
-                    "group/link inline-flex items-center gap-1 font-bold hover:underline underline-offset-4 transition-colors",
-                    linkClass
-                  )}
-                >
-                  <span>{action.label}</span>
-                  <ArrowRight
-                    className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              )
-            ) : null}
-          </div>
+          <span
+            className={cn(
+              "rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wide tabular-nums",
+              isFeaturedDark
+                ? "border-[#D80000]/45 bg-[#2A0E17] text-[#FDE68A]"
+                : isDark
+                  ? "border-white/12 bg-white/6 text-[#C7D6EE]"
+                  : "border-navy/12 bg-studio-bright text-navy"
+            )}
+          >
+            {badge}
+          </span>
         </div>
-      </ChamferVectorFrame>
-    </div>
+
+        <h3
+          className={cn(
+            "font-display text-lg font-extrabold leading-snug text-balance sm:text-xl",
+            isDark ? "text-photon" : "text-navy"
+          )}
+        >
+          {title}
+        </h3>
+
+        <p
+          className={cn(
+            "text-sm leading-relaxed text-pretty",
+            isDark ? "text-[#C7D6EE]" : "text-slate-ink"
+          )}
+        >
+          {summary}
+        </p>
+
+        {extraSlot}
+      </div>
+
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 font-mono text-[11px] sm:text-xs",
+          isDark ? "border-white/10 text-[#9FB4D6]" : "border-navy/10 text-[#475569]"
+        )}
+      >
+        <span>{meta}</span>
+
+        {action ? (
+          action.external ? (
+            <a
+              href={action.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "group/link inline-flex items-center gap-1 font-bold underline-offset-4 hover:underline transition-colors",
+                isDark ? "text-[#FDE68A] hover:text-photon" : "text-navy hover:text-phase-r"
+              )}
+            >
+              <span>{action.label}</span>
+              <ArrowUpRight
+                className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          ) : (
+            <a
+              href={action.href}
+              className={cn(
+                "group/link inline-flex items-center gap-1 font-bold underline-offset-4 hover:underline transition-colors",
+                isDark ? "text-[#FDE68A] hover:text-photon" : "text-navy hover:text-phase-r"
+              )}
+            >
+              <span>{action.label}</span>
+              <ArrowRight
+                className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          )
+        ) : null}
+      </div>
+    </article>
   );
 }

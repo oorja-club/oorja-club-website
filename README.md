@@ -14,32 +14,32 @@
 
 ---
 
-## Showcase Flow
+## Showcase Architecture
 
 1. **Front Showcase:** Official circular crests, 3D luminous orbiting stage (`PortalStage`), interactive WebAudio ambient toggle, and club positioning.
-2. **Achievements (`#achievements`):** Asymmetric Bento cards highlighting Oorja's October 2026 BIT Patna inauguration with IIC and structured milestone slots.
-3. **Club Magazine (`#magazine`):** Interactive scroll-driven **SPARK, Volume 1** edition showcase (`public/brand/spark-showcase.webp`) and feature article slots.
-4. **Core Team (`#core-team`):** Faculty Mentors strip (`Dr. Shradha Kishore`, `Dr. Adhishree`, `Mr. R. K. Mishra`) paired with OORJA ’27 leadership portrait/detail cards (`MemberProfileCard`).
-5. **Members (`#members`):** Interactive **All Wings + 6 Wing Filter Bar** across `Executive Team`, `Technical & Innovation`, `Creativity`, `Cultural & Recreational`, `Networking & Mentorship`, and `Finance Team`.
-6. **Social Media & Connect (`#connect`):** Direct links to `@oorjaclub.bitp`, one-click copyable `oorjaclubbitp@gmail.com` desk, and BIT Mesra Patna Campus details.
+2. **Achievements (`#achievements`):** Clean milestone showcase spotlighting Oorja's October 2026 BIT Patna inauguration with IIC and structured milestone slots.
+3. **Club Magazine (`#magazine`):** Interactive scroll-driven **SPARK, Volume 1** showcase (`public/brand/spark-showcase.webp`) and feature article cards.
+4. **Core Team (`#core-team`):** Faculty Mentors strip (`Dr. Shradha Kishore`, `Dr. Adhishree`, `Mr. R. K. Mishra`) alongside OORJA ’27 leadership cards.
+5. **Batch-Wise Member Directory (`#members`):** Organized cohort-by-cohort (`Batch 2K23`, `Batch 2K24`, `Batch 2K25`, `Batch 2K26`) with gliding Batch filter tabs, Wing filters, and live search.
+6. **Social Media & Connect (`#connect`):** Direct links to `@oorjaclub.bitp`, one-click copyable `oorjaclubbitp@gmail.com`, and BIT Mesra Patna Campus details.
+7. **Admin Panel (`/admin/`) & Backend (`backend/`):** Node + SQLite (`node:sqlite`) REST API + Admin workspace for updating batches, batch-wise members, portraits, core mentors, achievements, magazine, and club contact info — plus direct GitHub Pages publishing and JSON export.
 
-## Visual Foundation
+## Local Development & Backend
 
-- **Brand Palette (`public/brand/oorja-emblem.png`):** Studio Light (`#EAECEF` / `#F5F6F8`), Deep Navy (`#001840`), Midnight Void (`#030A1C`), Signal Red (`#D80000`), Electric Gold (`#F8C000`), and Cobalt Blue (`#0040B0` / `#1E6BFF`).
-- **Component System:** PortalGL-inspired non-scaling chamfer frames (`ChamferVectorFrame`, `FolderTabSvg`), surface-aware `ClubInfoCard`, and portrait/detail `MemberProfileCard`.
+```bash
+npm install
+
+# Terminal 1: Start Node + SQLite Backend API (http://localhost:4000)
+npm run backend
+
+# Terminal 2: Start Next.js Frontend (http://localhost:3000)
+npm run dev
+```
+
+Visit `http://localhost:3000/admin` to set an initial admin passcode (or configure `OORJA_ADMIN_PASSWORD` in `.env` from `.env.example`) and manage all club data live.
 
 ## Connect
 
 - **Instagram:** [@oorjaclub.bitp](https://www.instagram.com/oorjaclub.bitp/)
 - **Email:** [oorjaclubbitp@gmail.com](mailto:oorjaclubbitp@gmail.com)
 - **Campus:** BIT Mesra — Patna Off-Campus, PO BV College, Near JPNI Airport, Patna – 800014
-
-<details>
-<summary>Local Preview</summary>
-
-```bash
-npm install
-npm run dev
-```
-
-</details>

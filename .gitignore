@@ -15,5 +15,11 @@ shots/
 
 # Local environment & OS files
 .env*
+!.env.example
 .DS_Store
 *.log
+
+# Backend local runtime database & keys (club-data.json stays tracked)
+backend/data/
+public/uploads/*
+!public/uploads/.gitkeep

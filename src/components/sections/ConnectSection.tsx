@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
-import { CLUB_CONFIG } from "@/config/club";
+import { useClubData } from "@/context/ClubDataContext";
 import { ClubInfoCard } from "@/components/cards/ClubInfoCard";
 import {
   OORJA_EASE,
@@ -14,11 +14,13 @@ import { cn } from "@/lib/cn";
 
 export function ConnectSection() {
   const prefersReduced = useReducedMotion();
+  const { data } = useClubData();
+  const siteConfig = data.siteConfig;
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(CLUB_CONFIG.email);
+      await navigator.clipboard.writeText(siteConfig.email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -44,7 +46,7 @@ export function ConnectSection() {
     <section
       id="connect"
       aria-labelledby="connect-heading"
-      className="relative z-30 overflow-x-clip border-t border-navy/10 bg-studio-crosshair py-12 text-navy sm:py-24 lg:py-32"
+      className="relative z-30 overflow-x-clip border-t border-navy/10 bg-studio-crosshair py-14 text-navy sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <RevealHeaderBlock
@@ -63,30 +65,29 @@ export function ConnectSection() {
             </h2>
             <p className="text-sm leading-relaxed text-slate-ink text-pretty sm:text-base lg:text-lg">
               Follow event announcements, reach our student team for collaborations or
-              SPARK contributions, or visit us on BIT Mesra Patna Campus.
+              SPARK contributions, or visit us on {siteConfig.institute}.
             </p>
           </div>
 
           <span className="font-mono text-xs font-semibold text-navy">
-            {CLUB_CONFIG.motto.toUpperCase()}
+            {siteConfig.motto.toUpperCase()}
           </span>
         </RevealHeaderBlock>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 md:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 md:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           <motion.div {...reveal(0)} className="h-full">
             <ClubInfoCard
               className="h-full"
               tabLabel="SOC-01 // INSTAGRAM"
               badge="PRIMARY FEED"
-              title={CLUB_CONFIG.instagramHandle}
+              title={siteConfig.instagramHandle}
               summary="Event announcements, OORJA '27 updates, showcase reels, and live highlight drops directly from campus."
               meta="Official Club Profile"
               tone="red"
               surface="light"
-              frame="top-right"
               action={{
                 label: "Open Instagram",
-                href: CLUB_CONFIG.instagramUrl,
+                href: siteConfig.instagramUrl,
                 external: true,
               }}
             />
@@ -97,15 +98,14 @@ export function ConnectSection() {
               className="h-full"
               tabLabel="CON-02 // CLUB DESK"
               badge="DIRECT EMAIL"
-              title={CLUB_CONFIG.email}
+              title={siteConfig.email}
               summary="Reach out for student induction, speaker sessions, inter-club collaborations, or SPARK magazine submissions."
               meta="Verified Club Inbox"
               tone="gold"
               surface="light"
-              frame="double-notch"
               action={{
                 label: "Compose Email",
-                href: `mailto:${CLUB_CONFIG.email}`,
+                href: `mailto:${siteConfig.email}`,
               }}
               extraSlot={
                 <div className="pt-1">
@@ -157,15 +157,14 @@ export function ConnectSection() {
               className="h-full"
               tabLabel="LOC-03 // CAMPUS"
               badge="BIT PATNA CHAPTER"
-              title="BIT Mesra · Patna Campus"
-              summary={CLUB_CONFIG.address}
+              title={siteConfig.institute}
+              summary={siteConfig.address}
               meta="Department & Student Body"
               tone="navy"
               surface="light"
-              frame="top-right"
               action={{
                 label: "Campus Portal",
-                href: CLUB_CONFIG.bitPatnaUrl,
+                href: siteConfig.bitPatnaUrl,
                 external: true,
               }}
             />
