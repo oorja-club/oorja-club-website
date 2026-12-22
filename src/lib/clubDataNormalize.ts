@@ -10,39 +10,33 @@ import type {
 export const DEFAULT_SECTION_SETTINGS: SiteSectionsConfig = {
   announcements: {
     visible: true,
-    heading: "Announcements & Campus Notices",
-    subtitle:
-      "Live updates, induction openings, workshop schedules, and official notices published by the Oorja team.",
+    heading: "Announcements",
+    subtitle: "Inductions, workshops, and campus notices.",
   },
   achievements: {
     visible: true,
-    heading: "Built Around Student Milestones",
-    subtitle:
-      "From Oorja's formal BIT Patna inauguration with IIC to technical showcases, interdisciplinary workshops, and campus recognition.",
+    heading: "Milestones",
+    subtitle: "Key launches, builds, and campus moments.",
   },
   magazine: {
     visible: true,
     heading: "SPARK, Volume 1",
-    subtitle:
-      "Official Club Magazine — student writing across energy systems, campus builds, design craft, and inaugural highlights.",
+    subtitle: "Student writing on energy, tech, and design.",
   },
   coreTeam: {
     visible: true,
-    heading: "Leadership Guiding Oorja",
-    subtitle:
-      "Faculty guidance alongside OORJA ’27 student leads and founding presidential mentorship.",
+    heading: "Core Team",
+    subtitle: "Faculty mentors and OORJA ’27 student leads.",
   },
   members: {
     visible: true,
-    heading: "Members Organized by Batch",
-    subtitle:
-      "Explore Oorja's cohorts batch-by-batch, filter across all six wings, or search contributors across campus.",
+    heading: "Members",
+    subtitle: "Filter by batch or wing across campus.",
   },
   connect: {
     visible: true,
-    heading: "Stay Connected with Oorja",
-    subtitle:
-      "Follow event drops, send a note to the club inbox, contribute to SPARK, or visit us at BIT Mesra Patna.",
+    heading: "Connect",
+    subtitle: "Follow updates, email the desk, or visit us on campus.",
   },
 };
 
@@ -76,15 +70,15 @@ export function normalizeSiteConfig(
     heroExploreLabel:
       incoming?.heroExploreLabel?.trim() ||
       fallback.heroExploreLabel ||
-      "Explore Announcements & Showcase",
+      "Explore",
     footerBlurb:
       incoming?.footerBlurb?.trim() ||
       fallback.footerBlurb ||
-      "BIT Mesra — Patna Off-Campus",
+      "Patna Off-Campus",
     connectPrimaryHeading:
       incoming?.connectPrimaryHeading?.trim() ||
       fallback.connectPrimaryHeading ||
-      "Send a Note to Oorja Team",
+      "Send a message",
     connectFormEnabled:
       incoming?.connectFormEnabled ?? fallback.connectFormEnabled ?? true,
     sections: {

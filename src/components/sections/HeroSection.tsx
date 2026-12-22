@@ -36,24 +36,24 @@ export function HeroSection() {
         };
 
   return (
-    <section className="relative flex min-h-[calc(100svh-0.5rem)] flex-col justify-between bg-studio pt-24 pb-7 sm:min-h-[calc(100vh-1.5rem)] sm:pt-30 sm:pb-10">
+    <section className="relative flex min-h-svh flex-col justify-between bg-studio pt-20 pb-5 sm:pt-24 sm:pb-8">
       <HeroScrollChoreography>
         <div className="relative z-30 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div
             {...enter(0)}
-            className="flex flex-col items-center justify-center gap-3"
+            className="flex flex-col items-center justify-center gap-2.5 sm:gap-3"
           >
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
               <Image
                 src={withBasePath("/brand/oorja-crest.webp")}
                 alt="Official Oorja Club Crest"
-                width={52}
-                height={52}
+                width={48}
+                height={48}
                 priority
-                className="size-10 rounded-full bg-white p-0.5 object-cover shadow-sm ring-1 ring-navy/15 sm:size-12"
+                className="size-9 rounded-full bg-white p-0.5 object-cover ring-1 ring-navy/12 sm:size-11"
               />
-              <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-ink sm:text-xs sm:tracking-[0.2em]">
-                {siteConfig.institute.toUpperCase()}
+              <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-ink sm:text-xs">
+                {siteConfig.institute}
               </span>
               <Image
                 src={withBasePath("/brand/bit-mesra-seal.webp")}
@@ -61,14 +61,14 @@ export function HeroSection() {
                 width={40}
                 height={40}
                 priority
-                className="size-8 rounded-full object-cover shadow-sm ring-1 ring-navy/15 sm:size-10"
+                className="size-8 rounded-full object-cover ring-1 ring-navy/12 sm:size-10"
               />
             </div>
 
             {pinnedAnnouncement ? (
               <a
                 href="#announcements"
-                className="group inline-flex max-w-full items-center gap-2 rounded-full border border-navy/14 bg-white px-3.5 py-1.5 text-left shadow-xs transition-colors hover:border-phase-r"
+                className="group inline-flex max-w-full items-center gap-2 rounded-full border border-navy/12 bg-white px-3.5 py-1.5 text-left transition-colors hover:border-phase-r"
               >
                 <span className="relative flex size-2 shrink-0" aria-hidden="true">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-phase-r opacity-60" />
@@ -86,35 +86,35 @@ export function HeroSection() {
             ) : null}
           </motion.div>
 
-          <motion.div {...enter(0.06)} className="mt-5 space-y-4 sm:space-y-5">
+          <motion.div {...enter(0.06)} className="mt-4 space-y-3.5 sm:mt-6 sm:space-y-4">
             <h1 className="sr-only">
               {siteConfig.formalName} | {siteConfig.tagline}
             </h1>
-            <div className="mx-auto flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-6">
+            <div className="mx-auto flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
               <OorjaApertureSvg
-                className="size-11 sm:size-14 shrink-0 animate-spin-slow"
+                className="size-10 shrink-0 animate-spin-slow sm:size-14"
                 variant="ryb"
               />
               <OorjaWordmarkSvg
-                className="w-full max-w-[300px] sm:max-w-[500px] h-auto"
+                className="h-auto w-full max-w-[290px] sm:max-w-[500px]"
                 theme="light"
               />
             </div>
 
-            <p className="mx-auto max-w-[46ch] text-base leading-relaxed text-slate-ink sm:text-xl">
+            <p className="mx-auto max-w-[44ch] text-base leading-relaxed text-slate-ink text-pretty sm:text-lg">
               {siteConfig.bio}
             </p>
           </motion.div>
 
           <motion.div
             {...enter(0.12)}
-            className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:mt-7 sm:flex-row sm:gap-3"
+            className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:mt-6 sm:flex-row sm:gap-3"
           >
             <a
               href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-photon shadow-[0_14px_30px_-10px_rgba(0,24,64,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-phase-r sm:w-auto touch-manipulation"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-photon shadow-[0_12px_26px_-10px_rgba(0,24,64,0.4)] transition-transform hover:-translate-y-0.5 hover:bg-phase-r sm:w-auto touch-manipulation"
             >
               <span>
                 {siteConfig.heroPrimaryCtaLabel || `Follow ${siteConfig.instagramHandle}`}
@@ -123,7 +123,7 @@ export function HeroSection() {
             </a>
             <a
               href="#connect"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-b hover:text-phase-b sm:w-auto touch-manipulation"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-navy/18 bg-white px-6 text-sm font-semibold text-navy transition-colors hover:border-phase-b hover:text-phase-b sm:w-auto touch-manipulation"
             >
               <Mail className="size-4" aria-hidden="true" />
               <span>{siteConfig.heroSecondaryCtaLabel || "Contact Oorja"}</span>
@@ -132,10 +132,10 @@ export function HeroSection() {
         </div>
       </HeroScrollChoreography>
 
-      {/* DOM-Tracked 3D Luminous Orbital Discs — bounded height on all viewports so it never overlaps footer controls */}
+      {/* DOM-Tracked 3D Luminous Orbital Discs */}
       <div
         data-portal-scene="hero-discs"
-        className="relative mx-auto my-6 min-h-[15rem] w-full max-w-6xl px-4 sm:my-7 sm:h-56 sm:min-h-0 lg:h-64"
+        className="relative mx-auto my-4 min-h-52 w-full max-w-6xl px-4 sm:my-6 sm:h-52 sm:min-h-0 lg:h-60"
       >
         <div className="portal-fallback grid h-full grid-cols-2 place-items-center gap-y-5 gap-x-4 py-2 sm:grid-cols-4 sm:gap-4 sm:py-0 transition-opacity duration-300">
           {[
@@ -176,18 +176,16 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3.5 px-4 pt-2 sm:flex-row sm:px-6 lg:px-8">
+      <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2.5 px-4 pt-1 sm:flex-row sm:px-6 lg:px-8">
         <span className="font-mono text-xs tracking-wide text-slate-ink">
           {siteConfig.motto.toUpperCase()}
         </span>
 
         <a
           href={exploreTarget}
-          className="inline-flex min-h-10 items-center gap-2.5 rounded-full border border-navy/15 bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-sm transition-colors hover:border-phase-r hover:text-phase-r focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-r"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-navy/14 bg-white px-4 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-phase-r hover:text-phase-r focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-r"
         >
-          <span>
-            {siteConfig.heroExploreLabel || "Explore Updates & Achievements"}
-          </span>
+          <span>{siteConfig.heroExploreLabel || "Explore"}</span>
           <span className="animate-breathe-cue inline-flex items-center">
             <CircleArrowSvg direction="down" className="size-5 text-navy" />
           </span>

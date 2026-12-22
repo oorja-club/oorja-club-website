@@ -23,33 +23,35 @@ function buildInductionDisc(
   const outerGeo = tracker.track(new THREE.CylinderGeometry(1.06, 1.06, 0.09, 48));
   const outerMat = tracker.track(
     new THREE.MeshStandardMaterial({
-      color: 0x001840,
-      metalness: 0.88,
-      roughness: 0.2,
+      color: 0x0a2b63,
+      metalness: 0.35,
+      roughness: 0.42,
     })
   );
   const disk = new THREE.Mesh(outerGeo, outerMat);
   disk.rotation.x = Math.PI / 2;
   group.add(disk);
 
-  const rimGeo = tracker.track(new THREE.TorusGeometry(1.06, 0.06, 16, 64));
+  const rimGeo = tracker.track(new THREE.TorusGeometry(1.06, 0.065, 16, 64));
   const rimMat = tracker.track(
     new THREE.MeshStandardMaterial({
       color: accentHex,
-      metalness: 0.9,
-      roughness: 0.15,
+      metalness: 0.25,
+      roughness: 0.28,
       emissive: accentHex,
-      emissiveIntensity: 0.26,
+      emissiveIntensity: 0.32,
     })
   );
   group.add(new THREE.Mesh(rimGeo, rimMat));
 
-  const coilGeo = tracker.track(new THREE.TorusGeometry(0.62, 0.036, 12, 48));
+  const coilGeo = tracker.track(new THREE.TorusGeometry(0.62, 0.04, 12, 48));
   const coilMat = tracker.track(
     new THREE.MeshStandardMaterial({
       color: secondaryHex,
-      metalness: 0.9,
-      roughness: 0.16,
+      metalness: 0.3,
+      roughness: 0.28,
+      emissive: secondaryHex,
+      emissiveIntensity: 0.16,
     })
   );
   const coil = new THREE.Mesh(coilGeo, coilMat);
@@ -60,8 +62,8 @@ function buildInductionDisc(
   const hubMat = tracker.track(
     new THREE.MeshStandardMaterial({
       color: 0xf5f6f8,
-      metalness: 0.78,
-      roughness: 0.25,
+      metalness: 0.18,
+      roughness: 0.32,
     })
   );
   const hub = new THREE.Mesh(hubGeo, hubMat);
@@ -84,14 +86,14 @@ export function createPortalScenes(
   const camera = new THREE.PerspectiveCamera(34, 2.2, 0.1, 60);
   camera.position.set(0, 0, 8.6);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 1.4));
-  const key = new THREE.DirectionalLight(0xf8c000, 2.6);
-  key.position.set(5, 4, 6);
+  scene.add(new THREE.AmbientLight(0xffffff, 2.0));
+  const key = new THREE.DirectionalLight(0xfff4d6, 2.2);
+  key.position.set(4, 5, 8);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0x1e6bff, 2.3);
-  fill.position.set(-5, -2, 4);
+  const fill = new THREE.DirectionalLight(0x9ec5ff, 1.8);
+  fill.position.set(-5, -2, 6);
   scene.add(fill);
-  const redSpot = new THREE.PointLight(0xd80000, 15, 16);
+  const redSpot = new THREE.PointLight(0xd80000, 10, 16);
   redSpot.position.set(0, 2, 4);
   scene.add(redSpot);
 

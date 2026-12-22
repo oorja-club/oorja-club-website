@@ -15,51 +15,51 @@
     "clubRepoUrl": "https://github.com/oorja-club/oorja-club-website",
     "heroPrimaryCtaLabel": "Follow @oorjaclub.bitp",
     "heroSecondaryCtaLabel": "Contact Oorja",
-    "heroExploreLabel": "Explore Updates & Achievements",
-    "footerBlurb": "BIT Mesra — Patna Off-Campus",
-    "connectPrimaryHeading": "Send a Note to Oorja Team",
+    "heroExploreLabel": "Explore",
+    "footerBlurb": "Patna Off-Campus",
+    "connectPrimaryHeading": "Send a message",
     "connectFormEnabled": true,
     "sections": {
       "announcements": {
         "visible": true,
-        "heading": "Announcements & Campus Notices",
-        "subtitle": "Live updates, induction openings, workshop schedules, and official notices published by the Oorja team."
+        "heading": "Announcements",
+        "subtitle": "Inductions, workshops, and campus notices."
       },
       "achievements": {
         "visible": true,
-        "heading": "Built Around Student Milestones",
-        "subtitle": "Starting from Oorja's formal BIT Patna inauguration with IIC and growing across technical builds, workshops, and campus spotlights."
+        "heading": "Milestones",
+        "subtitle": "Key launches, builds, and campus moments."
       },
       "magazine": {
         "visible": true,
         "heading": "SPARK, Volume 1",
-        "subtitle": "Official Club Magazine — student writing across energy systems, campus builds, design craft, and inaugural launch reflections."
+        "subtitle": "Student writing on energy, tech, and design."
       },
       "coreTeam": {
         "visible": true,
-        "heading": "Leadership Guiding Oorja",
-        "subtitle": "Faculty mentors guiding OORJA ’27 student leadership and all six student wings."
+        "heading": "Core Team",
+        "subtitle": "Faculty mentors and OORJA ’27 student leads."
       },
       "members": {
         "visible": true,
-        "heading": "Members Organized by Batch",
-        "subtitle": "Browse Oorja cohorts batch-by-batch, filter by student wing, or search contributors across campus."
+        "heading": "Members",
+        "subtitle": "Filter by batch or wing across campus."
       },
       "connect": {
         "visible": true,
-        "heading": "Stay Connected with Oorja",
-        "subtitle": "Follow event drops, send a note to the club desk, contribute to SPARK, or visit us on campus."
+        "heading": "Connect",
+        "subtitle": "Follow updates, email the desk, or visit us on campus."
       }
     }
   },
   "announcements": [
     {
       "id": "ann-oorja-27-inductions",
-      "title": "OORJA ’27 Wing Inductions & Project Calls Open",
-      "summary": "Students across Batch 2K25 and 2K26 interested in Technical & Innovation, Creativity, Editorial, Cultural, or Mentorship tracks can reach out via the campus connect form.",
+      "title": "OORJA ’27 Inductions Open",
+      "summary": "Batch 2K25 and 2K26 students can apply across Technical, Creativity, Editorial, Cultural, or Mentorship wings.",
       "category": "Recruitment",
-      "dateLabel": "ACTIVE NOW",
-      "ctaLabel": "Apply via Inbox",
+      "dateLabel": "Open now",
+      "ctaLabel": "Apply",
       "ctaUrl": "#connect",
       "pinned": true,
       "active": true,
@@ -68,10 +68,10 @@
     },
     {
       "id": "ann-spark-vol-1-archive",
-      "title": "SPARK Volume 1 — Inaugural Publication Spotlight",
-      "summary": "Explore featured articles from SPARK Volume 1 and submit technical essays or visual spreads for the upcoming edition through the club desk.",
+      "title": "SPARK Volume 1 Spotlight",
+      "summary": "Read inaugural highlights and pitch essays or artwork for the next issue.",
       "category": "Magazine",
-      "dateLabel": "PUBLICATION",
+      "dateLabel": "Vol. 1",
       "ctaLabel": "Open Magazine",
       "ctaUrl": "#magazine",
       "pinned": false,
@@ -81,10 +81,10 @@
     },
     {
       "id": "ann-workshop-showcase",
-      "title": "EEE Innovation & Hands-On Hardware Showcase Prep",
-      "summary": "Cross-wing hardware prototypes, simulation demos, and power-electronics mini builds are underway at the BIT Patna campus lab.",
+      "title": "Hardware Showcase Prep",
+      "summary": "Power-electronics demos and microcontroller builds underway in the campus lab.",
       "category": "Workshop",
-      "dateLabel": "UPCOMING",
+      "dateLabel": "Upcoming",
       "ctaLabel": "View Feed",
       "ctaUrl": "https://www.instagram.com/oorjaclub.bitp/",
       "pinned": false,
@@ -97,28 +97,28 @@
     {
       "id": "batch-2k23",
       "name": "Batch 2K23",
-      "subtitle": "Founding Cohort & Senior Advisory",
-      "status": "Founding Batch",
+      "subtitle": "Founding cohort",
+      "status": "Founding",
       "order": 1
     },
     {
       "id": "batch-2k24",
       "name": "Batch 2K24",
-      "subtitle": "OORJA ’27 Core Leadership",
-      "status": "Core Cohort",
+      "subtitle": "OORJA ’27 core",
+      "status": "Core",
       "order": 2
     },
     {
       "id": "batch-2k25",
       "name": "Batch 2K25",
-      "subtitle": "Executive Coordinators & Wing Builders",
+      "subtitle": "Wing coordinators",
       "status": "Active",
       "order": 3
     },
     {
       "id": "batch-2k26",
       "name": "Batch 2K26",
-      "subtitle": "Freshmen Innovators & Contributors",
+      "subtitle": "Contributors",
       "status": "Active",
       "order": 4
     }
@@ -126,76 +126,76 @@
   "achievements": [
     {
       "id": "inaugural-launch",
-      "tag": "MILESTONE 01",
-      "dateBadge": "30 OCT 2026",
-      "title": "Oorja Club Inauguration & IIC Association",
-      "summary": "Formally inaugurated at BIT Patna Conference Hall in association with The Institution's Innovation Council alongside the launch of SPARK, Volume 1.",
-      "metric": "BIT Mesra Patna Flagship",
+      "tag": "Inauguration",
+      "dateBadge": "30 Oct 2026",
+      "title": "Oorja Club Launch with IIC",
+      "summary": "Inaugurated at BIT Patna Conference Hall alongside The Institution's Innovation Council and the launch of SPARK, Volume 1.",
+      "metric": "IIC & BIT Patna",
       "featured": true,
       "tone": "red"
     },
     {
       "id": "technical-innovation-track",
-      "tag": "MILESTONE 02",
-      "dateBadge": "EEE WING",
-      "title": "Campus Hardware & Energy Showcase Builds",
-      "summary": "Student teams across batches collaborate on power systems demonstrations, microcontroller prototypes, and interactive electrical showcase setups.",
-      "metric": "Technical & Innovation Wing",
+      "tag": "Hardware",
+      "dateBadge": "EEE Wing",
+      "title": "Energy & Hardware Builds",
+      "summary": "Power-systems demos, microcontroller prototypes, and lab showcase setups.",
+      "metric": "Technical Wing",
       "tone": "gold"
     },
     {
       "id": "workshop-sprint-impact",
-      "tag": "MILESTONE 03",
-      "dateBadge": "CAMPUS LABS",
-      "title": "Hands-On Technical & Design Sprints",
-      "summary": "Peer-led workshops introducing core circuit simulation, CAD/media storytelling, and collaborative campus problem solving.",
-      "metric": "Multi-Batch Engagement",
+      "tag": "Workshops",
+      "dateBadge": "Campus Labs",
+      "title": "Technical & Design Sprints",
+      "summary": "Peer-led circuit simulation, CAD, and media sessions across batches.",
+      "metric": "Hands-on labs",
       "tone": "navy"
     },
     {
       "id": "alumni-mentorship-circle",
-      "tag": "MILESTONE 04",
-      "dateBadge": "MENTORSHIP",
-      "title": "Faculty & Alumni Advisory Network",
-      "summary": "Structured faculty oversight paired with senior cohort guidance linking BIT Patna students to industry and research perspectives.",
-      "metric": "BIT Patna Chapter",
+      "tag": "Mentorship",
+      "dateBadge": "Advisory",
+      "title": "Faculty & Alumni Network",
+      "summary": "Senior cohorts and faculty mentors linking students to research and industry.",
+      "metric": "BIT Patna",
       "tone": "gold"
     }
   ],
   "magazine": {
     "edition": {
       "title": "SPARK, Volume 1",
-      "subtitle": "Official Club Magazine · Launch Edition",
-      "launchDate": "30 October 2026",
-      "venue": "Conference Hall · BIT Patna",
-      "description": "Curating student perspectives on energy, technology, creativity, and campus innovation — unveiled during Oorja's inaugural ceremony.",
+      "subtitle": "Student writing on energy, tech, and design.",
+      "launchDate": "30 Oct 2026",
+      "venue": "Conference Hall, BIT Patna",
+      "description": "Inaugural edition launched with IIC at BIT Patna.",
       "coverImage": "/brand/spark-showcase.webp",
       "ctaEmailSubject": "[SPARK Magazine] Request Copy / Contribute to Next Issue"
     },
     "highlights": [
       {
         "id": "mag-editorial",
-        "tag": "FEATURE 01",
-        "badge": "INAUGURAL VOL. 1",
-        "title": "From Idea to Identity: Launching Oorja at BIT Patna",
-        "summary": "Editorial keynote documenting Oorja's founding vision across energy, technology, creativity, and student leadership.",
-        "meta": "Editorial Desk · Launch Feature"
+        "tag": "Editorial",
+        "badge": "Vol. 1",
+        "title": "Launching Oorja at BIT Patna",
+        "summary": "Founding vision across energy, tech, creativity, and student leadership.",
+        "meta": "Editorial Desk"
       },
       {
         "id": "mag-tech-column",
-        "tag": "FEATURE 02",
-        "badge": "ENERGY & TECH",
-        "title": "Smart Grids, Clean Energy & Student Engineering",
-        "summary": "Exploring how undergraduate builds in power electronics, embedded telemetry, and sustainable energy translate classroom theory into practice.",
-        "meta": "Technical Column · SPARK Vol. 1"
+        "tag": "Energy & Tech",
+        "badge": "Column",
+        "title": "Smart Grids & Student Engineering",
+        "summary": "Undergraduate builds in power electronics, telemetry, and clean energy.",
+        "meta": "Technical Column"
       },
       {
         "id": "mag-creative-spread",
-        "tag": "FEATURE 03",
-        "badge": "CREATIVE DESK",
-        "title": "Design Craft, Visual Storytelling & Campus Culture",
-        "summary": "Curated visual spreads, launch ceremony recaps, and creative reflections contributed by Oorja's Creativity and Cultural teams.",
-        "meta": "Creativity Wing · Issue Spread"
+        "tag": "Creative",
+        "badge": "Spread",
+        "title": "Design Craft & Campus Culture",
+        "summary": "Visual spreads and launch recaps from Creativity and Cultural wings.",
+        "meta": "Creativity Wing"
       }
     ]
   },
@@ -204,19 +204,19 @@
       "id": "mentor-shradha",
       "name": "Dr. Shradha Kishore",
       "role": "Faculty Mentor",
-      "detail": "Department of EEE · BIT Mesra Patna"
+      "detail": "Department of EEE"
     },
     {
       "id": "mentor-adhishree",
       "name": "Dr. Adhishree",
       "role": "Faculty Mentor",
-      "detail": "Faculty Advisory · BIT Mesra Patna"
+      "detail": "BIT Mesra Patna"
     },
     {
       "id": "mentor-mishra",
       "name": "Mr. R. K. Mishra",
       "role": "Faculty Mentor",
-      "detail": "Faculty Advisory · BIT Mesra Patna"
+      "detail": "BIT Mesra Patna"
     }
   ],
   "members": [
@@ -227,7 +227,7 @@
       "role": "President · OORJA ’27",
       "wing": "Executive Team",
       "batch": "Batch 2K24",
-      "detail": "Leading club initiatives, cross-wing coordination, and BIT Patna showcase events.",
+      "detail": "Leads club initiatives, cross-wing coordination, and campus events.",
       "handle": "@oorjaclub.bitp",
       "accent": "red",
       "tier": "core"
@@ -236,10 +236,10 @@
       "id": "core-pranjal",
       "name": "Pranjal Bhattacharya",
       "initials": "PB",
-      "role": "Founding President · 2K23",
+      "role": "Founding President",
       "wing": "Executive Team",
       "batch": "Batch 2K23",
-      "detail": "Founding presidential leadership guiding Oorja's inauguration and SPARK Vol. 1 launch.",
+      "detail": "Led Oorja's inauguration and the SPARK Vol. 1 launch.",
       "handle": "Founding Core",
       "accent": "gold",
       "tier": "core"
@@ -248,11 +248,11 @@
       "id": "core-vp-seat",
       "name": "Vice President Seat",
       "initials": "VP",
-      "role": "Vice President · Core Lead",
+      "role": "Vice President",
       "wing": "Executive Team",
       "batch": "Batch 2K24",
-      "detail": "Coordinating internal wing execution, campus scheduling, and institutional liaison.",
-      "handle": "Batch 2K24 Core",
+      "detail": "Wing execution, campus scheduling, and institutional liaison.",
+      "handle": "",
       "accent": "blue",
       "tier": "core"
     },
@@ -263,8 +263,8 @@
       "role": "Technical & Innovation Lead",
       "wing": "Technical & Innovation",
       "batch": "Batch 2K24",
-      "detail": "Overseeing prototypes, hardware workshops, and interactive EEE campus demonstrations.",
-      "handle": "Batch 2K24 Core",
+      "detail": "Hardware prototypes, workshops, and EEE demonstrations.",
+      "handle": "",
       "accent": "red",
       "tier": "core"
     },
@@ -275,8 +275,8 @@
       "role": "Creativity & Publication Lead",
       "wing": "Creativity",
       "batch": "Batch 2K24",
-      "detail": "Directing visual identity, SPARK publication design, and campus media campaigns.",
-      "handle": "Batch 2K24 Core",
+      "detail": "Visual identity, SPARK design, and campus media.",
+      "handle": "",
       "accent": "gold",
       "tier": "core"
     },
@@ -287,104 +287,104 @@
       "role": "Networking & Mentorship Lead",
       "wing": "Networking & Mentorship",
       "batch": "Batch 2K24",
-      "detail": "Connecting alumni mentors, guest speakers, and inter-department collaborators.",
-      "handle": "Batch 2K24 Core",
+      "detail": "Alumni mentors, guest speakers, and collaborations.",
+      "handle": "",
       "accent": "blue",
       "tier": "core"
     },
     {
       "id": "mem-exec-1",
-      "name": "Executive Coordinator (2K25)",
+      "name": "Executive Coordinator",
       "initials": "EC",
-      "role": "Executive Coordinator",
+      "role": "Operations & Logistics",
       "wing": "Executive Team",
       "batch": "Batch 2K25",
-      "detail": "Operations planning, event logistics, and stage coordination across BIT Patna.",
-      "handle": "Executive Track",
+      "detail": "Event planning, logistics, and stage coordination.",
+      "handle": "",
       "accent": "red",
       "tier": "member"
     },
     {
       "id": "mem-tech-1",
-      "name": "Innovation Coordinator (2K25)",
+      "name": "Innovation Coordinator",
       "initials": "IC",
-      "role": "Projects & Build Coordinator",
+      "role": "Projects & Builds",
       "wing": "Technical & Innovation",
       "batch": "Batch 2K25",
-      "detail": "Prototyping energy-tech concepts and interactive lab builds for club showcases.",
-      "handle": "Tech & Innovation",
+      "detail": "Energy-tech prototypes and interactive lab builds.",
+      "handle": "",
       "accent": "blue",
       "tier": "member"
     },
     {
       "id": "mem-tech-2",
-      "name": "Innovation Contributor (2K26)",
+      "name": "Innovation Contributor",
       "initials": "T2",
       "role": "Technical Contributor",
       "wing": "Technical & Innovation",
       "batch": "Batch 2K26",
-      "detail": "Supporting simulation builds, circuit setups, and technical demonstrations.",
-      "handle": "Tech & Innovation",
+      "detail": "Simulation builds, circuit setups, and demos.",
+      "handle": "",
       "accent": "gold",
       "tier": "member"
     },
     {
       "id": "mem-create-1",
-      "name": "Creative & SPARK Designer (2K25)",
+      "name": "Creative Designer",
       "initials": "CD",
-      "role": "Design & Media Coordinator",
+      "role": "Design & Media",
       "wing": "Creativity",
       "batch": "Batch 2K25",
-      "detail": "Visual identity, event posters, and editorial formatting for SPARK.",
-      "handle": "Creativity Wing",
+      "detail": "Event posters, visuals, and SPARK layouts.",
+      "handle": "",
       "accent": "gold",
       "tier": "member"
     },
     {
       "id": "mem-cultural-1",
-      "name": "Cultural Engagement Coordinator",
+      "name": "Cultural Coordinator",
       "initials": "CE",
-      "role": "Events & Engagement Coordinator",
+      "role": "Events & Engagement",
       "wing": "Cultural & Recreational",
       "batch": "Batch 2K25",
-      "detail": "Hosting audience sessions, flagship event flow, and campus hospitality.",
-      "handle": "Cultural Wing",
+      "detail": "Audience sessions, event flow, and hospitality.",
+      "handle": "",
       "accent": "red",
       "tier": "member"
     },
     {
       "id": "mem-network-1",
-      "name": "Alumni & Peer Coordinator",
+      "name": "Alumni Coordinator",
       "initials": "AP",
-      "role": "Mentorship Coordinator",
+      "role": "Mentorship & Outreach",
       "wing": "Networking & Mentorship",
       "batch": "Batch 2K25",
-      "detail": "Coordinating guest talks, career mentorship circles, and speaker outreach.",
-      "handle": "Mentorship Wing",
+      "detail": "Guest talks, mentorship circles, and speaker outreach.",
+      "handle": "",
       "accent": "blue",
       "tier": "member"
     },
     {
       "id": "mem-finance-1",
-      "name": "Finance & Logistics Coordinator",
+      "name": "Finance Coordinator",
       "initials": "FL",
-      "role": "Finance & Sponsorships",
+      "role": "Budgets & Sponsorships",
       "wing": "Finance Team",
       "batch": "Batch 2K25",
-      "detail": "Managing event budgets, sponsorships, and transparent resource tracking.",
-      "handle": "Finance Team",
+      "detail": "Event budgets, sponsorships, and resource tracking.",
+      "handle": "",
       "accent": "gold",
       "tier": "member"
     },
     {
       "id": "mem-finance-2",
-      "name": "Operations Trainee (2K26)",
+      "name": "Operations Trainee",
       "initials": "OT",
       "role": "Finance & Operations",
       "wing": "Finance Team",
       "batch": "Batch 2K26",
-      "detail": "Supporting event procurement, documentation, and freshers onboarding.",
-      "handle": "Finance Team",
+      "detail": "Procurement, documentation, and onboarding.",
+      "handle": "",
       "accent": "red",
       "tier": "member"
     }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Search, Users } from "lucide-react";
+import { Search } from "lucide-react";
 import type { ClubMemberProfile, ClubWingName } from "@/types/domain";
 import { CLUB_WINGS_LIST } from "@/content/team";
 import { useClubData } from "@/context/ClubDataContext";
@@ -111,121 +111,87 @@ export function MembersSection() {
     <section
       id="members"
       aria-labelledby="members-heading"
-      className="relative z-30 overflow-x-clip border-t border-white/10 bg-void py-14 text-photon sm:py-24 lg:py-28"
+      className="relative z-30 overflow-x-clip bg-void py-14 text-photon sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <RevealHeaderBlock
-          className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end"
-          dividerClassName="mt-6 h-px bg-white/12 sm:mt-8"
+          className="flex flex-col justify-between gap-3 md:flex-row md:items-end"
+          dividerClassName="mt-5 h-px bg-white/12 sm:mt-6"
         >
-          <div className="max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-phase-y/30 bg-phase-y/10 px-3 py-1 font-mono text-[11px] font-bold text-phase-y">
-              <Users className="size-3.5" aria-hidden="true" />
-              <span>COHORT DIRECTORY</span>
-            </div>
+          <div className="max-w-2xl space-y-2">
             <h2
               id="members-heading"
-              className="font-display text-2xl font-extrabold tracking-tight text-photon text-balance sm:text-4xl lg:text-5xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-photon text-balance sm:text-4xl"
             >
-              {sectionMeta?.heading || "Members Organized by Batch"}
+              {sectionMeta?.heading || "Members"}
             </h2>
-            <p className="text-sm leading-relaxed text-mist text-pretty sm:text-base lg:text-lg">
+            <p className="text-sm leading-relaxed text-mist text-pretty sm:text-base">
               {sectionMeta?.subtitle ||
-                "Browse Oorja's cohorts batch-by-batch, filter by student wing, or search contributors across campus."}
+                "Filter by batch or wing to browse club members."}
             </p>
           </div>
 
           <p
             aria-live="polite"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-mist tabular-nums"
+            className="shrink-0 font-mono text-xs text-[#9FB4D6] tabular-nums"
           >
-            <Users className="size-4 text-phase-y" aria-hidden="true" />
-            <span>
-              SHOWING {filteredMembers.length} OF {allMembers.length} MEMBERS
-            </span>
+            {filteredMembers.length === allMembers.length
+              ? `${allMembers.length} members`
+              : `${filteredMembers.length} of ${allMembers.length} members`}
           </p>
         </RevealHeaderBlock>
 
-        {/* Primary Batch Tabs with shared gliding pill */}
-        <div
-          role="group"
-          aria-label="Filter club directory by batch"
-          className="-mx-4 mt-6 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:mt-8 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0"
-        >
-          {["All Batches", ...batches.map((b) => b.name)].map((batchName) => {
-            const isSelected = activeBatch === batchName;
-            return (
-              <button
-                key={batchName}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setActiveBatch(batchName)}
-                className={cn(
-                  "relative inline-flex min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation",
-                  isSelected
-                    ? "border-phase-y text-void"
-                    : "border-white/20 bg-white/5 text-mist hover:border-white/45 hover:bg-white/10 hover:text-photon"
-                )}
-              >
-                {isSelected ? (
-                  <motion.span
-                    layoutId="batch-filter-pill"
-                    transition={
-                      prefersReduced
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 420, damping: 34 }
-                    }
-                    className="absolute inset-0 rounded-full bg-phase-y shadow-[0_0_24px_-4px_rgba(248,192,0,0.45)]"
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <span className="relative z-10 inline-flex items-center gap-2">
-                  <span>{batchName}</span>
-                  <span
-                    className={cn(
-                      "rounded-full px-1.5 py-0.5 text-[10px] tabular-nums transition-colors",
-                      isSelected
-                        ? "bg-void/15 font-bold text-void"
-                        : "bg-white/10 text-mist"
-                    )}
-                  >
-                    {batchCountFor(batchName)}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Secondary Wing Filter + Search Bar */}
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Batch Tabs + Search on one balanced row */}
+        <div className="mt-5 flex flex-col gap-3 sm:mt-6 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
-            aria-label="Filter club directory by wing"
-            className="-mx-4 flex flex-nowrap gap-1.5 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+            aria-label="Filter club directory by batch"
+            className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           >
-            {wingFilters.map((wing) => {
-              const isWing = activeWing === wing;
+            {["All Batches", ...batches.map((b) => b.name)].map((batchName) => {
+              const isSelected = activeBatch === batchName;
               return (
                 <button
-                  key={wing}
+                  key={batchName}
                   type="button"
-                  aria-pressed={isWing}
-                  onClick={() => setActiveWing(wing)}
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveBatch(batchName)}
                   className={cn(
-                    "inline-flex min-h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors touch-manipulation",
-                    isWing
-                      ? "border-arc-blue bg-arc-blue/25 text-photon"
-                      : "border-white/14 bg-white/4 text-mist hover:border-white/30 hover:text-photon"
+                    "relative inline-flex min-h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-3.5 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phase-y touch-manipulation",
+                    isSelected
+                      ? "border-phase-y text-void"
+                      : "border-white/18 bg-white/5 text-mist hover:border-white/40 hover:bg-white/10 hover:text-photon"
                   )}
                 >
-                  {wing}
+                  {isSelected ? (
+                    <motion.span
+                      layoutId="batch-filter-pill"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 34 }
+                      }
+                      className="absolute inset-0 rounded-full bg-phase-y"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <span>{batchName}</span>
+                    <span
+                      className={cn(
+                        "text-[11px] tabular-nums transition-colors",
+                        isSelected ? "font-bold text-void/75" : "text-[#9FB4D6]"
+                      )}
+                    >
+                      {batchCountFor(batchName)}
+                    </span>
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="relative w-full shrink-0 sm:w-64">
+          <div className="relative w-full shrink-0 lg:w-64">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-mist"
               aria-hidden="true"
@@ -236,24 +202,48 @@ export function MembersSection() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search name, role, wing..."
               aria-label="Search club members"
-              className="min-h-9 w-full rounded-lg border border-white/18 bg-white/6 pl-9 pr-3 text-xs text-photon placeholder:text-mist/75 focus:border-phase-y focus:outline-none"
+              className="min-h-9 w-full rounded-full border border-white/18 bg-white/6 pl-9 pr-3.5 text-xs text-photon placeholder:text-mist/70 focus:border-phase-y focus:outline-none"
             />
           </div>
         </div>
 
+        {/* Single clean Wing Filter row */}
+        <div
+          role="group"
+          aria-label="Filter club directory by wing"
+          className="-mx-4 mt-3 flex flex-nowrap gap-1.5 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        >
+          {wingFilters.map((wing) => {
+            const isWing = activeWing === wing;
+            return (
+              <button
+                key={wing}
+                type="button"
+                aria-pressed={isWing}
+                onClick={() => setActiveWing(wing)}
+                className={cn(
+                  "inline-flex min-h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors touch-manipulation",
+                  isWing
+                    ? "border-arc-blue bg-arc-blue/25 text-photon"
+                    : "border-white/12 bg-white/4 text-mist hover:border-white/30 hover:text-photon"
+                )}
+              >
+                {wing}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Batch-Wise Member Groups */}
         {groupedBatches.length > 0 ? (
-          <div className="mt-8 space-y-10">
+          <div className="mt-7 space-y-8">
             {groupedBatches.map((group) => (
-              <div key={group.id} className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                  <div className="flex flex-wrap items-center gap-3">
+              <div key={group.id} className="space-y-3.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <h3 className="font-display text-lg font-extrabold text-photon sm:text-xl">
                       {group.name}
                     </h3>
-                    <span className="rounded-full border border-white/15 bg-white/6 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-phase-y">
-                      {group.status}
-                    </span>
                     {group.subtitle ? (
                       <span className="text-xs text-[#9FB4D6]">{group.subtitle}</span>
                     ) : null}
@@ -264,33 +254,33 @@ export function MembersSection() {
                   </span>
                 </div>
 
-                <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+                <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
                   {group.members.map((member) => (
                     <div
                       key={member.id}
-                      className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                      className="w-[80vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                     >
-                      <MemberProfileCard member={member} surface="dark" showCoreTag />
+                      <MemberProfileCard
+                        member={member}
+                        surface="dark"
+                        showCoreTag
+                        hideBatch
+                      />
                     </div>
                   ))}
                 </div>
-                {group.members.length > 1 ? (
-                  <p className="font-mono text-[11px] text-[#9FB4D6] sm:hidden">
-                    Swipe {group.name} cards →
-                  </p>
-                ) : null}
               </div>
             ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-2xl border border-dashed border-white/20 bg-panel-dark p-8 text-center">
+          <div className="mt-6 rounded-2xl border border-dashed border-white/20 bg-panel-dark p-6 text-center">
             <p className="font-mono text-sm text-mist">
-              No members match the selected batch, wing, or search filter.
+              No members match these filters.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 inline-flex min-h-9 cursor-pointer items-center rounded-full bg-phase-y px-4 font-mono text-xs font-bold text-void transition-colors hover:bg-photon"
+              className="mt-3 inline-flex min-h-9 cursor-pointer items-center rounded-full bg-phase-y px-4 font-mono text-xs font-bold text-void transition-colors hover:bg-photon"
             >
               Reset filters
             </button>

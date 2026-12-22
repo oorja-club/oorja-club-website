@@ -8,6 +8,7 @@ interface MemberProfileCardProps {
   member: ClubMemberProfile;
   surface?: "light" | "dark";
   showCoreTag?: boolean;
+  hideBatch?: boolean;
 }
 
 const ACCENT_STYLES = {
@@ -40,27 +41,40 @@ export function MemberProfileCard({
   member,
   surface = "light",
   showCoreTag = false,
+  hideBatch = false,
 }: MemberProfileCardProps) {
   const { apiUrl } = useClubData();
   const isDark = surface === "dark";
   const accent = ACCENT_STYLES[member.accent] || ACCENT_STYLES.blue;
   const resolvedPhoto = resolveAssetUrl(member.photoSrc, apiUrl);
 
+  const normalizedHandle = (member.handle || "").trim();
+  const showHandle =
+    Boolean(normalizedHandle) &&
+    (normalizedHandle.startsWith("@") ||
+      (!normalizedHandle.toLowerCase().includes("wing") &&
+        !normalizedHandle.toLowerCase().includes("team") &&
+        !normalizedHandle.toLowerCase().includes("batch ") &&
+        !normalizedHandle.toLowerCase().includes("track") &&
+        !normalizedHandle.toLowerCase().includes("tech & innovation")));
+
+  const showTopMeta = !hideBatch || (showCoreTag && member.tier === "core");
+
   return (
     <article
       className={cn(
-        "group min-w-0 flex h-full flex-col justify-between gap-4 rounded-2xl border p-4 transition-all duration-300 ease-out hover:-translate-y-1 sm:p-5",
+        "group flex h-full min-w-0 flex-col justify-between gap-3.5 rounded-2xl p-4 transition-all duration-200 ease-out hover:-translate-y-0.5 sm:p-5",
         isDark
-          ? "border-white/12 bg-[#09152E] text-photon shadow-[0_14px_32px_-20px_rgba(0,0,0,0.75)] hover:border-white/25 hover:bg-[#0B1A38]"
-          : "border-navy/12 bg-white text-navy shadow-[0_12px_30px_-20px_rgba(0,24,64,0.16)] hover:border-navy/25 hover:shadow-[0_18px_36px_-20px_rgba(0,24,64,0.22)]"
+          ? "border border-white/12 bg-[#09152E] text-photon hover:border-white/25 hover:bg-[#0B1A38]"
+          : "border border-navy/8 bg-white text-navy shadow-[0_10px_26px_-18px_rgba(0,24,64,0.16)] hover:shadow-[0_16px_32px_-18px_rgba(0,24,64,0.22)]"
       )}
     >
       <div className="space-y-3">
-        <div className="flex items-start gap-3.5">
-          {/* Avatar Photo or Clean Initials Badge */}
+        <div className="flex items-start gap-3">
+          {/* Avatar Photo or Initials Badge */}
           <div
             className={cn(
-              "relative size-14 shrink-0 overflow-hidden rounded-xl ring-1 flex items-center justify-center font-mono text-base font-extrabold tracking-wider",
+              "relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl font-mono text-sm font-extrabold tracking-wider ring-1",
               resolvedPhoto
                 ? isDark
                   ? "bg-[#0E1C3D] ring-white/15"
@@ -71,7 +85,6 @@ export function MemberProfileCard({
             )}
           >
             {resolvedPhoto ? (
-              // Supports both repo assets and dynamic backend `/uploads/*` photos cleanly
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={resolvedPhoto}
@@ -83,38 +96,39 @@ export function MemberProfileCard({
             )}
           </div>
 
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <span
-                className={cn(
-                  "rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums",
-                  isDark
-                    ? "bg-white/10 text-[#FDE68A]"
-                    : "bg-navy text-photon"
-                )}
-              >
-                {member.batch}
-              </span>
-              {showCoreTag && member.tier === "core" ? (
-                <span
-                  className={cn(
-                    "rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold",
-                    isDark
-                      ? "border-phase-y/40 bg-phase-y/15 text-phase-y"
-                      : "border-phase-r/30 bg-phase-r/10 text-[#9E1320]"
-                  )}
-                >
-                  CORE
-                </span>
-              ) : null}
-            </div>
+          <div className="min-w-0 flex-1 space-y-0.5">
+            {showTopMeta ? (
+              <div className="flex flex-wrap items-center gap-1.5 pb-0.5 font-mono text-[10px] font-bold">
+                {!hideBatch ? (
+                  <span
+                    className={cn(
+                      "rounded-md px-1.5 py-0.5 tabular-nums",
+                      isDark ? "bg-white/10 text-[#FDE68A]" : "bg-navy text-photon"
+                    )}
+                  >
+                    {member.batch}
+                  </span>
+                ) : null}
+                {showCoreTag && member.tier === "core" ? (
+                  <span
+                    className={cn(
+                      "rounded-md border px-1.5 py-0.5",
+                      isDark
+                        ? "border-phase-y/35 bg-phase-y/12 text-phase-y"
+                        : "border-phase-r/25 bg-phase-r/10 text-[#9E1320]"
+                    )}
+                  >
+                    Core
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
 
             <h3
               className={cn(
-                "truncate font-display text-base font-extrabold leading-tight sm:text-lg",
+                "font-display text-base font-extrabold leading-snug text-pretty sm:text-[17px]",
                 isDark ? "text-photon" : "text-navy"
               )}
-              title={member.name}
             >
               {member.name}
             </h3>
@@ -147,9 +161,11 @@ export function MemberProfileCard({
         )}
       >
         <span className="truncate">{member.wing}</span>
-        <span className={cn("shrink-0 font-semibold", isDark ? "text-[#E2E8F0]" : "text-navy")}>
-          {member.handle}
-        </span>
+        {showHandle ? (
+          <span className={cn("shrink-0 font-semibold", isDark ? "text-[#E2E8F0]" : "text-navy")}>
+            {normalizedHandle}
+          </span>
+        ) : null}
       </div>
     </article>
   );

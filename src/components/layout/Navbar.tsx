@@ -13,7 +13,6 @@ import { cn } from "@/lib/cn";
 import {
   OorjaApertureSvg,
   SoundWaveSvg,
-  StarClusterSvg,
   StickyPillWordmarkSvg,
 } from "@/components/svg/PortalSvgs";
 
@@ -32,22 +31,17 @@ export function Navbar() {
   const menuOpen = openAtPath === pathname;
 
   const menuRoutes = useMemo(() => {
-    const routes = [{ href: "/", label: "Front Showcase", index: "[00]" }];
-    let counter = 1;
+    const routes = [{ href: "/", label: "Home" }];
     const pushIfVisible = (visible: boolean | undefined, href: string, label: string) => {
       if (visible === false) return;
-      routes.push({
-        href,
-        label,
-        index: `[${String(counter++).padStart(2, "0")}]`,
-      });
+      routes.push({ href, label });
     };
     pushIfVisible(sections?.announcements?.visible, "/#announcements", "Announcements");
     pushIfVisible(sections?.achievements?.visible, "/#achievements", "Achievements");
-    pushIfVisible(sections?.magazine?.visible, "/#magazine", "Club Magazine");
+    pushIfVisible(sections?.magazine?.visible, "/#magazine", "SPARK Magazine");
     pushIfVisible(sections?.coreTeam?.visible, "/#core-team", "Core Team");
-    pushIfVisible(sections?.members?.visible, "/#members", "Batch Members");
-    pushIfVisible(sections?.connect?.visible, "/#connect", "Social & Connect");
+    pushIfVisible(sections?.members?.visible, "/#members", "Members");
+    pushIfVisible(sections?.connect?.visible, "/#connect", "Connect");
     return routes;
   }, [sections]);
 
@@ -125,8 +119,8 @@ export function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:top-4 sm:px-4">
-        <div className="pointer-events-auto inline-flex max-w-[calc(100vw-1.5rem)] items-center rounded-full border border-navy/18 bg-white/92 p-1 shadow-[0_14px_34px_-12px_rgba(0,24,64,0.3)] backdrop-blur-md transition-shadow duration-300 hover:shadow-[0_18px_40px_-10px_rgba(0,24,64,0.36)]">
+      <header className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 flex justify-center px-3 sm:top-4 sm:px-4">
+        <div className="pointer-events-auto inline-flex max-w-[calc(100vw-1.5rem)] items-center rounded-full border border-navy/12 bg-white/95 p-1 shadow-[0_10px_28px_-10px_rgba(0,24,64,0.28)] backdrop-blur-md transition-shadow duration-200 hover:shadow-[0_14px_34px_-10px_rgba(0,24,64,0.34)]">
           <Link
             href="/"
             onClick={() => setOpenAtPath(null)}
@@ -238,36 +232,31 @@ export function Navbar() {
 
               <nav
                 aria-label="Main routes"
-                className="space-y-1.5 border-y border-dashed border-navy/25 py-4"
+                className="space-y-1 border-y border-navy/12 py-3.5"
               >
                 {menuRoutes.map((item, idx) => (
                   <motion.div
                     key={item.href}
-                    initial={prefersReduced ? false : { opacity: 0, x: -8 }}
+                    initial={prefersReduced ? false : { opacity: 0, x: -6 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
-                      duration: 0.22,
-                      delay: prefersReduced ? 0 : 0.03 * idx,
+                      duration: 0.2,
+                      delay: prefersReduced ? 0 : 0.025 * idx,
                       ease: OORJA_EASE,
                     }}
                   >
                     <Link
                       href={item.href}
                       onClick={() => setOpenAtPath(null)}
-                      className="group flex items-baseline justify-between rounded-lg px-2.5 py-1.5 transition-all duration-150 hover:translate-x-1 hover:bg-navy hover:text-photon"
+                      className="flex items-center justify-between rounded-lg px-3 py-2 font-display text-lg font-bold tracking-tight transition-colors duration-150 hover:bg-navy hover:text-photon sm:text-xl"
                     >
-                      <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
-                        {item.label}
-                      </span>
-                      <span className="font-mono text-xs text-slate-ink group-hover:text-phase-y tabular-nums">
-                        {item.index}
-                      </span>
+                      <span>{item.label}</span>
                     </Link>
                   </motion.div>
                 ))}
               </nav>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-navy/25 py-4 text-xs font-semibold">
+              <div className="flex items-center justify-between gap-3 pt-4 text-xs font-semibold">
                 <a
                   href={siteConfig.instagramUrl}
                   target="_blank"
@@ -280,26 +269,11 @@ export function Navbar() {
                 <Link
                   href="/admin/"
                   onClick={() => setOpenAtPath(null)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-navy/8 px-3 py-1 font-mono text-[11px] font-bold text-navy transition-colors hover:bg-navy hover:text-photon"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-navy/8 px-3 py-1.5 font-mono text-[11px] font-semibold text-navy transition-colors hover:bg-navy hover:text-photon"
                 >
                   <ShieldCheck className="size-3.5" aria-hidden="true" />
-                  <span>Admin Dashboard</span>
+                  <span>Admin</span>
                 </Link>
-              </div>
-
-              <div className="grid grid-cols-12 items-center gap-2 pt-4 font-mono text-[11px] text-slate-ink">
-                <div className="col-span-3 space-y-0.5 tabular-nums">
-                  <p>[LIVE CMS]</p>
-                  <p>{data.batches.length} BATCHES</p>
-                </div>
-                <div className="col-span-5 space-y-0.5">
-                  <p className="font-bold text-navy">{siteConfig.clubName} Club</p>
-                  <p>BIT Patna Showcase</p>
-                </div>
-                <div className="col-span-4 flex items-center justify-end gap-2">
-                  <StarClusterSvg className="h-6 w-7" />
-                  <OorjaApertureSvg className="size-7" variant="ryb" />
-                </div>
               </div>
             </motion.div>
           </motion.div>
